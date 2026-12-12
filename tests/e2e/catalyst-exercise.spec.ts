@@ -23,6 +23,8 @@ const placementPoint = async (page: Page) => {
 test("places and fires an exercise defense, keeps controls independent, and retries after reload", async ({
   page,
 }) => {
+  // Wave 1 resolves in about 31 s of real time at 1x speed, on top of setup and the reload.
+  test.setTimeout(120_000);
   await page.goto("/?fixture=harker-catalyst");
   await expect(page.getByTestId("catalyst-exercise")).toBeVisible();
   await expect(page.getByTestId("tower-build-caustic_jet")).toHaveCount(0);
