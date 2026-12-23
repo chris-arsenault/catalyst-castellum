@@ -46,7 +46,10 @@ export const useEncounterControls = () => {
     selectTower: (towerId: string | null) => surface.setInteraction({ kind: "inspect", towerId }),
     setSelection: (selection: TowerBuildSelection | null) => {
       if (!selection) surface.setInteraction({ kind: "inspect", towerId: null });
-      else if (surface.interaction.kind === "move")
+      else if (
+        surface.interaction.kind === "move" &&
+        surface.interaction.selection.chassisId === selection.chassisId
+      )
         surface.setInteraction({ ...surface.interaction, selection });
       else surface.setInteraction({ kind: "place", selection });
     },

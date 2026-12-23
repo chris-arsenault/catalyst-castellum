@@ -57,8 +57,10 @@ export const ExerciseApp = ({ runtime }: { runtime: ExerciseRuntime }) => {
         <ExerciseHeader state={state} runtime={runtime} controller={controller} />
         <main className="workspace">
           <section className="defense-board">
-            <ExerciseForecast state={state} runtime={runtime} />
-            <ExerciseActions controller={controller} state={state} />
+            <div className="exercise-wave">
+              <ExerciseForecast state={state} runtime={runtime} />
+              <ExerciseActions controller={controller} state={state} />
+            </div>
             <div className="map-stage-wrap">
               <EncounterMap />
               {controller.paused && (
@@ -67,9 +69,12 @@ export const ExerciseApp = ({ runtime }: { runtime: ExerciseRuntime }) => {
                 </div>
               )}
             </div>
-            <ExerciseReport state={state} runtime={runtime} controller={controller} />
           </section>
-          <EncounterTowerPanel />
+          {state.encounter.result ? (
+            <ExerciseReport state={state} runtime={runtime} controller={controller} />
+          ) : (
+            <EncounterTowerPanel />
+          )}
         </main>
         {controller.notice && (
           <p className="exercise-notice" role="alert">
@@ -84,6 +89,35 @@ export const ExerciseApp = ({ runtime }: { runtime: ExerciseRuntime }) => {
   );
 };
 
+const waveGuidance = ({ waveIndex, encounter }: ExerciseState) => {
+  if (waveIndex === 0) {
+    if (encounter.phase === "assault") return "catalyst.hold";
+    if (Object.keys(encounter.towers).length >= 2) return "catalyst.readyToStart";
+  }
+  return `catalyst.guide.${Math.min(4, waveIndex) as 0 | 1 | 2 | 3 | 4}` as const;
+};
+
+const Guidance = ({
+  state,
+  controller,
+}: {
+  state: ExerciseState;
+  controller: ExerciseSessionController;
+}) => {
+  const { translator } = useEncounterControls().presentation;
+  const session = controller.session;
+  if (!session?.guidance || state.waveIndex >= 4) return null;
+  const evidence = ["coverage", "charge", "field", "discharge"][state.waveIndex]!;
+  return (
+    <p className="exercise-guidance" role="status">
+      {translator.text(waveGuidance(state))}
+      {state.waveIndex > 0 && session.evidence.includes(evidence) && (
+        <strong> {translator.text("catalyst.guidanceObserved")}</strong>
+      )}
+    </p>
+  );
+};
+
 const ExerciseActions = ({
   controller,
   state,
@@ -94,14 +128,21 @@ const ExerciseActions = ({
   const { presentation } = useEncounterControls();
   const { translator } = presentation;
   const waveIndex = state.waveIndex;
-  const guidanceKey = `catalyst.guide.${Math.min(4, waveIndex) as 0 | 1 | 2 | 3 | 4}` as const;
+  if (state.encounter.result) return null;
   const start = { type: "start_assault" } as const;
   const decision = presentation.evaluate(state.encounter, start);
 
   return (
     <>
-      {" "}
       <div className="exercise-actions">
+        {state.encounter.phase === "assault" && (
+          <strong role="status">
+            {translator.text("catalyst.live", {
+              active: state.encounter.enemies.length,
+              incoming: presentation.context.definition.wave.length - state.encounter.spawnCursor,
+            })}
+          </strong>
+        )}
         {state.encounter.phase === "build" && (
           <button
             className="primary-action"
@@ -113,23 +154,18 @@ const ExerciseActions = ({
             {translator.text("ui.phaseHud.startAssault")}
           </button>
         )}
-        <label>
-          <input
-            type="checkbox"
-            checked={controller.session!.guidance}
-            onChange={(event) => controller.setGuidance(event.currentTarget.checked)}
-          />
-          {translator.text("catalyst.guidance")}
-        </label>
+        {waveIndex < 4 && (
+          <label>
+            <input
+              type="checkbox"
+              checked={controller.session!.guidance}
+              onChange={(event) => controller.setGuidance(event.currentTarget.checked)}
+            />
+            {translator.text("catalyst.guidance")}
+          </label>
+        )}
       </div>
-      {controller.session!.guidance && waveIndex < 4 && (
-        <p className="exercise-guidance" role="status">
-          {translator.text(guidanceKey)}
-          {controller.session!.evidence.includes(
-            ["coverage", "charge", "field", "discharge"][waveIndex]!
-          ) && <strong> {translator.text("catalyst.guidanceObserved")}</strong>}
-        </p>
-      )}
+      <Guidance state={state} controller={controller} />
     </>
   );
 };

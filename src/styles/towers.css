@@ -274,3 +274,26 @@
 .tower-placement-feedback:empty {
   display: none;
 }
+
+.tower-placement-feedback.covered {
+  color: #8deaf4;
+  border-color: #5ebfcd;
+  background: #061c23;
+}
+.coverage-value {
+  color: #8deaf4;
+}
+.coverage-warning {
+  color: #ffab76;
+}
+
+.tower-panel .coverage-warning,
+.tower-panel .coverage-value {
+  font: 600 11px/1.2 var(--mono);
+}
+.tower-upgrade-list button:has(.coverage-value, .coverage-warning) {
+  flex-wrap: wrap;
+}
+.tower-upgrade-list button small {
+  flex-basis: 100%;
+}

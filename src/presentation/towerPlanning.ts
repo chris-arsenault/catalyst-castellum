@@ -1,4 +1,9 @@
-import type { CombatDefinition, EncounterCommand, EncounterState } from "../game/tactical";
+import type {
+  CombatDefinition,
+  EncounterCommand,
+  EncounterState,
+  EncounterTower,
+} from "../game/tactical";
 import type { CommandDecision } from "../game/types";
 import type { GameRuntime } from "../game/runtime";
 import { worldPointToGridCell } from "../game/spatial";
@@ -66,11 +71,14 @@ const roomSurfaceAnchors = (
   ];
 };
 
-interface SurfaceCandidate {
-  anchor: GridCell;
-  mountFace: TowerMountFace;
-  distance: number;
-}
+type Mount = Pick<TowerPlacement, "anchor" | "mountFace">;
+
+const surfaceMounts = (state: EncounterState, faces: readonly TowerMountFace[]): Mount[] =>
+  faces.flatMap((mountFace) =>
+    Object.values(state.map.rooms).flatMap((room) =>
+      roomSurfaceAnchors(room, mountFace).map((anchor) => ({ anchor, mountFace }))
+    )
+  );
 
 const pointsIntoMount = (mountFace: TowerMountFace, orientation: TowerOrientation): boolean => {
   if (mountFace === "left_wall") return orientation === "left";
@@ -89,27 +97,18 @@ const orientationForSurface = (
     ? preferredOrientationForMount(runtime.definition.towers[chassisId]!.orientations, mountFace)
     : orientation;
 
-const snapToMountSurface = <State>(
-  game: State,
-  worldPoint: WorldPoint,
-  chassisId: TowerChassisId,
-  runtime: SurfacePlanningRuntime<State>
-): Pick<SurfaceCandidate, "anchor" | "mountFace"> | null => {
-  const candidate = runtime.definition.towers[chassisId]!.mountFaces.flatMap((mountFace) =>
-    Object.values(runtime.encounterOf(game).map.rooms).flatMap((room) =>
-      roomSurfaceAnchors(room, mountFace).map((anchor): SurfaceCandidate => {
-        const surface = towerMountWorldPoint({ anchor, mountFace });
-        return {
-          anchor,
-          mountFace,
-          distance: Math.hypot(surface.x - worldPoint.x, surface.elevation - worldPoint.elevation),
-        };
-      })
-    )
-  ).sort((left, right) => left.distance - right.distance)[0];
-  if (candidate && candidate.distance <= SURFACE_SNAP_DISTANCE)
-    return { anchor: candidate.anchor, mountFace: candidate.mountFace };
-  return null;
+const snapToMountSurface = (mounts: Mount[], point: WorldPoint): Mount | null => {
+  let nearest: Mount | null = null;
+  let best = SURFACE_SNAP_DISTANCE;
+  for (const mount of mounts) {
+    const surface = towerMountWorldPoint(mount);
+    const distance = Math.hypot(surface.x - point.x, surface.elevation - point.elevation);
+    if (distance < best || (!nearest && distance === best)) {
+      nearest = mount;
+      best = distance;
+    }
+  }
+  return nearest;
 };
 
 export interface TowerPlacementPreview {
@@ -124,8 +123,41 @@ export interface TowerPlacementPreview {
   movingTowerId: string | null;
 }
 
-export const createSurfaceTowerPlanning = <State>(runtime: SurfacePlanningRuntime<State>) =>
-  Object.freeze({
+export const createSurfaceTowerPlanning = <State>(runtime: SurfacePlanningRuntime<State>) => {
+  const mounts = (game: State, chassisId: TowerChassisId) =>
+    surfaceMounts(runtime.encounterOf(game), runtime.definition.towers[chassisId]!.mountFaces);
+  const evaluateMount = (
+    game: State,
+    { anchor, mountFace }: Mount,
+    chassisId: TowerChassisId,
+    orientation: TowerOrientation,
+    movingTowerId: string | null
+  ) => {
+    const aim = orientationForSurface(chassisId, mountFace, orientation, runtime);
+    const placement = { mountFace, orientation: aim, anchor };
+    const command: EncounterCommand = movingTowerId
+      ? { type: "move_tower", towerId: movingTowerId, ...placement }
+      : { type: "place_tower", chassisId, ...placement };
+    const decision = runtime.evaluate(game, command);
+    return { decision, aim };
+  };
+  return Object.freeze({
+    openMounts: (
+      game: State,
+      chassisId: TowerChassisId,
+      orientation: TowerOrientation,
+      movingTowerId: string | null = null
+    ) => {
+      const seen = new Set<string>();
+      return mounts(game, chassisId).filter((mount) => {
+        // At a shared boundary only the first face is reachable by pointer snapping.
+        const point = towerMountWorldPoint(mount);
+        const key = `${point.x}:${point.elevation}`;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return evaluateMount(game, mount, chassisId, orientation, movingTowerId).decision.allowed;
+      });
+    },
     planPlacement: (
       game: State,
       worldPoint: WorldPoint,
@@ -133,30 +165,15 @@ export const createSurfaceTowerPlanning = <State>(runtime: SurfacePlanningRuntim
       orientation: TowerOrientation,
       movingTowerId: string | null = null
     ): TowerPlacementPreview | null => {
-      const snapped = snapToMountSurface(game, worldPoint, chassisId, runtime);
+      const snapped = snapToMountSurface(mounts(game, chassisId), worldPoint);
       if (!snapped) return null;
-      const resolvedOrientation = orientationForSurface(
+      const { decision, aim: resolvedOrientation } = evaluateMount(
+        game,
+        snapped,
         chassisId,
-        snapped.mountFace,
         orientation,
-        runtime
+        movingTowerId
       );
-      const command = movingTowerId
-        ? ({
-            type: "move_tower",
-            towerId: movingTowerId,
-            mountFace: snapped.mountFace,
-            orientation: resolvedOrientation,
-            anchor: snapped.anchor,
-          } as const)
-        : ({
-            type: "place_tower",
-            chassisId,
-            mountFace: snapped.mountFace,
-            orientation: resolvedOrientation,
-            anchor: snapped.anchor,
-          } as const);
-      const decision = runtime.evaluate(game, command);
       return {
         chassisId,
         mountFace: snapped.mountFace,
@@ -175,6 +192,7 @@ export const createSurfaceTowerPlanning = <State>(runtime: SurfacePlanningRuntim
       };
     },
   });
+};
 
 export const createTowerPlanning = (runtime: GameRuntime) =>
   createSurfaceTowerPlanning({
@@ -183,3 +201,36 @@ export const createTowerPlanning = (runtime: GameRuntime) =>
     encounterOf: (game: GameState) => game.encounter,
     resolvePlacement: runtime.queries.resolveTowerPlacement,
   });
+
+export const previewWeapon = (
+  game: EncounterState,
+  preview: TowerPlacementPreview,
+  towers: { definition: (id: TowerChassisId) => import("../game/types").TowerDefinition }
+): EncounterTower => {
+  const definition = towers.definition(preview.chassisId);
+  const moved = preview.movingTowerId ? game.towers[preview.movingTowerId] : null;
+  return moved
+    ? { ...moved, placement: preview.placement }
+    : {
+        id: "tower:preview",
+        chassisId: preview.chassisId,
+        placement: preview.placement,
+        provenance: "site",
+        upgrades: [],
+        targetPolicy: definition.targetPolicies[0] ?? "first",
+        cooldown: 0,
+        currentTargetIds: [],
+        damageDealt: 0,
+        kills: 0,
+        shots: 0,
+        totalMatterSpent: 0,
+        downtimeReason: "no_target",
+        telemetry: {
+          engagedSeconds: 0,
+          targetsServiced: 0,
+          overkillDamage: 0,
+          controlApplications: 0,
+          downtime: { noTarget: 0, cooldown: 0, supply: 0 },
+        },
+      };
+};

@@ -9,7 +9,7 @@ import type {
 } from "../encounter/types";
 
 export interface ExerciseState {
-  version: 1;
+  version: 2;
   exerciseId: string;
   contentVersion: number;
   waveIndex: number;

@@ -1,4 +1,4 @@
-export type MusicTrackName = "menu" | "interlude" | "assault" | "danger" | "boss";
+export type MusicTrackName = "menu" | "interlude" | "assault" | "danger" | "boss" | "harker";
 
 /** The four NES voices; the chip rendition ships one stem OGG per voice it uses. */
 export type StemName = "pulse1" | "pulse2" | "triangle" | "noise";

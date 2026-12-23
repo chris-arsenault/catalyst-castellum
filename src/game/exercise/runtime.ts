@@ -1,7 +1,9 @@
 import { harkerCatalystCombat, harkerCatalystExercise } from "../content/exercises/harkerCatalyst";
+import { suspendCatalystField } from "../encounter/catalystDevices";
 import { cloneEncounter } from "../encounter/clone";
 import { createEncounter } from "../encounter/create";
 import { makeStats } from "../encounter/events";
+import { waveReward } from "./reward";
 import { createEncounterRuntime } from "../encounter/runtime";
 import type { CommandDecision } from "../types";
 import type { EncounterContext } from "../encounter/types";
@@ -27,7 +29,7 @@ const decision = (allowed: boolean): CommandDecision => ({
 const create = (): ExerciseState => {
   const context = contextFor({ waveIndex: 0 });
   return {
-    version: 1,
+    version: 2,
     exerciseId: definition.id,
     contentVersion: definition.contentVersion,
     waveIndex: 0,
@@ -54,7 +56,7 @@ const settle = (state: ExerciseState): ExerciseState => {
     !state.settledEncounterIds.includes(result.encounterId)
   ) {
     state.settledEncounterIds.push(result.encounterId);
-    state.encounter.matter += result.pendingMatter;
+    state.encounter.matter += waveReward(contextFor(state));
     state.encounter.pendingMatter = 0;
   }
   return state;
@@ -62,7 +64,8 @@ const settle = (state: ExerciseState): ExerciseState => {
 const nextWave = (source: ExerciseState): ExerciseState => {
   const state = settle(clone(source));
   state.waveIndex += 1;
-  const next = contextFor(state).definition;
+  const context = contextFor(state);
+  const next = context.definition;
   const encounter = state.encounter;
   encounter.definition.id = next.id;
   encounter.definition.contentVersion = next.contentVersion;
@@ -78,6 +81,12 @@ const nextWave = (source: ExerciseState): ExerciseState => {
   encounter.pendingAttacks = [];
   encounter.incidents = [];
   for (const tower of Object.values(encounter.towers)) {
+    // Keeping a tower and rebuilding it must start the wave on the same clock.
+    tower.cooldown = 0;
+    tower.downtimeReason = "no_target";
+    const device = encounter.catalyst?.devices[tower.id];
+    if (device?.kind === "discharge") device.readyAt = encounter.elapsed;
+    if (device?.kind === "field") suspendCatalystField(encounter, tower.id, context);
     tower.damageDealt = 0;
     tower.kills = 0;
     tower.shots = 0;

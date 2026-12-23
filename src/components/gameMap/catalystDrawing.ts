@@ -11,6 +11,18 @@ export const drawPendingAttacks = (g: Graphics, state: EncounterState): void => 
   const view = mapViewFor(state.map);
   for (const attack of state.pendingAttacks) {
     const point = view.worldToMapPoint(attack.position);
+    if (attack.strategy === "projectile") {
+      const origin = view.worldToMapPoint(attack.source.origin);
+      const dx = point.x - origin.x;
+      const dy = point.y - origin.y;
+      const trail = Math.min(1, 22 / Math.max(1, Math.hypot(dx, dy)));
+      g.moveTo(point.x - dx * trail, point.y - dy * trail)
+        .lineTo(point.x, point.y)
+        .stroke({ color: colorNumber(attack.source.color), width: 6, alpha: 0.42, cap: "round" });
+      g.moveTo(point.x - dx * trail * 0.6, point.y - dy * trail * 0.6)
+        .lineTo(point.x, point.y)
+        .stroke({ color: 0xfffadf, width: 2, alpha: 0.95 });
+    }
     g.circle(point.x, point.y, attack.strategy === "lobbed" ? 5 : 3).fill({
       color: colorNumber(attack.source.color),
       alpha: 0.95,
@@ -23,13 +35,32 @@ export const drawDischargePulses = (g: Graphics, state: EncounterState): void =>
   for (const pulse of state.catalyst?.pulses ?? []) {
     const age = state.elapsed - pulse.elapsed;
     if (age < 0 || age > 0.25) continue;
-    const origin = view.worldToMapPoint(pulse.origin);
-    g.moveTo(origin.x, origin.y);
+    const alpha = 1 - age / 0.25;
+    let from = view.worldToMapPoint(pulse.origin);
     for (const target of pulse.targets) {
       const point = view.worldToMapPoint(target.position);
-      g.lineTo(point.x, point.y);
+      const dx = point.x - from.x;
+      const dy = point.y - from.y;
+      const bend = Math.min(0.12, 6 / Math.max(1, Math.hypot(dx, dy)));
+      const spark = [
+        from.x,
+        from.y,
+        from.x + 0.43 * dx - dy * bend,
+        from.y + 0.43 * dy + dx * bend,
+        from.x + 0.54 * dx + dy * bend,
+        from.y + 0.54 * dy - dx * bend,
+        point.x,
+        point.y,
+      ];
+      g.moveTo(from.x, from.y)
+        .lineTo(point.x, point.y)
+        .stroke({ color: 0x826aff, width: 12, alpha: 0.24 * alpha });
+      g.poly(spark, false).stroke({ color: 0x72d7e3, width: 5, alpha: 0.8 * alpha });
+      g.poly(spark, false).stroke({ color: 0xf6ffff, width: 2, alpha });
+      g.circle(point.x, point.y, 6 + age * 44).stroke({ color: 0xd6ccff, width: 2, alpha });
+      g.circle(point.x, point.y, 4).fill({ color: 0xf6ffff, alpha });
+      from = point;
     }
-    g.stroke({ color: 0xd6ccff, width: 4, alpha: 1 - age / 0.25 });
   }
 };
 

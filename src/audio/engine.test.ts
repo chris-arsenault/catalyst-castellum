@@ -217,9 +217,24 @@ const CHIP_ASSAULT = MUSIC_TRACKS.assault.renditions.chip;
 const MIX_BOSS = MUSIC_TRACKS.boss.renditions.orchestral!;
 
 describe("audio engine voice groups", () => {
+  it("trims Vorbis padding from the Harker loop and its transition grid", () => {
+    const harker = MUSIC_TRACKS.harker.renditions.chip;
+    const buffer = { duration: 1283776 / 44100 } as AudioBuffer;
+    const group = engine.startTrackVoices("harker", harker, 0, [
+      stemEntry({ voice: "mix", buffer }),
+    ]);
+    expect(group?.stems[0]?.source.loopEnd).toBeCloseTo((16 * 4 * 60) / 132, 8);
+    expect(group?.grid.secondsPerBeat).toBeCloseTo(60 / 132, 8);
+  });
+
   it("starts all voices sample-aligned with layer and send levels applied", () => {
     const entries = [
-      stemEntry({ voice: "pulse1", layerLevel: 0, delaySend: 0.2 }),
+      stemEntry({
+        voice: "pulse1",
+        layerLevel: 0,
+        delaySend: 0.2,
+        buffer: { duration: 10.01 } as AudioBuffer,
+      }),
       stemEntry({ voice: "triangle", layerLevel: 1, delaySend: 0 }),
     ];
     const group = engine.startTrackVoices("menu", CHIP_MENU, 2, entries);
@@ -229,6 +244,7 @@ describe("audio engine voice groups", () => {
     expect(sources[0]?.startedAt).toEqual([2]);
     expect(sources[1]?.startedAt).toEqual([2]);
     expect(sources[0]?.loop).toBe(true);
+    expect(group?.stems.map(({ source }) => source.loopEnd)).toEqual([10, 10]);
     expect(group?.grid.secondsPerBeat).toBeCloseTo(10 / (24 * 4), 6);
     const lead = group?.stems[0];
     expect(lead?.layer.gain.value).toBe(0);

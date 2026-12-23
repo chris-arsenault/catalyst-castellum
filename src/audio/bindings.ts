@@ -2,6 +2,7 @@ import { levelDefinitionFor } from "../game/queries";
 import type { GameStore } from "../application/storeTypes";
 import { selectMusicCue, type MusicCueInputs } from "./cue";
 import { getMusicDirector } from "./director";
+import { createEncounterEffects } from "./encounterEffects";
 import { getAudioEngine } from "./engine";
 
 export const cueInputsFromStore = (state: GameStore): MusicCueInputs => {
@@ -66,8 +67,15 @@ export const attachMusicCueInputs = (store: StoreLike<MusicCueInputs>): (() => v
   };
 };
 
-export const attachAudioDirector = (store: StoreLike<GameStore>): (() => void) =>
-  attachMusicCueInputs({
+export const attachAudioDirector = (store: StoreLike<GameStore>): (() => void) => {
+  const effects = createEncounterEffects();
+  return attachMusicCueInputs({
     getState: () => cueInputsFromStore(store.getState()),
-    subscribe: (listener) => store.subscribe((state) => listener(cueInputsFromStore(state))),
+    subscribe: (listener) =>
+      store.subscribe((state) => {
+        const inputs = cueInputsFromStore(state);
+        effects(inputs.inSession ? state.game.encounter : null);
+        listener(inputs);
+      }),
   });
+};

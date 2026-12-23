@@ -1,72 +1,220 @@
 .exercise-shell {
-  min-height: 100vh;
-}
-.exercise-shell .defense-board {
-  grid-template-rows: auto auto auto minmax(240px, 1fr) auto;
-  overflow-y: auto;
-}
-.exercise-shell .map-stage-wrap {
-  grid-row: 4;
-}
-.exercise-shell .exercise-report {
-  grid-row: 5;
+  grid-template-rows: auto minmax(0, 1fr) auto;
 }
 .exercise-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   flex-wrap: wrap;
-  gap: 1rem;
-  position: relative;
+  gap: 10px;
+  padding: 12px 16px;
+  font-size: 14px;
 }
 .exercise-header p {
-  margin: 0.25rem 0 0;
-  color: #9fb4aa;
+  margin: 5px 0 0;
+  color: var(--mint);
+  font: 700 12px var(--mono);
 }
-.exercise-forecast,
+.exercise-resources {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 3px 18px;
+  color: var(--lime);
+  font: 700 14px var(--mono);
+}
+.exercise-resources strong + strong {
+  color: var(--text-strong);
+}
+.exercise-resources meter {
+  grid-column: 2;
+  width: 100%;
+  height: 9px;
+}
+.exercise-header .global-controls {
+  flex-wrap: wrap;
+  padding: 0;
+}
+.exercise-header .menu-shortcut-button {
+  width: auto;
+  padding: 0 10px;
+  text-decoration: none;
+  font-size: 10px;
+}
+.exercise-shell label {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  font-size: 12px;
+  color: #acc6b9;
+  cursor: pointer;
+}
+.exercise-shell input {
+  accent-color: var(--lime);
+}
+.exercise-wave,
 .exercise-report {
-  padding: 1rem;
-  border: 1px solid #354f44;
-  background: #101c17;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px 16px;
+}
+.exercise-wave {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+}
+.exercise-forecast {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font: 600 12px var(--mono);
 }
 .exercise-forecast h2,
 .exercise-report h2 {
-  margin: 0 0 0.5rem;
+  margin: 0;
+  font: 700 18px system-ui;
+  color: var(--text-strong);
+}
+.exercise-forecast p {
+  margin: 0;
+  color: #accaaf;
 }
 .exercise-forecast ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  padding-left: 1.2rem;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.exercise-forecast ul:last-child {
+  flex-basis: 100%;
+}
+.exercise-forecast button,
+.exercise-actions button:not(.primary-action),
+.exercise-restart button,
+.catalyst-device-status button {
+  background: #102720;
+  color: #d2e4dc;
+  padding: 7px 10px;
+  border: 1px solid var(--line-bright);
+  border-radius: 4px;
+  font: 600 12px var(--mono);
+  cursor: pointer;
+}
+.exercise-forecast button {
+  color: #ffc177;
+  text-transform: capitalize;
+}
+.exercise-forecast button[aria-pressed="true"],
+.exercise-forecast button:hover {
+  border-color: var(--amber);
+  background: #392716;
 }
 .exercise-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.75rem;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
 }
-.exercise-actions label {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+.exercise-actions strong {
+  color: var(--lime);
+  font: 700 12px var(--mono);
 }
 .exercise-guidance {
-  padding: 0.75rem 1rem;
-  border-left: 3px solid #8dc9ff;
-  background: #12212b;
+  margin: 0;
+  padding: 8px 12px;
+  grid-column: 1/-1;
+  border-left: 3px solid var(--mint);
+  background: #102720;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.exercise-reward {
+  color: var(--lime);
+}
+.exercise-shell .map-stage-wrap {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.exercise-shell .tower-palette strong {
+  font-size: 12px;
+}
+.exercise-shell .tower-palette small,
+.exercise-shell .tower-palette b,
+.exercise-shell .tower-stat-row span,
+.exercise-shell .tower-option-row button {
+  font-size: 10px;
+}
+.exercise-shell .tower-palette .tower-output {
+  color: #b0ccbe;
+  font: 600 10px/1.4 var(--mono);
+}
+.exercise-shell .tower-palette b {
+  margin-top: 4px;
+}
+.exercise-shell .tower-panel p,
+.exercise-report {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #b2cbbf;
+}
+.exercise-report {
+  overflow: auto;
+}
+.exercise-report .exercise-actions {
+  margin: 14px 0;
+  justify-items: stretch;
+}
+.exercise-report h3 {
+  margin: 18px 0 6px;
+  color: var(--mint);
+  font: 700 12px var(--mono);
+  text-transform: uppercase;
+}
+.exercise-report p,
+.exercise-report ul {
+  margin: 6px 0;
+}
+.exercise-report ul {
+  padding-left: 17px;
+}
+.exercise-report .report-stats {
+  grid-template-columns: repeat(auto-fit, minmax(85px, 1fr));
+}
+.exercise-report .report-stats dt {
+  font-size: 10px;
+  line-height: 1.2;
+  color: #a4c1b4;
 }
 .exercise-save-status {
-  padding: 0.5rem 1rem;
+  margin: 0;
+  padding: 0 12px 7px;
   color: #9fb4aa;
-  font-size: 0.8rem;
+  font-size: 11px;
+}
+.exercise-notice,
+.exercise-restart {
+  position: absolute;
+  z-index: 8;
+  padding: 12px;
+  right: 10px;
+  background: #241b17;
+  border: 1px solid #c87d63;
+  border-radius: 6px;
+  max-width: calc(100% - 20px);
 }
 .exercise-notice {
-  padding: 1rem;
-  background: #38221d;
-  border: 1px solid #c87d63;
+  bottom: 16px;
+  pointer-events: none;
 }
 .exercise-restart {
-  padding: 1rem;
-  border: 1px solid #c87d63;
-  background: #241b17;
+  top: 100%;
+}
+.exercise-restart p {
+  margin: 0 0 10px;
+  color: #ffb0a5;
 }
 .tactical-enemy-inspection {
   position: absolute;
@@ -78,15 +226,6 @@
   display: block;
   width: 100%;
 }
-.encounter-keyboard-hint {
-  position: absolute;
-  bottom: 0.5rem;
-  right: 0.75rem;
-  max-width: 24rem;
-  padding: 0.5rem;
-  background: #07100ded;
-  font-size: 0.75rem;
-}
 .catalyst-device-status {
   padding: 0.6rem;
   border: 1px solid #678fa4;
@@ -96,20 +235,180 @@
   background: #24435c;
   border-color: #8dc9ff;
 }
-.exercise-report ul {
-  margin: 0.5rem 0;
-  padding-left: 1.3rem;
-}
-@media (max-width: 800px) {
-  .exercise-shell .workspace {
-    display: flex;
-    flex-direction: column;
-  }
-  .exercise-shell .tower-panel {
-    max-height: none;
+@media (max-width: 900px) {
+  .exercise-shell .map-stage-wrap {
+    aspect-ratio: 2;
     width: 100%;
   }
-  .tactical-enemy-inspection {
-    max-width: 15rem;
+  .exercise-shell .workspace {
+    grid-template-rows: auto auto;
   }
+  .exercise-shell .tower-panel {
+    overflow: visible;
+  }
+}
+@media (max-width: 640px) {
+  .exercise-wave {
+    grid-template-columns: 1fr;
+    padding: 9px;
+  }
+  .exercise-wave .exercise-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .exercise-header {
+    padding: 9px;
+  }
+  .exercise-shell .map-camera-controls {
+    top: 3px;
+    right: 3px;
+  }
+  .exercise-header .menu-shortcut-button {
+    padding: 0 6px;
+  }
+  .exercise-shell .tower-placement-feedback {
+    font-size: 10px;
+    bottom: 0;
+    padding: 4px;
+    width: max-content;
+  }
+}
+.exercise-forecast li {
+  display: flex;
+  flex: 1 0 100%;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.exercise-forecast .incoming-unit {
+  padding: 0 6px 0 1px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--text-strong);
+  background: #14221f;
+  border-color: #314942;
+}
+.exercise-forecast .incoming-unit[aria-expanded="true"] {
+  border-color: var(--lime);
+}
+.threat-sprite {
+  width: 28px;
+  height: 28px;
+  background-size: 800% 100%;
+}
+.threat-deckmouth {
+  background-image: url("/sprites/enemies/deckmouth.sheet.png");
+}
+.threat-clatter {
+  background-image: url("/sprites/enemies/clatter.sheet.png");
+}
+.threat-flintjack {
+  background-image: url("/sprites/enemies/flintjack.sheet.png");
+}
+.threat-splitback {
+  background-image: url("/sprites/enemies/splitback.sheet.png");
+}
+.threat-shear_jelly {
+  background-image: url("/sprites/enemies/shear_jelly.sheet.png");
+}
+.exercise-forecast .threat-details {
+  flex-basis: 100%;
+  color: var(--lime);
+  line-height: 1.5;
+}
+.exercise-shell .tower-panel > header {
+  padding: 0 0 8px;
+}
+.exercise-shell .tower-panel > header span {
+  display: none;
+}
+.exercise-shell .tower-panel .exercise-rebuild {
+  margin: 8px 0 0;
+  color: var(--mint);
+  font-size: 12px;
+}
+.exercise-shell .tower-palette button {
+  background: linear-gradient(150deg, #192e27, #0b1813 80%);
+  gap: 5px;
+}
+.exercise-shell .tower-palette button.selected {
+  border-color: var(--lime);
+  background: #213927;
+}
+.exercise-shell .tower-palette .device-icon {
+  width: 42px;
+  height: 37px;
+}
+.exercise-shell .tower-palette b {
+  position: absolute;
+  top: 18px;
+  right: 6px;
+}
+.exercise-shell .tower-palette .tower-process {
+  font-size: 11px;
+  color: #bdd2c8;
+}
+.exercise-shell .tower-panel:has(.selected-tower, .placement-controls) .tower-palette {
+  grid-template-columns: repeat(auto-fit, minmax(48px, 1fr));
+}
+.exercise-shell .tower-panel:has(.selected-tower, .placement-controls) .tower-palette button {
+  justify-items: center;
+  padding: 4px;
+}
+.exercise-shell
+  .tower-panel:has(.selected-tower, .placement-controls)
+  .tower-palette
+  :is(small, b, strong, .tower-color) {
+  display: none;
+}
+.exercise-shell .tower-panel:has(.selected-tower, .placement-controls) > header {
+  display: none;
+}
+.exercise-shell .tower-panel:has(.selected-tower) .tower-panel-section {
+  gap: 7px;
+  padding: 8px 0;
+}
+.exercise-shell .tower-panel .tower-upgrade-list button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px;
+}
+.exercise-shell .tower-upgrade-list small {
+  grid-column: 1/-1;
+  font: 11px var(--mono);
+}
+.exercise-shell .tower-upgrade-list :is(strong, span),
+.exercise-shell .tower-dismantle {
+  font-size: 11px;
+}
+.exercise-shell .selected-tower h4 {
+  font-size: 10px;
+}
+.exercise-shell .tower-panel .tower-process-detail {
+  display: none;
+}
+.run-score strong {
+  color: var(--lime);
+  font-size: 18px;
+}
+.exercise-forecast .crew-line,
+.run-score .crew-line {
+  flex-basis: 100%;
+  color: #e3d4af;
+  font: 500 13px/1.4 system-ui;
+}
+.exercise-shell .tower-placement-feedback {
+  bottom: 12px;
+}
+.exercise-shell .tower-upgrade-list small {
+  color: #b5c8bd;
+}
+.exercise-shell .tower-upgrade-list .coverage-value {
+  color: #8deaf4;
+}
+.exercise-shell .tower-upgrade-list .coverage-warning {
+  color: #ffab76;
 }

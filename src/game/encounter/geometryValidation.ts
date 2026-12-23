@@ -62,6 +62,8 @@ const validateTowerPurchases = (
     issues.push(`towers.${tower.id}: unavailable targeting policy`);
   if (new Set(tower.upgrades).size !== tower.upgrades.length)
     issues.push(`towers.${tower.id}: duplicate upgrade`);
+  if (tower.upgrades.length > (chassis.upgradeLimit ?? chassis.upgrades.length))
+    issues.push(`towers.${tower.id}: upgrade limit exceeded`);
   const upgrades = chassis.upgrades.filter((upgrade) => tower.upgrades.includes(upgrade.id));
   if (upgrades.some((upgrade) => upgrade.requires.some((id) => !tower.upgrades.includes(id))))
     issues.push(`towers.${tower.id}: missing upgrade prerequisite`);

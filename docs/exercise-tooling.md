@@ -1,6 +1,6 @@
 # Catalyst exercise tooling
 
-`pnpm exercise:run` runs the authored five-wave Harker exercise locally through the shared exercise runtime. Its default input starts each wave with zero purchases; it measures an idle defense and can lose on wave one. A loss is a successful simulation result and exits zero. Invalid commands, options, or snapshots exit one.
+`pnpm exercise:run` runs the authored five-wave Harker exercise locally through the shared exercise runtime. Its default input starts each wave with zero purchases; an idle defense falls on wave two. A loss is a successful simulation result and exits zero. Invalid commands, options, or snapshots exit one.
 
 ```sh
 pnpm exercise:run --commands /tmp/exercise-commands.json --ticks 12000 --output /tmp/exercise-run.json
@@ -23,15 +23,21 @@ These runs verify the shared fixture and reproducibility. They do not establish 
 
 ## Regression layouts
 
-Two checked-in command streams exercise five-wave continuity from the same 85-Matter opening:
+Both command streams start with 65 Matter and spend 40, 40, 40, 60 and 80 Matter across the five waves.
 
 ```sh
 pnpm exercise:run --commands tooling/fixtures/harker-direct-regression.json
 pnpm exercise:run --commands tooling/fixtures/harker-catalyst-regression.json
+pnpm exec vitest run tooling/exerciseRegression.test.ts tooling/exerciseBalance.test.ts
 ```
 
-They are known legal solutions for regression checks. Their later spending and earned rewards differ;
-they are not controlled equal-spend comparisons. The direct layout currently finishes with more Core
-than the catalytic layout. M4 measures device usefulness and human discovery before campaign tuning.
+The direct defense combines Precision and Cone. The catalyst defense moves its first Precision
+tower to the final room, installs Induction and Discharge in the opening room, and adds opposing
+fields along the upper route in the finale. Each layout carries its earlier breaches into later waves.
+
+The tests compare these defenses with all-Precision and all-Cone placements on the direct layout's
+mounts. Both single-weapon substitutions lose in the finale. A separate Precision plan wins with
+different coverage and three upgrades. It spends 265 Matter in total, five more than the other plans.
+
 Per-wave catalyst reports use the same wave scope as combat totals. Snapshots also retain up to 64
 cleanup reports for charged retries or restarts.

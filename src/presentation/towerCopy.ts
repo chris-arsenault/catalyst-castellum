@@ -102,6 +102,12 @@ export const policyKey = (policy: TowerTargetPolicy) => {
 
 export const upgradeKey = (upgrade: TowerUpgradeId) =>
   `tower.upgrade.${upgrade}` as
+    | "tower.upgrade.precision_long"
+    | "tower.upgrade.cone_long"
+    | "tower.upgrade.induction_long"
+    | "tower.upgrade.precision_rapid"
+    | "tower.upgrade.cone_rapid"
+    | "tower.upgrade.induction_rapid"
     | "tower.upgrade.flash_calibration"
     | "tower.upgrade.flash_breach"
     | "tower.upgrade.caustic_manifold"

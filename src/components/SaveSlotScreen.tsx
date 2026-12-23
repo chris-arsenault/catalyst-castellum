@@ -287,9 +287,20 @@ export const SaveSlotScreen = () => {
       </header>
 
       <section className="save-selection-content" aria-labelledby="save-selection-title">
+        <section className="quick-play" aria-labelledby="quick-play-title">
+          <div>
+            <span>{translator.text("catalyst.subtitle")}</span>
+            <h1 id="quick-play-title">{translator.text("catalyst.objective")}</h1>
+            <p>{translator.text("catalyst.intro")}</p>
+            <a className="primary-action" data-testid="quick-play" href="?fixture=harker-catalyst">
+              <Play size={16} /> {translator.text("catalyst.play")}
+            </a>
+          </div>
+          <div className="quick-play-core" aria-hidden="true" />
+        </section>
         <div className="save-selection-heading">
           <span>{translator.text("ui.save.control")}</span>
-          <h1 id="save-selection-title">{translator.text("ui.save.select")}</h1>
+          <h2 id="save-selection-title">{translator.text("ui.save.select")}</h2>
           <p>{translator.text("ui.save.description")}</p>
         </div>
         <div className="save-slot-grid">

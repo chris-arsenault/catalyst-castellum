@@ -27,13 +27,22 @@ export const ExerciseHeader = ({
           })}
         </p>
       </div>
-      <div className="tower-stat-row">
+      <div className="exercise-resources">
         <strong>
           {translator.text("ui.topbar.matter")} {formatters.number(state.encounter.matter)}
         </strong>
         <strong>
           {translator.text("ui.topbar.core")} {formatters.number(state.encounter.coreIntegrity)}%
         </strong>
+        <meter
+          aria-label={translator.text("ui.topbar.core")}
+          min={0}
+          max={100}
+          low={35}
+          high={70}
+          optimum={100}
+          value={state.encounter.coreIntegrity}
+        />
       </div>
       <ExerciseControls state={state} controller={controller} />
     </header>
@@ -54,10 +63,10 @@ const ExerciseControls = ({
   const live = state.encounter.phase === "assault";
   return (
     <>
-      {" "}
       <div className="global-controls">
         <button
           type="button"
+          className="icon-button"
           disabled={!live}
           aria-label={translator.text(controller.paused ? "ui.topbar.resume" : "ui.topbar.pause")}
           onClick={() => controller.setPaused(!controller.paused)}
@@ -67,6 +76,7 @@ const ExerciseControls = ({
         <button
           type="button"
           disabled={!live}
+          className="speed-button"
           data-testid="simulation-speed"
           aria-label={translator.text("ui.topbar.speed", { speed: controller.speed })}
           onClick={() => controller.setSpeed(controller.speed === 1 ? 2 : 1)}
@@ -83,7 +93,11 @@ const ExerciseControls = ({
           />
           {translator.text("catalyst.reducedMotion")}
         </label>
-        <button type="button" onClick={() => setRestartOpen(!restartOpen)}>
+        <button
+          className="menu-shortcut-button"
+          type="button"
+          onClick={() => setRestartOpen(!restartOpen)}
+        >
           {translator.text("catalyst.restart")}
         </button>
         <a className="menu-shortcut-button" href="./">

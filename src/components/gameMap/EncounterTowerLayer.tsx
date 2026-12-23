@@ -1,35 +1,93 @@
-import { useCallback } from "react";
+import { previewWeapon } from "../../presentation/towerPlanning";
+import { useCallback, useMemo } from "react";
 import type { FederatedPointerEvent, Graphics } from "pixi.js";
 import { useEncounterControls } from "../../application/encounterSurface";
 import { gridPathToWorldPath } from "../../game/spatial";
-import type { TowerInstanceId } from "../../game/types";
+import type { Point, TowerInstanceId } from "../../game/types";
 import type { EncounterState, EncounterTower } from "../../game/encounter/types";
-import type { TowerPlacementPreview } from "../../presentation/towerPlanning";
+import { towerMountWorldPoint, type TowerPlacementPreview } from "../../presentation/towerPlanning";
 import { colorNumber, mapViewFor } from "./mapGeometry";
 import { drawTowerAttack } from "./towerGraphics";
 import { drawTower, drawTowerBody, drawTowerCoverage } from "./towerDrawing";
 
-const drawRouteGraph = (
-  graphics: Graphics,
-  game: EncounterState,
-  focusedRouteId: string | null
-): void => {
-  graphics.clear();
-  const view = mapViewFor(game.map);
-  for (const edge of Object.values(game.map.routeGraph.edges)) {
-    const points = view.worldPathToMap(gridPathToWorldPath(edge.cells));
-    const first = points[0];
-    if (!first) continue;
-    graphics.moveTo(first.x, first.y);
-    for (const point of points.slice(1)) graphics.lineTo(point.x, point.y);
-    const highlighted =
-      focusedRouteId && game.map.routeGraph.routes[focusedRouteId]?.edgeIds.includes(edge.id);
-    graphics.stroke({
-      color: highlighted ? 0xf2cb71 : 0xb95645,
-      width: highlighted ? 5 : 3,
-      alpha: highlighted ? 0.9 : 0.28,
-    });
+const drawArrows = (graphics: Graphics, points: Point[], color: number, alpha: number) => {
+  for (let index = 2; index < points.length; index += 5) {
+    const { x, y } = points[index]!;
+    const prev = points[index - 1]!;
+    const dx = Math.sign(x - prev.x);
+    const dy = Math.sign(y - prev.y);
+    graphics
+      .moveTo(x - 6 * dx - 6 * dy, y - 6 * dy + 6 * dx)
+      .lineTo(x + 2 * dx, y + 2 * dy)
+      .lineTo(x - 6 * dx + 6 * dy, y - 6 * dy - 6 * dx)
+      .stroke({ color, width: 3, alpha, cap: "round" });
   }
+};
+
+const RouteLayer = () => {
+  const { encounter, focusedRouteId, presentation } = useEncounterControls();
+  const { map, phase } = encounter;
+  const paths = presentation.towers.wavePaths(encounter);
+  const draw = useCallback(
+    (graphics: Graphics) => {
+      graphics.clear();
+      const view = mapViewFor(map);
+      const color = focusedRouteId ? 0xffdf78 : 0xff914f;
+      const alpha = phase === "assault" ? 0.42 : 0.83;
+      for (const { routeId, cells, layer } of paths) {
+        if (focusedRouteId && routeId !== focusedRouteId) continue;
+        const points = view.worldPathToMap(gridPathToWorldPath(cells));
+        const first = points[0];
+        if (!first) continue;
+        graphics.moveTo(first.x, first.y);
+        for (const [index, point] of points.slice(1).entries()) {
+          if (layer === "flying" && index % 2) graphics.moveTo(point.x, point.y);
+          else graphics.lineTo(point.x, point.y);
+        }
+        graphics.stroke({ color, width: 3, alpha });
+        graphics.circle(first.x, first.y, 9).fill({ color: 0x26160c }).stroke({ color, width: 3 });
+        drawArrows(graphics, points, color, alpha);
+      }
+    },
+    [map, phase, paths, focusedRouteId]
+  );
+  return <pixiGraphics draw={draw} eventMode="none" />;
+};
+
+const OpenMounts = () => {
+  const { encounter, selection, interaction, presentation } = useEncounterControls();
+  const movingId = interaction.kind === "move" ? interaction.towerId : null;
+  const mounts = useMemo(
+    () =>
+      selection && !encounter.result
+        ? presentation.towerPlanning.openMounts(
+            encounter,
+            selection.chassisId,
+            selection.orientation,
+            movingId
+          )
+        : [],
+    [selection, encounter, movingId, presentation.towerPlanning]
+  );
+  const draw = useCallback(
+    (graphics: Graphics) => {
+      graphics.clear();
+      const view = mapViewFor(encounter.map);
+      for (const mount of mounts) {
+        const point = view.worldToMapPoint(towerMountWorldPoint(mount));
+        const vertical = mount.mountFace === "left_wall" || mount.mountFace === "right_wall";
+        const length = view.pixelsPerUnit * 0.68;
+        const width = vertical ? 5 : length;
+        const height = vertical ? length : 5;
+        graphics
+          .roundRect(point.x - width / 2, point.y - height / 2, width, height, 2)
+          .fill({ color: 0x7ff6af, alpha: 0.88 })
+          .stroke({ color: 0x09281c, width: 1 });
+      }
+    },
+    [encounter.map, mounts]
+  );
+  return <pixiGraphics draw={draw} eventMode="none" />;
 };
 
 const TowerNode = ({
@@ -43,22 +101,27 @@ const TowerNode = ({
   selected: boolean;
   onSelect: (towerId: TowerInstanceId) => void;
 }) => {
-  const { towers } = useEncounterControls().presentation;
+  const {
+    presentation: { towers },
+    focusedRouteId,
+    selection,
+  } = useEncounterControls();
   const draw = useCallback(
     (graphics: Graphics) => {
       const device = towers.device(tower.chassisId);
-      if (!device || device.kind === "weapon") drawTower(graphics, game, tower, selected, towers);
+      if (!device || device.kind === "weapon")
+        drawTower(graphics, game, tower, selected, towers, focusedRouteId);
       else {
         graphics.clear();
         drawTowerBody(graphics, game, tower, selected, towers);
       }
     },
-    [game, selected, tower, towers]
+    [game, selected, tower, towers, focusedRouteId]
   );
   return (
     <pixiGraphics
       draw={draw}
-      eventMode="static"
+      eventMode={selection ? "none" : "static"}
       cursor="pointer"
       onPointerTap={(event: FederatedPointerEvent) => {
         event.stopPropagation();
@@ -75,39 +138,22 @@ const PlacementPreview = ({
   game: EncounterState;
   preview: TowerPlacementPreview;
 }) => {
-  const { towers } = useEncounterControls().presentation;
+  const {
+    presentation: { towers },
+    focusedRouteId,
+  } = useEncounterControls();
   const draw = useCallback(
     (graphics: Graphics) => {
       graphics.clear();
       const view = mapViewFor(game.map);
       const definition = towers.definition(preview.chassisId);
       const color = preview.allowed ? colorNumber(definition.color) : 0xe05b4e;
-      const previewTower: EncounterTower = {
-        id: "tower:preview",
-        chassisId: preview.chassisId,
-        placement: preview.placement,
-        provenance: "site",
-        upgrades: [],
-        targetPolicy: definition.targetPolicies[0] ?? "first",
-        cooldown: 0,
-        currentTargetIds: [],
-        damageDealt: 0,
-        kills: 0,
-        shots: 0,
-        totalMatterSpent: 0,
-        downtimeReason: "no_target",
-        telemetry: {
-          engagedSeconds: 0,
-          targetsServiced: 0,
-          overkillDamage: 0,
-          controlApplications: 0,
-          downtime: { noTarget: 0, cooldown: 0, supply: 0 },
-        },
-      };
+      const previewTower = previewWeapon(game, preview, towers);
       const device = towers.device(preview.chassisId);
-      if (!device || device.kind === "weapon")
-        drawTowerCoverage(graphics, game, previewTower, color, towers);
-      else {
+      if (!device || device.kind === "weapon") {
+        if (preview.allowed)
+          drawTowerCoverage(graphics, game, previewTower, color, towers, focusedRouteId);
+      } else {
         const origin = view.worldToMapPoint(preview.placement.firingOrigin);
         graphics
           .circle(origin.x, origin.y, device.radius * view.pixelsPerUnit)
@@ -128,7 +174,7 @@ const PlacementPreview = ({
       }
       drawTowerBody(graphics, game, previewTower, false, towers, 0.78);
     },
-    [game, preview, towers]
+    [game, preview, towers, focusedRouteId]
   );
   return <pixiGraphics draw={draw} eventMode="none" />;
 };
@@ -217,21 +263,17 @@ export const EncounterTowerLayer = ({
   selectedTowerId: TowerInstanceId | null;
   onSelectTower: (towerId: TowerInstanceId) => void;
 }) => {
-  const { focusedRouteId } = useEncounterControls();
-  const drawRoutes = useCallback(
-    (graphics: Graphics) => drawRouteGraph(graphics, game, focusedRouteId),
-    [game, focusedRouteId]
-  );
   return (
     <>
-      <pixiGraphics draw={drawRoutes} eventMode="none" />
+      <RouteLayer />
+      <OpenMounts />
       <EnvironmentalFieldLayer game={game} />
       {Object.values(game.towers).map((tower) => (
         <TowerNode
           key={tower.id}
           game={game}
           tower={tower}
-          selected={tower.id === selectedTowerId}
+          selected={!placementPreview && tower.id === selectedTowerId}
           onSelect={onSelectTower}
         />
       ))}

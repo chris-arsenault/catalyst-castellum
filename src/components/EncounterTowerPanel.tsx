@@ -1,7 +1,9 @@
 import { Crosshair, Move, RotateCw, Trash2, X } from "lucide-react";
 import { useEncounterControls } from "../application/encounterSurface";
 import type { EncounterTower } from "../game/encounter/types";
-import { idleKey, orientationKey, policyKey, roleKey, upgradeKey } from "../presentation/towerCopy";
+import { idleKey, orientationKey, policyKey, roleKey } from "../presentation/towerCopy";
+import { TowerUpgradeControls, Coverage } from "./towerPanel/TowerUpgradeControls";
+import { DeviceIcon } from "./towerPanel/DeviceIcon";
 import { TowerAimControls } from "./towerPanel/TowerAimControls";
 import { CatalystDeviceControls } from "./towerPanel/CatalystDeviceControls";
 
@@ -20,17 +22,30 @@ const BuildPalette = () => {
           return (
             <button
               key={chassisId}
+              aria-label={towers.device(chassisId) ? towers.name(chassisId) : undefined}
               type="button"
               className={active ? "selected" : ""}
+              title={towers.name(chassisId)}
+              aria-pressed={active}
               onClick={() => setSelection(active ? null : towers.defaultPlacement(chassisId))}
               data-testid={`tower-build-${chassisId}`}
             >
               <svg className="tower-color" aria-hidden="true">
                 <rect width="100%" height="100%" rx="3" fill={tower.color} />
               </svg>
+              {towers.device(chassisId) && <DeviceIcon chassisId={chassisId} color={tower.color} />}
               <strong>{towers.name(chassisId)}</strong>
               {!towers.device(chassisId) && <small>{translator.text(roleKey(tower.role))}</small>}
               <small className="tower-process">{towers.description(chassisId)}</small>
+              {towers.device(chassisId)?.kind === "weapon" && (
+                <small className="tower-output">
+                  {translator.text("tower.panel.output", {
+                    damage: towers.packetDamage(chassisId),
+                    range: tower.range,
+                    cadence: tower.cadence,
+                  })}
+                </small>
+              )}
               <b>{translator.text("tower.panel.buildAction", { cost: tower.buildCost })}</b>
             </button>
           );
@@ -62,6 +77,7 @@ const PlacementControls = () => {
         </button>
       </div>
       <p>{translator.text("tower.panel.placementHint")}</p>
+      {towers.device(selection.chassisId) && <p>{translator.text("catalyst.keyboard")}</p>}
       <div className="tower-option-row">
         {tower.orientations.map((orientation) => (
           <button
@@ -92,6 +108,7 @@ const TowerSummary = ({ tower }: { tower: EncounterTower }) => {
     );
   return (
     <>
+      <Coverage tower={tower} upgrade={false} />
       <div className="tower-stat-row">
         <span>
           {translator.text("tower.panel.range", { range: formatters.number(stats.range) })}
@@ -147,65 +164,11 @@ const TowerTargetingControls = ({ tower }: { tower: EncounterTower }) => {
   );
 };
 
-const TowerUpgradeControls = ({ tower }: { tower: EncounterTower }) => {
-  const { formatters, evaluate, towers, translator } = useEncounterControls().presentation;
-  const encounter = useEncounterControls().encounter;
-  const dispatch = useEncounterControls().dispatch;
-  const definition = towers.definition(tower.chassisId);
-  const stats = towers.stats(tower, encounter);
-  const damage = towers.packetDamage(tower.chassisId);
-  return (
-    <>
-      <h4>{translator.text("tower.panel.upgrades")}</h4>
-      <div className="tower-upgrade-list">
-        {definition.upgrades.map((upgrade) => {
-          const installed = tower.upgrades.includes(upgrade.id);
-          const command = {
-            type: "upgrade_tower",
-            towerId: tower.id,
-            upgradeId: upgrade.id,
-          } as const;
-          const decision = evaluate(encounter, command);
-          const after = towers.stats(
-            {
-              ...tower,
-              upgrades: [...new Set([...tower.upgrades, ...upgrade.requires, upgrade.id])],
-            },
-            encounter
-          );
-          const delta = translator.text("tower.panel.upgradeDelta", {
-            damage: `${formatters.number(damage * stats.damageMultiplier)}→${formatters.number(damage * after.damageMultiplier)}`,
-            cadence: `${formatters.number(stats.cadence)}→${formatters.number(after.cadence)}`,
-            range: `${formatters.number(stats.range)}→${formatters.number(after.range)}`,
-            targets: `${stats.targetCap}→${after.targetCap}`,
-            arc: `${formatters.number(stats.firingArc, 0)}→${formatters.number(after.firingArc, 0)}`,
-          });
-          return (
-            <button
-              key={upgrade.id}
-              type="button"
-              data-testid={`tower-upgrade-${upgrade.id}`}
-              disabled={installed || !decision.allowed}
-              onClick={() => dispatch(command)}
-            >
-              <strong>{translator.text(upgradeKey(upgrade.id))}</strong>
-              <span>
-                {installed
-                  ? translator.text("tower.panel.upgradeInstalled")
-                  : translator.text("tower.panel.upgradeAction", { cost: upgrade.cost })}
-              </span>
-              <small>{delta}</small>
-            </button>
-          );
-        })}
-      </div>
-    </>
-  );
-};
-
 const TowerTelemetry = ({ tower }: { tower: EncounterTower }) => {
+  const { encounter } = useEncounterControls();
   const { formatters, towers, translator } = useEncounterControls().presentation;
   const definition = towers.definition(tower.chassisId);
+  if (encounter.catalyst && encounter.phase === "build") return null;
   return (
     <>
       <h4>{translator.text("tower.panel.telemetry")}</h4>
@@ -328,6 +291,7 @@ const SelectedTower = () => {
           <X size={14} />
         </button>
       </div>
+
       <TowerSummary tower={tower} />
       <CatalystDeviceControls towerId={tower.id} />
       {weapon && <TowerAimControls tower={tower} />}
@@ -363,6 +327,9 @@ export const EncounterTowerPanel = () => {
         <span>{translator.text("tower.panel.kicker")}</span>
         <h2>{translator.text("tower.panel.title")}</h2>
       </header>
+      {encounter.catalyst && encounter.phase === "build" && (
+        <p className="exercise-rebuild">{translator.text("catalyst.rebuild")}</p>
+      )}
       <BuildPalette />
       <PlacementControls />
       <SelectedTower />

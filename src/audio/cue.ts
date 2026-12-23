@@ -20,7 +20,7 @@ export interface MusicCueInputs {
   inSession: boolean;
   phase: GamePhase | null;
   /** From the level definition; the campaign marks its boss levels. */
-  assaultTheme: "standard" | "boss";
+  assaultTheme: "standard" | "boss" | "harker";
   /** Current core integrity / the level's starting integrity, 0..1. */
   coreIntegrityFraction: number;
 }
@@ -42,6 +42,7 @@ const assaultCue = (inputs: MusicCueInputs): MusicCueState => {
   if (inputs.assaultTheme === "boss") return { track: "boss", mood: "full" };
   if (inputs.coreIntegrityFraction < DANGER_INTEGRITY_FRACTION)
     return { track: "danger", mood: "full" };
+  if (inputs.assaultTheme === "harker") return { track: "harker", mood: "full" };
   if (inputs.coreIntegrityFraction < STRAIN_INTEGRITY_FRACTION)
     return { track: "assault", mood: "strained" };
   return { track: "assault", mood: "steady" };

@@ -1,12 +1,11 @@
-import type { Graphics } from "pixi.js";
-import { gridCellToWorldPoint } from "../../game/spatial";
+import { Circle, type Graphics } from "pixi.js";
 import type { EncounterState } from "../../game/tactical";
 import type { EncounterTower } from "../../game/encounter/types";
 import { towerMountWorldPoint } from "../../presentation/towerPlanning";
 import type { TacticalPresentation } from "../../presentation/tactical";
 type TowerPresentation = Pick<
   TacticalPresentation["towers"],
-  "definition" | "stats" | "coversPoint"
+  "definition" | "stats" | "coveredCells"
 >;
 import { colorNumber, mapViewFor } from "./mapGeometry";
 import { drawTowerApparatus, towerDirection } from "./towerGraphics";
@@ -16,7 +15,8 @@ export const drawTowerCoverage = (
   game: EncounterState,
   tower: EncounterTower,
   color: number,
-  towers: TowerPresentation
+  towers: TowerPresentation,
+  focusedRouteId: string | null
 ): void => {
   const view = mapViewFor(game.map);
   const stats = towers.stats(tower, game);
@@ -28,17 +28,14 @@ export const drawTowerCoverage = (
     .moveTo(origin.x, origin.y)
     .arc(origin.x, origin.y, stats.range * view.pixelsPerUnit, center - halfArc, center + halfArc)
     .closePath()
-    .fill({ color, alpha: 0.045 })
-    .stroke({ color, width: 1.5, alpha: 0.38 });
-  for (const cell of Object.values(game.map.routeGraph.edges).flatMap((edge) => edge.cells)) {
-    const point = gridCellToWorldPoint(cell);
-    const ground = towers.coversPoint(game, tower, point, "ground");
-    const flying = towers.coversPoint(game, tower, point, "flying");
-    if (!ground && !flying) continue;
+    .fill({ color, alpha: 0.11 })
+    .stroke({ color, width: 2, alpha: 0.8 });
+  for (const cell of towers.coveredCells(game, tower, focusedRouteId)) {
     const rect = view.gridCellMapRect(cell);
     graphics
-      .rect(rect.left + 4, rect.top + 4, rect.width - 8, rect.height - 8)
-      .fill({ color: ground ? color : 0xa886dc, alpha: 0.2 });
+      .rect(rect.left + 1, rect.top + 1, rect.width - 2, rect.height - 2)
+      .fill({ color: 0x7af2ff, alpha: 0.55 })
+      .stroke({ color: 0xadfeff, width: 1.25 });
   }
 };
 
@@ -47,13 +44,14 @@ export const drawTower = (
   game: EncounterState,
   tower: EncounterTower,
   selected: boolean,
-  towers: TowerPresentation
+  towers: TowerPresentation,
+  focusedRouteId: string | null
 ): void => {
   graphics.clear();
   const definition = towers.definition(tower.chassisId);
   const color = colorNumber(definition.color);
   if (selected) {
-    drawTowerCoverage(graphics, game, tower, color, towers);
+    drawTowerCoverage(graphics, game, tower, color, towers, focusedRouteId);
   }
   drawTowerBody(graphics, game, tower, selected, towers);
 };
@@ -70,6 +68,7 @@ export const drawTowerBody = (
   const mount = view.worldToMapPoint(towerMountWorldPoint(tower.placement));
   const origin = view.worldToMapPoint(tower.placement.firingOrigin);
   const chassis = { x: (mount.x + origin.x) / 2, y: (mount.y + origin.y) / 2 };
+  graphics.hitArea = new Circle(chassis.x, chassis.y, 12);
   const definition = towers.definition(tower.chassisId);
   const color = colorNumber(definition.color);
   const direction = towerDirection(tower.placement.orientation);
@@ -83,6 +82,7 @@ export const drawTowerBody = (
   drawTowerApparatus(graphics, tower.chassisId, chassis, origin, direction, color, selected, alpha);
   if (tower.cooldown > 0) {
     graphics
+      .moveTo(chassis.x, chassis.y - 14)
       .arc(
         chassis.x,
         chassis.y,

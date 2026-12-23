@@ -93,3 +93,19 @@ describe("tower mount geometry", () => {
     ).toEqual({ x: 15.5, elevation: 12 });
   });
 });
+
+describe("open mount markers", () => {
+  it("only marks affordable placements reachable by the same pointer and aim", () => {
+    const state = enteredScenario("claim_8_delta");
+    const planning = createTowerPlanning(DEFAULT_GAME_RUNTIME);
+    const markers = planning.openMounts(state, "flash_chamber", "right");
+    expect(markers.length).toBeGreaterThan(0);
+    for (const mount of markers) {
+      expect(
+        planning.planPlacement(state, towerMountWorldPoint(mount), "flash_chamber", "right")
+      ).toMatchObject({ ...mount, allowed: true });
+    }
+    state.encounter.matter = 0;
+    expect(planning.openMounts(state, "flash_chamber", "right")).toHaveLength(0);
+  });
+});

@@ -63,6 +63,12 @@ export const TOWER_CHASSIS_IDS = [
 ] as const;
 
 export const TOWER_UPGRADE_IDS = [
+  "precision_long",
+  "cone_long",
+  "induction_long",
+  "precision_rapid",
+  "cone_rapid",
+  "induction_rapid",
   "flash_calibration",
   "flash_breach",
   "caustic_manifold",

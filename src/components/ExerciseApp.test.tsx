@@ -45,7 +45,7 @@ describe("exercise application recovery and clock", () => {
     render(<ExerciseApp runtime={createCatalystExerciseRuntime()} />);
     expect(screen.queryByTestId("start-assault")).toBeNull();
     expect(localStorage.getItem(EXERCISE_SAVE_KEY)).toBe("{broken");
-    fireEvent.click(screen.getByRole("button", { name: "Start fresh exercise" }));
+    fireEvent.click(screen.getByRole("button", { name: "Start a new run" }));
     expect(screen.getByTestId("start-assault")).toBeTruthy();
     expect(localStorage.getItem("campaign-sentinel")).toBe("retained");
   });
@@ -159,6 +159,24 @@ describe("injected exercise presentation", () => {
     fireEvent.click(lower);
     expect(lower.getAttribute("aria-pressed")).toBe("true");
     expect(upper.getAttribute("aria-pressed")).toBe("false");
+  });
+
+  it("shows the threat before launch and explains the last breach at settlement", () => {
+    const runtime = createCatalystExerciseRuntime();
+    const finished = runtime.advanceTicks(
+      runtime.execute(runtime.create(), { type: "start_assault" }).state,
+      1800
+    );
+    localStorage.setItem(
+      EXERCISE_SAVE_KEY,
+      encodeExerciseSession({ state: finished, guidance: true, evidence: [] }, runtime)
+    );
+    render(<ExerciseApp runtime={runtime} />);
+    expect(screen.getByText("Last breach · Deckmouth dealt 10 Core damage")).toBeTruthy();
+    expect(screen.getByText("+20 Matter")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Retry this wave" }));
+    fireEvent.click(screen.getByRole("button", { name: /Deckmouth ×4/ }));
+    expect(screen.getByText(/85 HP · 10 Core damage/)).toBeTruthy();
   });
 
   it("offers retry from a persisted terminal report and restores its paid defense", () => {

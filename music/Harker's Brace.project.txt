@@ -1,0 +1,534 @@
+Voltaflora project 1 "Harker's Brace"
+Master volume 0.96
+Instruments 4
+
+# Bass. Fast filter clicks followed by a solid low triangle.
+Patch "Rivet line"
+Voices 1
+Add osc3
+Set osc3.Wave1 to Tri
+Set osc3.Level1 to 0.92
+Set osc3.Wave2 to Saw
+Set osc3.Tune2 to 12
+Set osc3.Fine2 to -3
+Set osc3.Level2 to 0.5
+Set osc3.Wave3 to Square
+Set osc3.Tune3 to 0
+Set osc3.Fine3 to 0
+Set osc3.Level3 to 0.26
+Add envfilter
+Set envfilter.Cutoff to 185
+Set envfilter.Key to 0.1
+Set envfilter.Res to 0.21
+Set envfilter.EnvAmt to 0.54
+Set envfilter.Attack to 3
+Set envfilter.Decay to 98
+Set envfilter.Sustain to 0.08
+Add envvca
+Set envvca.Attack to 3
+Set envvca.Decay to 145
+Set envvca.Sustain to 0.55
+Set envvca.Release to 36
+Set envvca.Level to 0.49
+Add drive
+Set drive.Tone to 0.42
+Set drive.Drive to 0.27
+Set drive.Mix to 0.33
+Connect note.Pitch to osc3.Pitch
+Connect osc3.Out to envfilter.In
+Connect note.Pitch to envfilter.Pitch
+Connect note.Gate to envfilter.Gate
+Connect envfilter.Out to envvca.In
+Connect note.Gate to envvca.Gate
+Connect note.Velocity to envvca.Vel
+Connect envvca.Out to drive.In
+Connect drive.Out to instrument
+
+# Room reflections and interlocking dotted echoes.
+Set strips.MainVol to 0.77
+Set strips.Inst2Vol to 1.04
+Set strips.Inst3Vol to 0.68
+Set strips.Inst4Vol to 0.61
+Set strips.DrumsVol to 0.83
+Set strips.Inst2Pan to -0.15
+Set strips.Inst4Pan to 0.32
+Send A
+Add reverb as hull in A
+Set hull.Mix to 100%
+Set hull.Pre to 17
+Set hull.Decay to 2.1
+Set hull.Damp to 0.55
+Set strips.Inst2SendA to 0.33
+Set strips.Inst3SendA to 0.48
+Set strips.Inst4SendA to 0.37
+Set strips.DrumsSendA to 0.075
+Connect Ain.Stereo to hull.In
+Connect hull.Out to Aout.In
+Send B
+Add delay as relay in B
+Set relay.Mix to 100%
+Set relay.Feedback to 0.27
+Set relay.Time to 340.91
+Set relay.TimeR to 454.55
+Set relay.Tone to 2800
+Set relay.PingPong to 1
+Set strips.Inst2SendB to 0.29
+Set strips.Inst4SendB to 0.21
+Connect Bin.Stereo to relay.In
+Connect relay.Pair to Bout.In
+
+Instrument 2 "Cutter chimes"
+Voices 2
+Add osc3
+Set osc3.Wave1 to Tri
+Set osc3.Level1 to 0.89
+Set osc3.Wave2 to Square
+Set osc3.Level2 to 0.17
+Set osc3.Wave3 to Sine
+Set osc3.Level3 to 0.24
+Set osc3.Tune3 to 19
+Add envfilter
+Set envfilter.Cutoff to 680
+Set envfilter.Res to 0.17
+Set envfilter.Key to 0.38
+Set envfilter.EnvAmt to 0.45
+Set envfilter.Decay to 96
+Set envfilter.Sustain to 0.1
+Add envvca
+Set envvca.Attack to 4
+Set envvca.Decay to 224
+Set envvca.Sustain to 0.14
+Set envvca.Release to 220
+Set envvca.Level to 0.35
+Connect note.Pitch to osc3.Pitch
+Connect osc3.Out to envfilter.In
+Connect note.Pitch to envfilter.Pitch
+Connect note.Gate to envfilter.Gate
+Connect envfilter.Out to envvca.In
+Connect note.Gate to envvca.Gate
+Connect note.Velocity to envvca.Vel
+Connect envvca.Out to instrument
+
+Instrument 3 "Pressure chamber"
+Voices 4
+Add osc3
+Set osc3.Wave1 to Saw
+Set osc3.Wave2 to Tri
+Set osc3.Fine2 to -8
+Set osc3.Wave3 to Sine
+Set osc3.Tune3 to 12
+Add filter
+Set filter.Res to 0.1
+Set filter.Cutoff to 880
+Add envvca
+Set envvca.Attack to 325
+Set envvca.Decay to 650
+Set envvca.Sustain to 0.69
+Set envvca.Release to 530
+Set envvca.Level to 0.135
+Add chorus
+Set chorus.Mix to 0.47
+Set chorus.Rate to 0.26
+Connect note.Pitch to osc3.Pitch
+Connect osc3.Out to filter.In
+Connect filter.Out to envvca.In
+Connect note.Gate to envvca.Gate
+Connect note.Velocity to envvca.Vel
+Connect envvca.Out to chorus.In
+Connect chorus.Out to instrument
+
+Instrument 4 "Charge ticks"
+Voices 2
+Add additive
+Set additive.Partials to 7
+Set additive.Stretch to 0.032
+Set additive.Tilt to -0.22
+Add envvca
+Set envvca.Attack to 2
+Set envvca.Decay to 79
+Set envvca.Sustain to 0.03
+Set envvca.Release to 108
+Set envvca.Level to 0.24
+Connect note.Pitch to additive.Pitch
+Connect additive.Out to envvca.In
+Connect note.Gate to envvca.Gate
+Connect note.Velocity to envvca.Vel
+Connect envvca.Out to instrument
+
+Sketch "Brace the return"
+Bars 16
+Meter 4/4
+Tempo 132
+Loop bars 1 to 16
+Swing "16th swing" at 12
+
+Notes "Wheel pulse"
+Instrument order 1 2 3 4 1 2 6 7 8 9 3 4 5 6 1 10
+Pattern 1
+Play E1 at 0 for 2.35 velocity 0.94
+Play E1 at 3 for 0.86 velocity 0.63
+Play E2 at 6 for 1.23 velocity 0.72
+Play E1 at 8 for 1.87 velocity 0.88
+Play B1 at 11 for 0.83 velocity 0.62
+Play E1 at 13 for 1.33 velocity 0.78
+Pattern 2
+Play E1 at 0 for 2.64 velocity 0.9
+Play B1 at 3 for 0.68 velocity 0.6
+Play E1 at 5 for 1.49 velocity 0.87
+Play E1 at 8 for 2.38 velocity 0.94
+Play E2 at 11 for 0.76 velocity 0.67
+Play B1 at 14 for 1.25 velocity 0.74
+Pattern 3
+Play C2 at 0 for 2.35 velocity 0.94
+Play C2 at 3 for 0.86 velocity 0.63
+Play C3 at 6 for 1.23 velocity 0.72
+Play C2 at 8 for 1.87 velocity 0.88
+Play G2 at 11 for 0.83 velocity 0.62
+Play C2 at 13 for 1.33 velocity 0.78
+Pattern 4
+Play D2 at 0 for 2.64 velocity 0.9
+Play A2 at 3 for 0.68 velocity 0.6
+Play D2 at 5 for 1.49 velocity 0.87
+Play D2 at 8 for 2.38 velocity 0.94
+Play D3 at 11 for 0.76 velocity 0.67
+Play A2 at 14 for 1.25 velocity 0.74
+Pattern 5
+Play E1 at 0 for 5.8 velocity 0.97
+Play E1 at 7 for 2.65 velocity 0.78
+Play B1 at 11 for 2.67 velocity 0.88
+Pattern 6
+Play F1 at 0 for 2.35 velocity 0.94
+Play F1 at 3 for 0.86 velocity 0.63
+Play F2 at 6 for 1.23 velocity 0.72
+Play F1 at 8 for 1.87 velocity 0.88
+Play C2 at 11 for 0.83 velocity 0.62
+Play F1 at 13 for 1.33 velocity 0.78
+Pattern 7
+Play B1 at 0 for 2.64 velocity 0.9
+Play F#2 at 3 for 0.68 velocity 0.6
+Play B1 at 5 for 1.49 velocity 0.87
+Play B1 at 8 for 2.38 velocity 0.94
+Play B2 at 11 for 0.76 velocity 0.67
+Play F#2 at 14 for 1.25 velocity 0.74
+Pattern 8
+Play A1 at 0 for 2.35 velocity 0.94
+Play A1 at 3 for 0.86 velocity 0.63
+Play A2 at 6 for 1.23 velocity 0.72
+Play A1 at 8 for 1.87 velocity 0.88
+Play E2 at 11 for 0.83 velocity 0.62
+Play A1 at 13 for 1.33 velocity 0.78
+Pattern 9
+Play G1 at 0 for 2.35 velocity 0.94
+Play G1 at 3 for 0.86 velocity 0.63
+Play G2 at 6 for 1.23 velocity 0.72
+Play G1 at 8 for 1.87 velocity 0.88
+Play D2 at 11 for 0.83 velocity 0.62
+Play G1 at 13 for 1.33 velocity 0.78
+Pattern 10
+Play F1 at 0 for 3.7 velocity 0.94
+Play F1 at 6 for 0.95 velocity 0.66
+Play C2 at 8 for 1.9 velocity 0.7
+Play B1 at 11 for 2.26 velocity 0.86
+
+Instrument 2 notes
+Instrument order 1 2 3 4 1 5 6 7 8 9 3 10 11 6 12 13
+Pattern 1
+Play B4 at 2 for 1.74 velocity 0.88
+Play E5 at 5 for 1.26 velocity 0.9
+Play D5 at 7 for 1.5 velocity 0.71
+Play B4 at 10 for 3.8 velocity 0.91
+Pattern 2
+Play G4 at 1 for 1.45 velocity 0.58
+Play F#4 at 4 for 2.7 velocity 0.72
+Play E4 at 9 for 4.75 velocity 0.85
+Pattern 3
+Play G4 at 2 for 1.74 velocity 0.83
+Play C5 at 5 for 1.26 velocity 0.78
+Play B4 at 7 for 1.5 velocity 0.74
+Play G4 at 10 for 3.8 velocity 0.76
+Pattern 4
+Play A4 at 1 for 2.66 velocity 0.79
+Play E5 at 6 for 1.16 velocity 0.75
+Play D5 at 8 for 4.25 velocity 0.92
+Play F#4 at 14 for 0.88 velocity 0.61
+Pattern 5
+Play G4 at 1 for 1.6 velocity 0.72
+Play E4 at 4 for 2.4 velocity 0.83
+Play B4 at 9 for 1.88 velocity 0.78
+Play E5 at 12 for 2 velocity 0.85
+Pattern 6
+Play F5 at 0 for 4.26 velocity 0.91
+Play E5 at 6 for 1.2 velocity 0.76
+Play C5 at 9 for 3.4 velocity 0.81
+Play A4 at 14 for 1 velocity 0.65
+Pattern 7
+Play B4 at 0 for 2 velocity 0.87
+Play F#4 at 5 for 1.75 velocity 0.72
+Play D#4 at 8 for 3.6 velocity 0.76
+Pattern 8
+Play E4 at 2 for 1.71 velocity 0.82
+Play A4 at 5 for 1.3 velocity 0.84
+Play G4 at 7 for 1.44 velocity 0.77
+Play E4 at 10 for 4.73 velocity 0.8
+Pattern 9
+Play D4 at 1 for 2.67 velocity 0.7
+Play G4 at 6 for 1.14 velocity 0.71
+Play B4 at 9 for 2.4 velocity 0.79
+Play A4 at 12 for 1.57 velocity 0.65
+Pattern 10
+Play F#4 at 0 for 2.01 velocity 0.68
+Play A4 at 3 for 1.54 velocity 0.8
+Play E5 at 6 for 1.16 velocity 0.76
+Play D5 at 8 for 4.25 velocity 0.81
+Play E5 at 14 for 0.88 velocity 0.74
+Pattern 11
+Play B4 at 0 for 6.02 velocity 0.85
+Play E5 at 8 for 5.46 velocity 0.87
+Pattern 12
+Play B4 at 2 for 1.74 velocity 0.85
+Play E5 at 5 for 1.26 velocity 0.92
+Play D5 at 7 for 1.5 velocity 0.74
+Play B4 at 10 for 1.76 velocity 0.9
+Play G4 at 13 for 1.26 velocity 0.66
+Pattern 13
+Play F4 at 0 for 3.83 velocity 0.83
+Play A4 at 6 for 1.25 velocity 0.66
+Play D#4 at 9 for 3.45 velocity 0.79
+
+Instrument 3 notes
+Instrument order 1 0 2 3 1 4 5 6 7 8 2 3 1 5 4 9
+Pattern 1
+Play E3 at 0 for 14.3 velocity 0.74
+Play B3 at 0 for 14.3 velocity 0.74
+Play G4 at 0 for 14.3 velocity 0.74
+Pattern 2
+Play E3 at 0 for 14.3 velocity 0.74
+Play B3 at 0 for 14.3 velocity 0.74
+Play C4 at 0 for 14.3 velocity 0.74
+Pattern 3
+Play D3 at 0 for 14.3 velocity 0.74
+Play A3 at 0 for 14.3 velocity 0.74
+Play F#4 at 0 for 14.3 velocity 0.74
+Pattern 4
+Play E3 at 0 for 14.3 velocity 0.74
+Play B3 at 0 for 14.3 velocity 0.74
+Play D4 at 0 for 14.3 velocity 0.74
+Pattern 5
+Play F3 at 0 for 14.3 velocity 0.74
+Play A3 at 0 for 14.3 velocity 0.74
+Play C4 at 0 for 14.3 velocity 0.74
+Pattern 6
+Play F#3 at 0 for 14.3 velocity 0.74
+Play B3 at 0 for 14.3 velocity 0.74
+Play D#4 at 0 for 14.3 velocity 0.74
+Pattern 7
+Play A3 at 0 for 14.3 velocity 0.74
+Play C4 at 0 for 14.3 velocity 0.74
+Play E4 at 0 for 14.3 velocity 0.74
+Pattern 8
+Play G3 at 0 for 14.3 velocity 0.74
+Play B3 at 0 for 14.3 velocity 0.74
+Play D4 at 0 for 14.3 velocity 0.74
+Pattern 9
+Play F3 at 0 for 14.3 velocity 0.74
+Play A3 at 0 for 14.3 velocity 0.74
+Play B3 at 0 for 14.3 velocity 0.74
+
+Instrument 4 notes
+Instrument order 0 1 0 2 3 1 4 2 5 6 7 2 0 4 3 0
+Pattern 1
+Play E5 at 0 for 0.83 velocity 0.78
+Play B4 at 3 for 0.83 velocity 0.55
+Play G4 at 6 for 0.83 velocity 0.72
+Play E5 at 8 for 0.83 velocity 0.67
+Play B4 at 11 for 0.83 velocity 0.5
+Play G5 at 14 for 0.83 velocity 0.69
+Pattern 2
+Play A4 at 0 for 0.83 velocity 0.78
+Play D5 at 3 for 0.83 velocity 0.55
+Play A4 at 6 for 0.83 velocity 0.72
+Play F#5 at 8 for 0.83 velocity 0.67
+Play A4 at 11 for 0.83 velocity 0.5
+Play D5 at 14 for 0.83 velocity 0.69
+Pattern 3
+Play E5 at 0 for 0.83 velocity 0.78
+Play G4 at 3 for 0.83 velocity 0.55
+Play B4 at 6 for 0.83 velocity 0.72
+Play E5 at 8 for 0.83 velocity 0.67
+Play G5 at 11 for 0.83 velocity 0.5
+Play B4 at 14 for 0.83 velocity 0.69
+Pattern 4
+Play F5 at 0 for 0.83 velocity 0.78
+Play C5 at 3 for 0.83 velocity 0.55
+Play A4 at 6 for 0.83 velocity 0.72
+Play F5 at 8 for 0.83 velocity 0.67
+Play C5 at 11 for 0.83 velocity 0.5
+Play A5 at 14 for 0.83 velocity 0.69
+Pattern 5
+Play A4 at 0 for 0.83 velocity 0.78
+Play E5 at 3 for 0.83 velocity 0.55
+Play C5 at 6 for 0.83 velocity 0.72
+Play A4 at 8 for 0.83 velocity 0.67
+Play B4 at 11 for 0.83 velocity 0.5
+Play C5 at 14 for 0.83 velocity 0.69
+Pattern 6
+Play G4 at 0 for 0.83 velocity 0.78
+Play D5 at 3 for 0.83 velocity 0.55
+Play B4 at 6 for 0.83 velocity 0.72
+Play G4 at 8 for 0.83 velocity 0.67
+Play B4 at 11 for 0.83 velocity 0.5
+Play D5 at 14 for 0.83 velocity 0.69
+Pattern 7
+Play C5 at 0 for 0.83 velocity 0.78
+Play G4 at 3 for 0.83 velocity 0.55
+Play B4 at 6 for 0.83 velocity 0.72
+Play C5 at 8 for 0.83 velocity 0.67
+Play G5 at 11 for 0.83 velocity 0.5
+Play E5 at 14 for 0.83 velocity 0.69
+
+Drums "Steel landing"
+Pad 1 plays kick on 1/16
+Pad 2 plays snare on 1/16
+Pad 3 plays hat on 1/16
+Pad 4 plays tom on 1/16
+Pad 5 plays rim on 1/16
+Drum order 1 2 1 3 4 5 4 6 7 5 7 8 9 10 4 11
+Beat 1
+Hits 1 at 0 6 10
+Hits 2 at 8
+Hits 3 at 2 6 10 14
+Hits 5 at 3 11
+Beat 2
+Hits 1 at 0 5 10 14
+Hits 2 at 8
+Hits 3 at 2 6 10 14
+Hits 5 at 7 13
+Beat 3
+Hits 1 at 0 6 10
+Hits 2 at 8
+Hits 3 at 2 6 10
+Hits 4 at 12 14
+Hits 5 at 3 7
+Hit 2 at 15 velocity 0.54 ratchets 2 roll build
+Beat 4
+Hits 1 at 0 6 8 11
+Hits 2 at 4 12
+Hits 3 at 2 6 10 14
+Hits 5 at 3 9 15
+Hit 3 at 0 velocity 0.39
+Hit 3 at 4 velocity 0.39
+Hit 3 at 8 velocity 0.39
+Hit 3 at 12 velocity 0.39
+Hit 2 at 15 velocity 0.28
+Beat 5
+Hits 1 at 0 5 8 14
+Hits 2 at 4 12
+Hits 3 at 2 6 10 14
+Hits 4 at 11
+Hits 5 at 3 7 9
+Hit 3 at 0 velocity 0.39
+Hit 3 at 4 velocity 0.39
+Hit 3 at 8 velocity 0.39
+Hit 3 at 12 velocity 0.39
+Hit 2 at 15 velocity 0.28
+Beat 6
+Hits 1 at 0 6 8
+Hits 2 at 4 12
+Hits 3 at 2 6 10
+Hits 4 at 11 14
+Hits 5 at 3 7
+Hit 2 at 15 velocity 0.54 ratchets 2 roll build
+Beat 7
+Hits 1 at 0 3 6 10
+Hits 2 at 4 12
+Hits 3 at 2 6 10 14
+Hits 4 at 13
+Hits 5 at 1 7 11
+Hit 3 at 0 velocity 0.39
+Hit 3 at 4 velocity 0.39
+Hit 3 at 8 velocity 0.39
+Hit 3 at 12 velocity 0.39
+Hit 2 at 15 velocity 0.28
+Beat 8
+Hits 1 at 0 3 6 10
+Hits 2 at 4 12
+Hits 3 at 2 6 8
+Hits 4 at 11 13 15
+Hits 5 at 1 7
+Hit 3 at 0 velocity 0.39
+Hit 3 at 4 velocity 0.39
+Hit 3 at 12 velocity 0.39
+Hit 2 at 15 velocity 0.28
+Beat 9
+Hits 1 at 0 7
+Hits 3 at 2 10
+Hits 4 at 8
+Hits 5 at 3 11
+Beat 10
+Hits 1 at 0 6 8
+Hits 2 at 8 12
+Hits 3 at 2 6 10 14
+Hits 4 at 5 11
+Hits 5 at 3 9
+Hit 2 at 15 velocity 0.54 ratchets 2 roll build
+Beat 11
+Hits 1 at 0 6 10
+Hits 2 at 4
+Hits 3 at 2 6 10
+Hits 4 at 8 9 11 14
+Hits 5 at 3 7
+Hit 2 at 12 velocity 0.72 ratchets 3 roll fade
+
+Kit "Dry dock"
+Pad 1 {"name":"Piston","level":0.77,"pan":0}
+Voices 1
+Add kick
+Set kick.Tune to -2
+Set kick.Decay to 245
+Set kick.Sweep to 21
+Set kick.Drive to 1.44
+Connect note.Trigger to kick.Trigger
+Connect note.Velocity to kick.Velocity
+Connect kick.Out to instrument
+Pad 2 {"name":"Latch","level":0.38,"pan":0}
+Voices 1
+Add snare
+Set snare.Tune to -1
+Set snare.Decay to 198
+Set snare.Sweep to 4
+Set snare.Drive to 1.2
+Connect note.Trigger to snare.Trigger
+Connect note.Velocity to snare.Velocity
+Connect snare.Out to instrument
+Pad 3 {"name":"Tick","level":0.14,"pan":0.31}
+Voices 1
+Add metal
+Set metal.Tune to 8
+Set metal.Decay to 64
+Set metal.Sweep to 0
+Set metal.Drive to 1.05
+Connect note.Trigger to metal.Trigger
+Connect note.Velocity to metal.Velocity
+Connect metal.Out to instrument
+Pad 4 {"name":"Fall","level":0.46,"pan":-0.17}
+Voices 1
+Add kick
+Set kick.Tune to 7
+Set kick.Decay to 211
+Set kick.Sweep to 10
+Set kick.Drive to 2.16
+Connect note.Trigger to kick.Trigger
+Connect note.Velocity to kick.Velocity
+Connect kick.Out to instrument
+Pad 5 {"name":"Rail","level":0.15,"pan":-0.49}
+Voices 1
+Add metal
+Set metal.Tune to -14
+Set metal.Decay to 98
+Set metal.Sweep to 4
+Set metal.Drive to 1.61
+Connect note.Trigger to metal.Trigger
+Connect note.Velocity to metal.Velocity
+Connect metal.Out to instrument
+Kit bus "Steel"
+Connect kit.Pair to instrument

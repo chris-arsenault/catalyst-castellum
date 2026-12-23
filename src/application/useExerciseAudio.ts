@@ -1,12 +1,12 @@
 import { useEffect, useMemo } from "react";
-import { attachMusicCueInputs, type MusicCueInputs } from "../audio";
+import { createEncounterEffects, attachMusicCueInputs, type MusicCueInputs } from "../audio";
 import type { ExerciseState } from "../game/exercise";
 
 const cueSource = () => {
   let current: MusicCueInputs = {
     inSession: false,
     phase: null,
-    assaultTheme: "standard",
+    assaultTheme: "harker",
     coreIntegrityFraction: 1,
   };
   const listeners = new Set<(inputs: MusicCueInputs) => void>();
@@ -25,19 +25,24 @@ const cueSource = () => {
   };
 };
 
+const phaseFor = (phase: ExerciseState["encounter"]["phase"] | null): MusicCueInputs["phase"] => {
+  if (phase === "complete") return "round_result";
+  if (phase === "timeout") return "defeat";
+  return phase;
+};
+
 export const useExerciseAudio = (state: ExerciseState | null) => {
+  const effects = useMemo(() => createEncounterEffects(), []);
   const source = useMemo(() => cueSource(), []);
   useEffect(() => attachMusicCueInputs(source), [source]);
   useEffect(() => {
-    let phase: MusicCueInputs["phase"] = null;
-    if (state?.encounter.phase === "complete") phase = "round_result";
-    else if (state?.encounter.phase === "timeout") phase = "defeat";
-    else phase = state?.encounter.phase ?? null;
+    const encounter = state?.encounter ?? null;
+    effects(encounter);
     source.update({
       inSession: state !== null,
-      assaultTheme: "standard",
-      phase,
-      coreIntegrityFraction: (state?.encounter.coreIntegrity ?? 100) / 100,
+      assaultTheme: "harker",
+      phase: phaseFor(encounter?.phase ?? null),
+      coreIntegrityFraction: (encounter?.coreIntegrity ?? 100) / 100,
     });
-  }, [source, state]);
+  }, [source, state, effects]);
 };

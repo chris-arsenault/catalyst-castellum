@@ -167,6 +167,7 @@ export const useExerciseSession = (
       command.type === "retry_wave" ||
       command.type === "restart_exercise"
     ) {
+      preferences.focusRoute(null);
       changeInteraction({ kind: "inspect", towerId: null });
       clock.resetClock();
     }

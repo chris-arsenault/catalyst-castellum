@@ -43,7 +43,7 @@
     "sequence": 0,
     "command": {
       "type": "place_tower",
-      "chassisId": "flash_chamber",
+      "chassisId": "carbon_burner",
       "anchor": {
         "column": 31,
         "elevation": 5
@@ -72,8 +72,16 @@
     "tick": 0,
     "sequence": 2,
     "command": {
+      "type": "start_assault"
+    }
+  },
+  {
+    "waveIndex": 2,
+    "tick": 0,
+    "sequence": 0,
+    "command": {
       "type": "place_tower",
-      "chassisId": "carbon_burner",
+      "chassisId": "flash_chamber",
       "anchor": {
         "column": 31,
         "elevation": 6
@@ -83,17 +91,9 @@
     }
   },
   {
-    "waveIndex": 1,
-    "tick": 0,
-    "sequence": 3,
-    "command": {
-      "type": "start_assault"
-    }
-  },
-  {
     "waveIndex": 2,
     "tick": 0,
-    "sequence": 0,
+    "sequence": 1,
     "command": {
       "type": "place_tower",
       "chassisId": "flash_chamber",
@@ -108,7 +108,7 @@
   {
     "waveIndex": 2,
     "tick": 0,
-    "sequence": 1,
+    "sequence": 2,
     "command": {
       "type": "start_assault"
     }
@@ -122,7 +122,7 @@
       "chassisId": "flash_chamber",
       "anchor": {
         "column": 40,
-        "elevation": 7
+        "elevation": 12
       },
       "mountFace": "right_wall",
       "orientation": "left"
@@ -133,6 +133,36 @@
     "tick": 0,
     "sequence": 1,
     "command": {
+      "type": "place_tower",
+      "chassisId": "carbon_burner",
+      "anchor": {
+        "column": 31,
+        "elevation": 15
+      },
+      "mountFace": "left_wall",
+      "orientation": "right"
+    }
+  },
+  {
+    "waveIndex": 3,
+    "tick": 0,
+    "sequence": 2,
+    "command": {
+      "type": "place_tower",
+      "chassisId": "carbon_burner",
+      "anchor": {
+        "column": 20,
+        "elevation": 12
+      },
+      "mountFace": "left_wall",
+      "orientation": "right"
+    }
+  },
+  {
+    "waveIndex": 3,
+    "tick": 0,
+    "sequence": 3,
+    "command": {
       "type": "start_assault"
     }
   },
@@ -142,9 +172,54 @@
     "sequence": 0,
     "command": {
       "type": "place_tower",
+      "chassisId": "carbon_burner",
+      "anchor": {
+        "column": 40,
+        "elevation": 13
+      },
+      "mountFace": "right_wall",
+      "orientation": "left"
+    }
+  },
+  {
+    "waveIndex": 4,
+    "tick": 0,
+    "sequence": 1,
+    "command": {
+      "type": "place_tower",
+      "chassisId": "carbon_burner",
+      "anchor": {
+        "column": 29,
+        "elevation": 15
+      },
+      "mountFace": "right_wall",
+      "orientation": "left"
+    }
+  },
+  {
+    "waveIndex": 4,
+    "tick": 0,
+    "sequence": 2,
+    "command": {
+      "type": "place_tower",
       "chassisId": "flash_chamber",
       "anchor": {
-        "column": 31,
+        "column": 40,
+        "elevation": 7
+      },
+      "mountFace": "right_wall",
+      "orientation": "left"
+    }
+  },
+  {
+    "waveIndex": 4,
+    "tick": 0,
+    "sequence": 3,
+    "command": {
+      "type": "place_tower",
+      "chassisId": "flash_chamber",
+      "anchor": {
+        "column": 42,
         "elevation": 7
       },
       "mountFace": "left_wall",
@@ -154,7 +229,7 @@
   {
     "waveIndex": 4,
     "tick": 0,
-    "sequence": 1,
+    "sequence": 4,
     "command": {
       "type": "start_assault"
     }

@@ -55,6 +55,12 @@ const choices = (
 const validateNumbers = (tower: TowerDefinition, path: string, issues: Issues): void => {
   positive(tower.buildCost, `${path}.buildCost`, issues);
   bounded(tower.recoveryRatio, 0, 1, `${path}.recoveryRatio`, issues);
+  if (tower.buildRecoveryRatio !== undefined)
+    bounded(tower.buildRecoveryRatio, 0, 1, `${path}.buildRecoveryRatio`, issues);
+  if (tower.upgradeLimit !== undefined) {
+    integer(tower.upgradeLimit, `${path}.upgradeLimit`, issues);
+    bounded(tower.upgradeLimit, 0, tower.upgrades.length, `${path}.upgradeLimit`, issues);
+  }
   for (const [dimension, value] of Object.entries(tower.footprint)) {
     positive(value, `${path}.footprint.${dimension}`, issues);
     integer(value, `${path}.footprint.${dimension}`, issues);

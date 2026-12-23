@@ -39,6 +39,7 @@ const MOODS: Record<string, StemMood> = {
   "interlude/defeat": { levels: levels(0, 0.65, 1, 0, 0.55), reverb: 0.6, leadDelay: 0.25 },
   "assault/steady": { levels: levels(1, 0, 1, 1, 0.85), reverb: 0.08, leadDelay: 0 },
   "assault/strained": { levels: levels(1, 1, 1, 1, 1), reverb: 0.08, leadDelay: 0.15 },
+  "harker/full": { levels: levels(1, 1, 1, 1, 0.9), reverb: 0.05, leadDelay: 0 },
   "danger/full": { levels: levels(1, 1, 1, 1, 1), reverb: 0.1, leadDelay: 0.22 },
   "boss/full": { levels: levels(1, 1, 1, 1, 1), reverb: 0.2, leadDelay: 0.16 },
 };

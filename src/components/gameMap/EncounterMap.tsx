@@ -83,9 +83,6 @@ export const EncounterMap = () => {
         onWheel={(event) => event.stopPropagation()}
       >
         <CameraButtons camera={camera} />
-        {selection && (
-          <p className="encounter-keyboard-hint">{translator.text("catalyst.keyboard")}</p>
-        )}
         {hover.hoveredEnemyId !== null && (
           <div className="tactical-enemy-inspection">
             <TacticalEnemyTooltip enemyId={hover.hoveredEnemyId} />

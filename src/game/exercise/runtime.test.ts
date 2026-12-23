@@ -35,10 +35,10 @@ describe("five-wave exercise lifecycle", () => {
     expect(finished.encounter.phase).toBe("complete");
     expect(finished.encounter.coreIntegrity).toBe(100);
     expect(finished.encounter.stats.killed).toBe(4);
-    expect(finished.encounter.matter).toBe(65);
+    expect(finished.encounter.matter).toBe(45);
     const resumed = runtime.load(runtime.save(finished))!;
     const repeated = runtime.advanceTicks(resumed, 10);
-    expect(repeated.encounter.matter).toBe(65);
+    expect(repeated.encounter.matter).toBe(45);
     expect(repeated.settledEncounterIds).toHaveLength(1);
     const next = runtime.execute(repeated, { type: "continue_wave" }).state;
     expect(next.waveIndex).toBe(1);
@@ -58,7 +58,7 @@ describe("five-wave exercise lifecycle", () => {
     expect(retry.state.encounter).toEqual(before.encounter);
     expect(retry.state.reports).toEqual([]);
     expect(retry.state.settledEncounterIds).toEqual([]);
-    expect(finish(retry.state).encounter.matter).toBe(65);
+    expect(finish(retry.state).encounter.matter).toBe(45);
   });
 
   it("idle play loses and retry restores the current wave rather than earlier purchases", () => {
@@ -161,5 +161,39 @@ describe("exercise discarded charge", () => {
     expect(restarted.discardedReports[0]!.report.accounting.cleanup).toBeCloseTo(charge, 9);
     expect(restarted.discardedReports[0]!.report.remainingCharge).toBe(0);
     expect(runtime.load(runtime.save(restarted))).toEqual(restarted);
+  });
+});
+
+describe("rebuilding between waves", () => {
+  it("pays for survival even when every enemy breaches and pays only once", () => {
+    const leaked = finish(runtime.create());
+    expect(leaked.encounter.stats.matterHarvested).toBe(0);
+    expect(leaked.encounter.matter).toBe(85);
+    const resumed = runtime.load(runtime.save(leaked))!;
+    expect(runtime.advanceTicks(resumed, 1).encounter.matter).toBe(85);
+    resumed.encounter.matter -= 5;
+    expect(runtime.load(JSON.stringify(resumed))).toBeNull();
+  });
+
+  it("limits specializations, refunds the whole build and retains combat recovery costs", () => {
+    const towerId = "tower:harker-catalyst:1";
+    const upgrade = { type: "upgrade_tower", towerId, upgradeId: "precision_long" } as const;
+    const first = runtime.execute(defended(), upgrade);
+    expect(first.decision.cost).toBe(15);
+    const state = runtime.load(runtime.save(first.state))!;
+    expect(state.encounter.matter).toBe(10);
+    const other = { ...upgrade, upgradeId: "precision_rapid" } as const;
+    expect(runtime.execute(state, other).decision.code).toBe("already_complete");
+    const dismantle = { type: "dismantle_tower", towerId } as const;
+    const sale = runtime.execute(state, dismantle);
+    expect(sale.decision.refund).toBe(35);
+    expect(sale.state.encounter.matter).toBe(45);
+    expect(runtime.load(runtime.save(sale.state))).toEqual(sale.state);
+    const live = runtime.execute(state, { type: "start_assault" }).state;
+    expect(runtime.execute(live, dismantle).decision.refund).toBe(26);
+    const tower = state.encounter.towers[towerId]!;
+    tower.upgrades.push("precision_rapid");
+    tower.totalMatterSpent += 15;
+    expect(runtime.load(JSON.stringify(state))).toBeNull();
   });
 });

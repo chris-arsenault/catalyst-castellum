@@ -1,7 +1,9 @@
 import type { EncounterResult } from "../../game/tactical";
-import type { ExerciseRuntime, ExerciseState } from "../../game/exercise";
+import { waveReward, type ExerciseRuntime, type ExerciseState } from "../../game/exercise";
 import type { ExerciseSessionController } from "../../application/useExerciseSession";
 import { useEncounterControls } from "../../application/encounterSurface";
+import { enemyCopy } from "../../presentation/entityCopy";
+import { traitKey } from "../../presentation/harkerThreats";
 import { ReportStats } from "../WaveReport";
 import type { TacticalPresentation } from "../../presentation/tactical";
 
@@ -37,26 +39,14 @@ export const ExerciseReport = ({
     { label: translator.text("ui.progress.breaches"), value: String(report.breached) },
     {
       label: translator.text("ui.progress.core"),
-      value: formatters.number(state.encounter.coreIntegrity),
+      value: formatters.percent(state.encounter.coreIntegrity / 100, 0),
     },
   ];
 
   return (
     <section className="exercise-report" data-testid="exercise-report" aria-live="polite">
       <h2>{translator.text(reportTitle(result.termination, final))}</h2>
-      <ReportStats entries={stats} />
-      <h3>{translator.text("catalyst.routes")}</h3>
-      {Object.keys(report.breachesByRoute).length > 0 ? (
-        <ul>
-          {Object.entries(report.breachesByRoute).map(([route, count]) => (
-            <li key={route}>{translator.text("catalyst.routeBreaches", { route, count })}</li>
-          ))}
-        </ul>
-      ) : (
-        <p>{translator.text("catalyst.clearRoutes")}</p>
-      )}
-      {report.catalyst && <ChargeReport catalyst={report.catalyst} />}
-      {report.catalyst && <DeviceReport catalyst={report.catalyst} />}
+      <RunScore state={state} final={final} />
       <div className="exercise-actions">
         {complete && !final && (
           <button
@@ -73,7 +63,65 @@ export const ExerciseReport = ({
           </button>
         )}
       </div>
+      <ReportStats entries={stats} />
+      {complete && (
+        <p className="exercise-reward">
+          {translator.text("catalyst.earned", {
+            matter: formatters.number(waveReward(runtime.context(state))),
+          })}
+        </p>
+      )}
+      <RouteReport report={report} guidance={Boolean(controller.session?.guidance) && !final} />
+      {report.catalyst && <DeviceReport catalyst={report.catalyst} />}
     </section>
+  );
+};
+
+const LastBreach = ({ guidance }: { guidance: boolean }) => {
+  const { encounter, presentation } = useEncounterControls();
+  const { translator, enemyDefinition } = presentation;
+  const breach = encounter.events.find(
+    (event) => event.encounterId === encounter.definition.id && event.code === "core_breached"
+  );
+  if (!breach || !("enemyType" in breach.parameters) || !("coreDamage" in breach.parameters))
+    return null;
+  const { enemyType, coreDamage } = breach.parameters;
+  const name = enemyCopy(enemyDefinition(enemyType), translator).name;
+  return (
+    <>
+      <p className="coverage-warning">
+        {translator.text("catalyst.lastBreach", { name, damage: coreDamage })}
+      </p>
+      {guidance && <p>{translator.text(traitKey(enemyType))}</p>}
+    </>
+  );
+};
+
+const RouteReport = ({
+  report,
+  guidance,
+}: {
+  report: EncounterResult["report"];
+  guidance: boolean;
+}) => {
+  const { translator } = useEncounterControls().presentation;
+  return (
+    <>
+      <h3>{translator.text("catalyst.routes")}</h3>
+      {Object.keys(report.breachesByRoute).length > 0 ? (
+        <ul>
+          {Object.entries(report.breachesByRoute).map(([route, count]) => (
+            <li key={route}>{translator.text("catalyst.routeBreaches", { route, count })}</li>
+          ))}
+        </ul>
+      ) : (
+        <p>{translator.text("catalyst.clearRoutes")}</p>
+      )}
+      {report.breached > 0 && <LastBreach guidance={guidance} />}
+      {report.breached > 0 && guidance && (
+        <p className="exercise-guidance">{translator.text("catalyst.reinforce")}</p>
+      )}
+    </>
   );
 };
 
@@ -87,7 +135,9 @@ const DeviceReport = ({
   const label = (id: string) => sourceLabel(catalyst, id, presentation);
   return (
     <>
-      <h3>{translator.text("catalyst.directOutput")}</h3>
+      {Object.values(catalyst.directBySource).some((source) => source.shots > 0) && (
+        <h3>{translator.text("catalyst.directOutput")}</h3>
+      )}
       <ul>
         {Object.entries(catalyst.directBySource)
           .filter(([, result]) => result.shots > 0 || result.damage > 0)
@@ -102,19 +152,24 @@ const DeviceReport = ({
             </li>
           ))}
       </ul>
-      <h3>{translator.text("catalyst.fieldExposure")}</h3>
-      <ul>
-        {Object.entries(catalyst.fieldByDevice).map(([id, result]) => (
-          <li key={id}>
-            {label(id)}:{" "}
-            {translator.text("catalyst.fieldStats", {
-              active: formatters.number(result.activeSeconds, 1),
-              serviced: formatters.number(result.servicedEnemySeconds, 1),
-            })}
-          </li>
-        ))}
-      </ul>
-      <p>{translator.text("catalyst.fieldExposureDetail")}</p>
+      {catalyst.accounting.accepted > 0 && <ChargeReport catalyst={catalyst} />}
+      {Object.keys(catalyst.fieldByDevice).length > 0 && (
+        <>
+          <h3>{translator.text("catalyst.fieldExposure")}</h3>
+          <ul>
+            {Object.entries(catalyst.fieldByDevice).map(([id, result]) => (
+              <li key={id}>
+                {label(id)}:{" "}
+                {translator.text("catalyst.fieldStats", {
+                  active: formatters.number(result.activeSeconds, 1),
+                  serviced: formatters.number(result.servicedEnemySeconds, 1),
+                })}
+              </li>
+            ))}
+          </ul>
+          <p>{translator.text("catalyst.fieldExposureDetail")}</p>
+        </>
+      )}
     </>
   );
 };
@@ -164,18 +219,36 @@ const ChargeReport = ({
     <>
       <h3>{translator.text("catalyst.accounting")}</h3>
       <ReportStats entries={chargeStats} />
-      <h3>{translator.text("catalyst.assists")}</h3>
-      <ul>
-        {Object.entries(catalyst.accountingBySource)
-          .filter(([, account]) => account.consumed > 0)
-          .map(([id, account]) => {
-            return (
-              <li key={id}>
-                {sourceLabel(catalyst, id, presentation)}: {formatters.number(account.consumed)}
-              </li>
-            );
-          })}
-      </ul>
+      {catalyst.accounting.consumed > 0 && (
+        <>
+          <h3>{translator.text("catalyst.assists")}</h3>
+          <ul>
+            {Object.entries(catalyst.accountingBySource)
+              .filter(([, account]) => account.consumed > 0)
+              .map(([id, account]) => {
+                return (
+                  <li key={id}>
+                    {sourceLabel(catalyst, id, presentation)}: {formatters.number(account.consumed)}
+                  </li>
+                );
+              })}
+          </ul>
+        </>
+      )}
     </>
+  );
+};
+
+const RunScore = ({ state, final }: { state: ExerciseState; final: boolean }) => {
+  const { translator } = useEncounterControls().presentation;
+  if (!final) return null;
+  const breaches = state.reports.reduce((total, entry) => total + entry.report.breached, 0);
+  const kills = state.reports.reduce((total, entry) => total + entry.report.killed, 0);
+  return (
+    <div className="run-score">
+      <p className="crew-line">{translator.text("catalyst.victory")}</p>
+      {breaches === 0 && <strong>{translator.text("catalyst.perfect")}</strong>}
+      <p>{translator.text("catalyst.runScore", { kills, breaches })}</p>
+    </div>
   );
 };

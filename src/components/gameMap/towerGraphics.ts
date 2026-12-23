@@ -42,87 +42,110 @@ const shell = (
     .stroke({ color, width: selected ? 3 : 2, alpha: 0.96 * alpha });
 };
 
+const silhouette = (
+  graphics: Graphics,
+  center: Point,
+  direction: Point,
+  points: readonly [number, number][]
+) =>
+  graphics.poly(
+    points.flatMap(([forward, side]) => {
+      const { x, y } = pointAt(center, direction, forward, side);
+      return [x, y];
+    }),
+    true
+  );
+
 const drawFlashChamber = (
   graphics: Graphics,
   center: Point,
-  origin: Point,
   direction: Point,
   color: number,
   selected: boolean,
   alpha: number
 ): void => {
+  const muzzle = pointAt(center, direction, 19);
+  line(graphics, center, muzzle, 0x091715, 9, alpha);
+  line(graphics, center, muzzle, color, 5, alpha);
+  line(graphics, center, muzzle, 0xfffadf, 1.5, alpha);
+  line(
+    graphics,
+    pointAt(muzzle, direction, 0, -3),
+    pointAt(muzzle, direction, 0, 3),
+    0xa9beb0,
+    4,
+    alpha
+  );
   shell(graphics, center, color, selected, alpha);
   graphics.circle(center.x, center.y, 6).stroke({ color, width: 2, alpha });
-  graphics.circle(center.x, center.y, 2.5).fill({ color, alpha });
-  line(graphics, pointAt(center, direction, 7), pointAt(origin, direction, 13), color, 6, alpha);
-  graphics.circle(origin.x, origin.y, 4).stroke({ color: 0xf8ebbd, width: 1.5, alpha });
+  graphics.circle(center.x, center.y, 2.5).fill({ color: 0xfffadf, alpha });
 };
 
 const drawCausticJet = (
   graphics: Graphics,
   center: Point,
-  origin: Point,
   direction: Point,
   color: number,
   alpha: number
 ): void => {
+  silhouette(graphics, center, direction, [
+    [0, -8],
+    [18, 0],
+    [0, 8],
+  ])
+    .fill({ color, alpha })
+    .stroke({ color: 0x091715, width: 2, alpha });
+  line(graphics, center, pointAt(center, direction, 10), 0xfffadf, 2, alpha);
   for (const side of [-5, 5]) {
-    const tank = pointAt(center, direction, -1, side);
+    const tank = pointAt(center, direction, -3, side);
     graphics
       .circle(tank.x, tank.y, 5)
       .fill({ color: 0x0b1713, alpha })
       .stroke({ color, width: 2, alpha });
-    line(graphics, tank, pointAt(origin, direction, -2), color, 1.5, alpha * 0.75);
+    graphics.circle(tank.x, tank.y, 2).fill({ color: 0xfffadf, alpha });
   }
-  const nozzleBase = pointAt(origin, direction, -5);
-  const nozzleTip = pointAt(origin, direction, 9);
-  graphics
-    .poly([
-      pointAt(nozzleBase, direction, 0, -5).x,
-      pointAt(nozzleBase, direction, 0, -5).y,
-      pointAt(nozzleBase, direction, 0, 5).x,
-      pointAt(nozzleBase, direction, 0, 5).y,
-      nozzleTip.x,
-      nozzleTip.y,
-    ])
-    .fill({ color, alpha: 0.72 * alpha })
-    .stroke({ color: 0xf4b778, width: 1, alpha });
 };
 
 const drawCarbonBurner = (
   graphics: Graphics,
   center: Point,
-  origin: Point,
   direction: Point,
   color: number,
   alpha: number
 ): void => {
-  const rear = pointAt(center, direction, -8);
-  const throat = pointAt(origin, direction, 4);
-  graphics
-    .poly([
-      pointAt(rear, direction, 0, -7).x,
-      pointAt(rear, direction, 0, -7).y,
-      pointAt(rear, direction, 0, 7).x,
-      pointAt(rear, direction, 0, 7).y,
-      pointAt(throat, direction, 0, 4).x,
-      pointAt(throat, direction, 0, 4).y,
-      pointAt(throat, direction, 0, -4).x,
-      pointAt(throat, direction, 0, -4).y,
-    ])
-    .fill({ color: 0x17130d, alpha })
-    .stroke({ color, width: 2, alpha });
+  silhouette(graphics, center, direction, [
+    [4, -3],
+    [14, -8],
+    [14, 8],
+    [4, 3],
+  ])
+    .fill({ color, alpha })
+    .stroke({ color: 0x091715, width: 2, alpha });
   line(
     graphics,
-    pointAt(center, direction, -5),
-    pointAt(origin, direction, 10),
+    pointAt(center, direction, 14, -6),
+    pointAt(center, direction, 14, 6),
     0xffd078,
-    3,
+    2,
     alpha
   );
-  for (const side of [-7, 7]) {
-    const intake = pointAt(center, direction, -7, side);
-    graphics.circle(intake.x, intake.y, 2.5).fill({ color, alpha: 0.8 * alpha });
+  silhouette(graphics, center, direction, [
+    [-10, -8],
+    [7, -8],
+    [7, 8],
+    [-10, 8],
+  ])
+    .fill({ color: 0x17130d, alpha })
+    .stroke({ color: 0xa9beb0, width: 2, alpha });
+  for (const forward of [-6, -1, 4]) {
+    line(
+      graphics,
+      pointAt(center, direction, forward + 1, -4),
+      pointAt(center, direction, forward - 1, 4),
+      color,
+      3,
+      alpha
+    );
   }
 };
 
@@ -152,20 +175,22 @@ const drawQuenchCoil = (
   color: number,
   alpha: number
 ): void => {
-  shell(graphics, center, color, false, alpha);
-  for (const forward of [-5, 0, 5]) {
-    const coil = pointAt(center, direction, forward);
-    graphics.circle(coil.x, coil.y, 6).stroke({ color, width: 2, alpha });
+  const terminal = pointAt(center, direction, 9);
+  graphics
+    .circle(terminal.x, terminal.y, 5)
+    .fill({ color, alpha })
+    .stroke({ color: 0x091715, width: 2, alpha });
+  for (const forward of [-6, 0, 6]) {
+    const coil = silhouette(graphics, center, direction, [
+      [forward, -11],
+      [forward - 3, 0],
+      [forward, 11],
+      [forward - 5, 11],
+      [forward - 8, 0],
+      [forward - 5, -11],
+    ]);
+    coil.fill({ color, alpha }).stroke({ color: 0x091715, width: 1.5, alpha });
   }
-  const terminal = pointAt(center, direction, 10);
-  line(
-    graphics,
-    pointAt(terminal, direction, 0, -7),
-    pointAt(terminal, direction, 0, 7),
-    color,
-    2,
-    alpha
-  );
 };
 
 const drawWashHead = (
@@ -196,21 +221,29 @@ const drawWashHead = (
 const drawCarbonylMarker = (
   graphics: Graphics,
   center: Point,
-  origin: Point,
   direction: Point,
   color: number,
   alpha: number
 ): void => {
-  const rear = pointAt(center, direction, -8);
-  const front = pointAt(center, direction, 8);
-  const left = pointAt(center, direction, 0, -7);
-  const right = pointAt(center, direction, 0, 7);
-  graphics
-    .poly([rear.x, rear.y, left.x, left.y, front.x, front.y, right.x, right.y], true)
-    .fill({ color: 0x0b1713, alpha })
-    .stroke({ color, width: 2, alpha });
-  graphics.circle(center.x, center.y, 4).fill({ color, alpha: 0.66 * alpha });
-  line(graphics, front, pointAt(origin, direction, 13), color, 2, alpha);
+  for (const side of [-1, 1]) {
+    const joint = pointAt(center, direction, 0, 10 * side);
+    line(graphics, pointAt(center, direction, -9), joint, 0x789a90, 4, alpha);
+    line(graphics, joint, pointAt(center, direction, 9, 10 * side), color, 3, alpha);
+  }
+  silhouette(graphics, center, direction, [
+    [-9, 0],
+    [0, -7],
+    [13, 0],
+    [0, 7],
+  ])
+    .fill({ color, alpha })
+    .stroke({ color: 0x091715, width: 2, alpha });
+  silhouette(graphics, center, direction, [
+    [-4, 0],
+    [0, -3],
+    [8, 0],
+    [0, 3],
+  ]).fill({ color: 0xebffff, alpha });
 };
 
 export const drawTowerApparatus = (
@@ -224,37 +257,34 @@ export const drawTowerApparatus = (
   alpha: number
 ): void => {
   if (chassisId === "flash_chamber")
-    drawFlashChamber(graphics, center, origin, direction, color, selected, alpha);
-  else if (chassisId === "caustic_jet")
-    drawCausticJet(graphics, center, origin, direction, color, alpha);
+    drawFlashChamber(graphics, center, direction, color, selected, alpha);
+  else if (chassisId === "caustic_jet") drawCausticJet(graphics, center, direction, color, alpha);
   else if (chassisId === "carbon_burner")
-    drawCarbonBurner(graphics, center, origin, direction, color, alpha);
+    drawCarbonBurner(graphics, center, direction, color, alpha);
   else if (chassisId === "acid_pot") drawAcidPot(graphics, center, origin, direction, color, alpha);
   else if (chassisId === "quench_coil") drawQuenchCoil(graphics, center, direction, color, alpha);
   else if (chassisId === "wash_head")
     drawWashHead(graphics, center, origin, direction, color, alpha);
-  else drawCarbonylMarker(graphics, center, origin, direction, color, alpha);
+  else drawCarbonylMarker(graphics, center, direction, color, alpha);
 };
 
-const drawFlashAttack = (
+type AttackArtist = (
   graphics: Graphics,
   source: Point,
   target: Point,
   color: number,
   alpha: number
-) => {
-  line(graphics, source, target, 0xfff3bd, 4, alpha);
-  line(graphics, source, target, color, 1.5, alpha);
+) => void;
+
+const drawFlashAttack: AttackArtist = (graphics, source, target, color, alpha) => {
+  line(graphics, source, target, color, 9, alpha * 0.24);
+  line(graphics, source, target, color, 4, alpha);
+  line(graphics, source, target, 0xfffadf, 1.6, alpha);
   graphics.circle(target.x, target.y, 8).stroke({ color, width: 2, alpha });
+  graphics.circle(target.x, target.y, 4).fill({ color: 0xfffadf, alpha });
 };
 
-const drawCausticAttack = (
-  graphics: Graphics,
-  source: Point,
-  target: Point,
-  color: number,
-  alpha: number
-) => {
+const drawCausticAttack: AttackArtist = (graphics, source, target, color, alpha) => {
   line(graphics, source, target, color, 2, alpha * 0.65);
   for (const progress of [0.35, 0.6, 0.85]) {
     const x = source.x + (target.x - source.x) * progress;
@@ -263,31 +293,28 @@ const drawCausticAttack = (
   }
 };
 
-const drawBurnerAttack = (
-  graphics: Graphics,
-  source: Point,
-  target: Point,
-  color: number,
-  alpha: number
-) => {
+const drawBurnerAttack: AttackArtist = (graphics, source, target, color, alpha) => {
   const dx = target.x - source.x;
   const dy = target.y - source.y;
   const length = Math.max(1, Math.hypot(dx, dy));
-  const side = { x: (-dy / length) * 16, y: (dx / length) * 16 };
-  graphics
-    .poly(
-      [
-        source.x,
-        source.y,
-        target.x + side.x,
-        target.y + side.y,
-        target.x - side.x,
-        target.y - side.y,
-      ],
-      true
-    )
-    .fill({ color, alpha: 0.16 * alpha });
-  line(graphics, source, target, 0xffd078, 4, alpha * 0.75);
+  const direction = { x: dx / length, y: dy / length };
+  const width = Math.min(18, length * 0.28);
+  silhouette(graphics, source, direction, [
+    [0, 0],
+    [length, -width],
+    [length * 0.7, -width * 0.28],
+    [length, 0],
+    [length * 0.6, width * 0.36],
+    [length * 0.95, width],
+  ]).fill({ color, alpha: 0.55 * alpha });
+  silhouette(graphics, source, direction, [
+    [0, -2],
+    [length * 0.76, -width * 0.47],
+    [length * 0.54, 0],
+    [length * 0.8, width * 0.54],
+    [0, 2],
+  ]).fill({ color: 0xffd078, alpha: 0.94 * alpha });
+  line(graphics, source, pointAt(source, direction, length * 0.45), 0xfffadf, 3, alpha);
 };
 
 const drawAcidAttack = (
@@ -315,13 +342,7 @@ const drawAcidAttack = (
   graphics.ellipse(target.x, target.y + 3, 20, 8).fill({ color, alpha: 0.16 * alpha });
 };
 
-const drawQuenchAttack = (
-  graphics: Graphics,
-  source: Point,
-  target: Point,
-  color: number,
-  alpha: number
-) => {
+const drawQuenchAttack: AttackArtist = (graphics, source, target, color, alpha) => {
   line(graphics, source, target, color, 2, alpha * 0.5);
   graphics.circle(target.x, target.y, 22).stroke({ color, width: 3, alpha });
   for (let index = 0; index < 6; index += 1) {
@@ -337,13 +358,7 @@ const drawQuenchAttack = (
   }
 };
 
-const drawWashAttack = (
-  graphics: Graphics,
-  source: Point,
-  target: Point,
-  color: number,
-  alpha: number
-) => {
+const drawWashAttack: AttackArtist = (graphics, source, target, color, alpha) => {
   line(graphics, source, target, color, 6, alpha * 0.16);
   for (const offset of [-8, -3, 3, 8]) {
     graphics
@@ -353,13 +368,7 @@ const drawWashAttack = (
   graphics.ellipse(target.x, target.y + 4, 18, 6).stroke({ color, width: 2, alpha });
 };
 
-const drawMarkerAttack = (
-  graphics: Graphics,
-  source: Point,
-  target: Point,
-  color: number,
-  alpha: number
-) => {
+const drawMarkerAttack: AttackArtist = (graphics, source, target, color, alpha) => {
   line(graphics, source, target, color, 1.5, alpha);
   graphics.circle(target.x, target.y, 13).stroke({ color, width: 1.5, alpha });
   line(

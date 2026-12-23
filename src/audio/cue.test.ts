@@ -46,6 +46,15 @@ describe("selectMusicCue", () => {
     ).toEqual({ track: "danger", mood: "full" });
   });
 
+  it("plays Harker's score until damage triggers the danger track", () => {
+    const assault = inputs({ phase: "assault", assaultTheme: "harker" });
+    expect(selectMusicCue(assault)).toEqual({ track: "harker", mood: "full" });
+    expect(selectMusicCue({ ...assault, coreIntegrityFraction: 0.3 })).toEqual({
+      track: "danger",
+      mood: "full",
+    });
+  });
+
   it("plays the boss track for boss-level assaults regardless of integrity", () => {
     expect(
       selectMusicCue(inputs({ phase: "assault", assaultTheme: "boss", coreIntegrityFraction: 0.1 }))

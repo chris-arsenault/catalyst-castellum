@@ -14,6 +14,7 @@ import { usePipeRoomEffectHover } from "./gameMap/usePipeRoomEffectHover";
 import { mapViewFor } from "./gameMap/mapGeometry";
 import type { TowerPlacementPreview } from "../presentation/towerPlanning";
 import { useGamePresentation } from "../application/presentationContext";
+import { CampaignEncounterSurface } from "../application/CampaignEncounterSurface";
 import { TowerPlacementFeedback } from "./gameMap/TowerPlacementFeedback";
 
 interface GameMapProps {
@@ -225,7 +226,11 @@ export const GameMap = ({
         onSelectTower={selectTower}
       />
       <PipePreviewPopup />
-      <TowerPlacementFeedback preview={towerPreview} />
+      {towerPreview && (
+        <CampaignEncounterSurface>
+          <TowerPlacementFeedback preview={towerPreview} />
+        </CampaignEncounterSurface>
+      )}
       <MapChrome
         game={game}
         hoveredCellOutletId={hover.hoveredCellOutletId}

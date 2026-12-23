@@ -1,5 +1,5 @@
 import { ENEMY_DEFINITIONS } from "../enemies";
-import { TOWER_DEFINITIONS } from "../towers";
+import { TOWER_DEFINITIONS, upgrade } from "../towers";
 import type { CombatDefinition, EncounterDefinition, EncounterSpawn } from "../../encounter/types";
 import type { EnemyType, TowerChassisId, TowerDefinition } from "../../types";
 import { facilityModelForMap } from "../../world/derivedModel";
@@ -7,21 +7,43 @@ import { createHarkerExerciseMap } from "./harkerMap";
 
 const harkerExerciseMap = createHarkerExerciseMap();
 
-const deviceTower = (id: TowerChassisId, values: Partial<TowerDefinition>): TowerDefinition => ({
-  ...structuredClone(TOWER_DEFINITIONS[id]),
-  supply: null,
-  upgrades: [],
-  ...values,
-});
+const specializations = (id: TowerChassisId) => {
+  const weapon = {
+    flash_chamber: "precision",
+    carbon_burner: "cone",
+    caustic_jet: "induction",
+  } as const;
+  if (id !== "flash_chamber" && id !== "carbon_burner" && id !== "caustic_jet") return [];
+  return [
+    upgrade(`${weapon[id]}_long`, 15, {
+      rangeDelta: 5,
+      cadenceMultiplier: 0.9,
+      damageMultiplier: 1.45,
+    }),
+    upgrade(`${weapon[id]}_rapid`, 15, { rangeDelta: -2, cadenceMultiplier: 1.9 }),
+  ];
+};
+
+const deviceTower = (id: TowerChassisId, values: Partial<TowerDefinition>): TowerDefinition => {
+  const upgrades = specializations(id);
+  return {
+    ...structuredClone(TOWER_DEFINITIONS[id]),
+    supply: null,
+    buildRecoveryRatio: 1,
+    upgradeLimit: Math.min(1, upgrades.length),
+    upgrades,
+    ...values,
+  };
+};
 const pressurePacket = (sourceId: "tower_flash" | "tower_caustic", pressure: number) => ({
   sourceId,
   channels: { atmosphere: 0, corrosion: 0, heat: 0, pressure, radiation: 0 },
 });
 
-/** Provisional proof coefficients; campaign authoring retains its existing mechanics. */
+/** Harker prices let players exchange a gun for a catalyst or a pair of fields. */
 export const harkerCatalystCombat: CombatDefinition = {
   id: "harker-catalyst-combat",
-  contentVersion: 1,
+  contentVersion: 2,
   tickSeconds: 0.1,
   towers: {
     flash_chamber: deviceTower("flash_chamber", {
@@ -42,24 +64,24 @@ export const harkerCatalystCombat: CombatDefinition = {
         strategy: "projectile",
         projectileSpeed: 18,
         radius: 0,
-        packets: [pressurePacket("tower_caustic", 6)],
+        packets: [pressurePacket("tower_caustic", 8)],
         controlEffects: [],
       },
     }),
-    carbon_burner: deviceTower("carbon_burner", { buildCost: 25 }),
+    carbon_burner: deviceTower("carbon_burner", { buildCost: 20, firingArc: 90 }),
     quench_coil: deviceTower("quench_coil", {
-      buildCost: 20,
-      range: 4,
+      buildCost: 10,
+      range: 6,
       targetCap: 6,
       firingArc: 360,
       eligibleLayers: ["ground", "flying"],
-      attack: { strategy: "area", projectileSpeed: 0, radius: 4, packets: [], controlEffects: [] },
+      attack: { strategy: "area", projectileSpeed: 0, radius: 6, packets: [], controlEffects: [] },
     }),
     carbonyl_marker: deviceTower("carbonyl_marker", {
-      buildCost: 25,
-      range: 5,
+      buildCost: 20,
+      range: 6,
       targetCap: 4,
-      cadence: 1 / 1.5,
+      cadence: 1,
       targetPolicies: ["first", "strongest"],
       attack: {
         strategy: "hitscan",
@@ -88,27 +110,27 @@ export const harkerCatalystCombat: CombatDefinition = {
     susceptibility: { deckmouth: 1, flintjack: 1, clatter: 1, splitback: 1, shear_jelly: 0.5 },
     devices: {
       flash_chamber: { kind: "weapon", chargePerHit: 0 },
-      caustic_jet: { kind: "weapon", chargePerHit: 20, projectileRadius: 0.3 },
+      caustic_jet: { kind: "weapon", chargePerHit: 25, projectileRadius: 0.4 },
       carbon_burner: { kind: "weapon", chargePerHit: 0 },
       quench_coil: {
         kind: "field",
-        radius: 4,
+        radius: 6,
         targetCap: 6,
-        strength: 0.5,
+        strength: 3.5,
         eligibleLayers: ["ground", "flying"],
         activationSeconds: 1,
         defaultMode: "attract",
       },
       carbonyl_marker: {
         kind: "discharge",
-        radius: 5,
-        seedThreshold: 60,
-        secondaryThreshold: 20,
-        linkDistance: 2.5,
+        radius: 6,
+        seedThreshold: 40,
+        secondaryThreshold: 15,
+        linkDistance: 3.5,
         targetCap: 4,
-        consumeCap: 60,
-        damagePerCharge: 0.75,
-        cooldownSeconds: 1.5,
+        consumeCap: 75,
+        damagePerCharge: 1,
+        cooldownSeconds: 1,
         channel: "pressure",
         sourceId: "tower_discharge",
         eligibleLayers: ["ground", "flying"],
@@ -130,20 +152,35 @@ const group = (
     level: 20,
     routeId,
   }));
+
 const waves: EncounterSpawn[][] = [
-  group("deckmouth", 4, 35),
-  group("deckmouth", 6, 25),
-  [...group("deckmouth", 6, 8), ...group("splitback", 1, 35, 85)],
+  // A quiet interval lets even slow weapons reset before the second pair.
+  [...group("deckmouth", 2, 14), ...group("deckmouth", 2, 14, 69)],
+  // Dense packs reward a cone or chain. The fast tail tests coverage near the Core.
+  [...group("deckmouth", 3, 5), ...group("deckmouth", 3, 5, 65), ...group("flintjack", 2, 19, 162)],
+  // Both columns reach the top of the first ladder about ten seconds in.
   [
-    ...group("flintjack", 4, 40),
-    ...group("clatter", 3, 35, 20, "upper"),
-    ...group("shear_jelly", 2, 55, 60, "upper"),
+    ...group("clatter", 6, 7),
+    ...group("splitback", 1, 0, 58),
+    ...group("deckmouth", 3, 12, 90, "upper"),
   ],
+  // The upper rush catches the armored lead as it descends into the gallery.
   [
-    ...group("deckmouth", 6, 8),
-    ...group("splitback", 2, 22, 65),
-    ...group("flintjack", 3, 22, 90, "upper"),
-    ...group("shear_jelly", 3, 30, 110, "upper"),
+    ...group("splitback", 2, 30),
+    ...group("deckmouth", 2, 13, 41),
+    ...group("splitback", 1, 0, 76, "upper"),
+    ...group("shear_jelly", 3, 8, 114, "upper"),
+    ...group("flintjack", 5, 6, 135, "upper"),
+  ],
+  // Two convergences at the drop. The armored column changes sides between them.
+  [
+    ...group("deckmouth", 7, 5),
+    ...group("splitback", 2, 15, 66, "upper"),
+    ...group("shear_jelly", 5, 7, 102, "upper"),
+    ...group("splitback", 2, 18, 76),
+    ...group("clatter", 7, 5, 112),
+    ...group("deckmouth", 4, 6, 194, "upper"),
+    ...group("flintjack", 6, 5, 217, "upper"),
   ],
 ];
 const unlocked: TowerChassisId[][] = [
@@ -154,10 +191,10 @@ const unlocked: TowerChassisId[][] = [
 
 export const harkerCatalystExercise = {
   id: "harker-catalyst",
-  contentVersion: 1,
+  contentVersion: 2,
   waves: waves.map((wave, index): EncounterDefinition => ({
     id: `harker-catalyst:wave-${index + 1}`,
-    contentVersion: 1,
+    contentVersion: 2,
     instanceNamespace: "harker-catalyst",
     map: harkerExerciseMap,
     wave: wave.sort((left, right) => left.tick - right.tick),
@@ -168,7 +205,7 @@ export const harkerCatalystExercise = {
       liquidLines: [],
     },
     maximumTicks: 1800,
-    startingMatter: 85,
+    startingMatter: 65,
     startingCoreIntegrity: 100,
     initialTowers: {},
     initialPortalStates: facilityModelForMap(harkerExerciseMap).initialPortalStates(),

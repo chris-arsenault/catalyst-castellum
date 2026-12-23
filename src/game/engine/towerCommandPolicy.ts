@@ -120,9 +120,10 @@ const evaluateUpgrade = (
   const tower = state.towers[command.towerId];
   if (!tower) return reject("not_installed");
   if (tower.upgrades.includes(command.upgradeId)) return reject("already_complete");
-  const upgrade = towerDefinition(definition, tower.chassisId).upgrades.find(
-    (candidate) => candidate.id === command.upgradeId
-  );
+  const chassis = towerDefinition(definition, tower.chassisId);
+  if (tower.upgrades.length >= (chassis.upgradeLimit ?? chassis.upgrades.length))
+    return reject("already_complete");
+  const upgrade = chassis.upgrades.find((candidate) => candidate.id === command.upgradeId);
   if (!upgrade || !upgrade.requires.every((required) => tower.upgrades.includes(required)))
     return reject("unavailable");
   if (state.matter < upgrade.cost) return reject("insufficient_matter", { cost: upgrade.cost });
@@ -138,7 +139,11 @@ const evaluateDismantle = (
   if (phase) return phase;
   const tower = state.towers[command.towerId];
   if (!tower) return reject("not_installed");
-  const ratio = towerDefinition(definition, tower.chassisId).recoveryRatio;
+  const chassis = towerDefinition(definition, tower.chassisId);
+  const ratio =
+    state.phase === "build"
+      ? (chassis.buildRecoveryRatio ?? chassis.recoveryRatio)
+      : chassis.recoveryRatio;
   if (
     state.process?.towerResources[tower.id] &&
     !state.process.rooms[towerRoomId(state, tower) ?? ""]

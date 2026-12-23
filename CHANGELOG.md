@@ -6,6 +6,20 @@ All notable user-visible changes are recorded here.
 
 ### Tower defense
 
+- Added Quick Play to the main menu. Defend Harker’s Brace through five waves with a separate
+  local save. Review breaches, Matter and weapon output beside the battlefield, then retry or advance.
+- Reworked Harker’s five waves around converging columns, fast stragglers, armored targets and
+  flyers. Inspect each route’s incoming creatures for health, Core damage and vulnerabilities.
+  Crew reports follow the brine contract through the final wave.
+- Harker weapons can specialize in reach and impact or faster short-range fire. Placement and
+  upgrade previews count the route cells within reach. Dismantling before an assault refunds the
+  full investment. Surviving pays the full wave reward even if enemies breach the Core.
+- Added distinct weapon and catalyst artwork, hit and breach sounds, and an original Voltaflora
+  battle score for Harker’s Brace. Retained and rebuilt defenses start each wave equally ready.
+- Both modes mark open mounts and trace the current wave from ingress to Core. Solid lines show
+  ground paths and dashed lines show flyers. Blue squares show where the selected weapon can
+  target the incoming column with its current aim and line of sight.
+
 - Keep exercise guidance, wave controls, the map and the wave report in separate
   rows so guidance stays readable and Start assault remains clickable.
 - Route pipe drags through installed equipment and outlet overlays to their rooms.

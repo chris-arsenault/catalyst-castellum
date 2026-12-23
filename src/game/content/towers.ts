@@ -16,7 +16,7 @@ const channels = (values: Partial<HazardChannels>): HazardChannels => ({
   ...values,
 });
 
-const upgrade = (
+export const upgrade = (
   id: TowerUpgradeId,
   cost: number,
   values: Partial<Omit<TowerUpgradeDefinition, "id" | "cost">>

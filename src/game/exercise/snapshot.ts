@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { waveReward } from "./reward";
 import { createEncounterRuntime } from "../encounter/runtime";
 import { encounterResultSchema, encounterStateSchema } from "../persistence/encounterSaveSchema";
 import { cloneEncounter } from "../encounter/clone";
@@ -7,7 +8,7 @@ import type { EncounterContext } from "../encounter/types";
 import type { ExerciseRuntime, ExerciseState } from "./types";
 
 const schema = z.strictObject({
-  version: z.literal(1),
+  version: z.literal(2),
   exerciseId: z.string().min(1),
   contentVersion: z.number().int().positive(),
   waveIndex: z.number().int().nonnegative(),
@@ -39,7 +40,7 @@ const validReports = (state: ExerciseState, definition: ExerciseRuntime["definit
   return !terminal || JSON.stringify(state.reports.at(-1)) === JSON.stringify(terminal);
 };
 
-const validSettlement = (state: ExerciseState): boolean => {
+const validSettlement = (state: ExerciseState, context: EncounterContext): boolean => {
   const receipts = state.reports
     .filter((report) => report.termination === "complete")
     .map((report) => report.encounterId);
@@ -48,7 +49,7 @@ const validSettlement = (state: ExerciseState): boolean => {
   return (
     terminal?.termination !== "complete" ||
     (state.encounter.pendingMatter === 0 &&
-      state.encounter.matter === terminal.matter + terminal.pendingMatter)
+      state.encounter.matter === terminal.matter + waveReward(context))
   );
 };
 
@@ -81,7 +82,9 @@ const validate = (
   const runtime = createEncounterRuntime(contextFor(state));
   if (runtime.validate(state.encounter).length) return false;
   return (
-    validReports(state, definition) && validSettlement(state) && validCheckpoint(state, runtime)
+    validReports(state, definition) &&
+    validSettlement(state, contextFor(state)) &&
+    validCheckpoint(state, runtime)
   );
 };
 

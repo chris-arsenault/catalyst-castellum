@@ -67,6 +67,11 @@ export const MUSIC_TRACKS: Record<MusicTrackName, MusicTrackDefinition> = {
       electronic: mix("electronic", 132, 66),
     },
   },
+  harker: {
+    name: "harker",
+    hiFiChance: 0,
+    renditions: { chip: mix("chip", 132, 16) },
+  },
   danger: {
     name: "danger",
     hiFiChance: 0,
@@ -105,4 +110,16 @@ export const hiFiRenditions = (definition: MusicTrackDefinition): readonly Track
  * public/audio/sfx/; playback plumbing (bus, caching, one-shot voices,
  * reverb send into the shared FX rack) is already in place.
  */
-export const SFX_DEFINITIONS: Record<string, SfxDefinition> = {};
+const effect = (name: string, gain: number, reverb: number): SfxDefinition => ({
+  name,
+  gain,
+  reverb,
+  url: `${import.meta.env.BASE_URL}audio/sfx/${name}.ogg`,
+});
+export const SFX_DEFINITIONS: Record<string, SfxDefinition> = {
+  mount: effect("mount", 0.42, 0.18),
+  strike: effect("strike", 0.18, 0.12),
+  arc: effect("arc", 0.33, 0.22),
+  breach: effect("breach", 0.5, 0.14),
+  clear: effect("clear", 0.38, 0.3),
+};

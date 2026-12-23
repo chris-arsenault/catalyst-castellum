@@ -108,7 +108,10 @@ export const useEncounterPlacement = (camera: ReturnType<typeof useMapCamera>) =
         ? { type: "move_tower", towerId: movingId, ...placement }
         : { type: "place_tower", chassisId: selection.chassisId, ...placement }
     );
-    if (accepted) selectTower(movingId ?? Object.keys(currentEncounter().towers).at(-1) ?? null);
+    if (accepted) {
+      setPointer(null);
+      selectTower(movingId ?? Object.keys(currentEncounter().towers).at(-1) ?? null);
+    }
   };
   return {
     preview,

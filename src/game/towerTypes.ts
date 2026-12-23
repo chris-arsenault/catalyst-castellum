@@ -90,6 +90,8 @@ export interface TowerDefinition {
   role: "single_target" | "rapid_service" | "area" | "control" | "upper" | "support";
   buildCost: number;
   recoveryRatio: number;
+  buildRecoveryRatio?: number;
+  upgradeLimit?: number;
   footprint: TowerFootprint;
   mountFaces: readonly TowerMountFace[];
   orientations: readonly TowerOrientation[];

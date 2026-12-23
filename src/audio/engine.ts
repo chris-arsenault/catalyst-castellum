@@ -174,11 +174,17 @@ const loadBufferWith = (state: EngineState, url: string): Promise<AudioBuffer | 
   return pending;
 };
 
-const startStemVoice = (nodes: EngineNodes, entry: StemEntry, startsAt: number): StemVoice => {
+const startStemVoice = (
+  nodes: EngineNodes,
+  entry: StemEntry,
+  startsAt: number,
+  loopEnd: number
+): StemVoice => {
   const { context } = nodes;
   const source = context.createBufferSource();
   source.buffer = entry.buffer;
   source.loop = true;
+  source.loopEnd = loopEnd;
   const envelope = context.createGain();
   const layer = context.createGain();
   const reverbSend = context.createGain();
@@ -212,11 +218,17 @@ const startTrackVoicesWith = (
   when: number,
   entries: StemEntry[]
 ): MusicVoiceGroup | null => {
-  const first = entries[0];
-  if (!first) return null;
+  if (entries.length === 0) return null;
   const startsAt = Math.max(when, nodes.context.currentTime + SCHEDULE_PAD);
-  const stems = entries.map((entry) => startStemVoice(nodes, entry, startsAt));
-  const secondsPerBeat = first.buffer.duration / (rendition.bars * rendition.beatsPerBar);
+  const beats = rendition.bars * rendition.beatsPerBar;
+  // Browsers can retain the last Vorbis packet's padding. Keep the grid and
+  // every voice on the same downbeat, bounded by the shortest decoded stem.
+  const loopEnd = Math.min(
+    (beats * 60) / rendition.bpm,
+    ...entries.map(({ buffer }) => buffer.duration)
+  );
+  const stems = entries.map((entry) => startStemVoice(nodes, entry, startsAt, loopEnd));
+  const secondsPerBeat = loopEnd / beats;
   return {
     track,
     rendition,

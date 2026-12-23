@@ -20,7 +20,7 @@ export const UI_SAVE_MESSAGES = {
   "ui.save.slot": "SAVE SLOT {number}",
   "ui.save.available": "AVAILABLE",
   "ui.save.newCampaign": "New campaign",
-  "ui.save.newDetail": "This slot starts a clean plant, campaign, and guided tutorial record.",
+  "ui.save.newDetail": "Begin at Claim 8-Delta with a fresh hull.",
   "ui.save.start": "Start new game",
   "ui.save.level": "LEVEL {number}",
   "ui.save.round": "Round",
@@ -45,7 +45,7 @@ export const UI_SAVE_MESSAGES = {
   "ui.save.control": "CAMPAIGN CONTROL",
   "ui.save.select": "Select a save slot",
   "ui.save.description":
-    "Each slot owns its plant state and tutorial progress. Select a slot to start or resume a campaign.",
+    "Carry your defenses across twelve sites. Quick play saves separately on this device.",
   "ui.save.records": "THREE ISOLATED LOCAL RECORDS",
   "ui.save.resetWarning": "A NEW GAME RESETS THIS SLOT’S PLANT, CAMPAIGN, AND TUTORIAL PROGRESS",
 } as const;
