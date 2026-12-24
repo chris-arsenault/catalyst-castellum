@@ -21,7 +21,7 @@ const campaignSchema = z.strictObject({
   settledEncounterIds: z.array(z.string().min(1)),
 });
 const gameSchema = z.strictObject({
-  version: z.literal(30),
+  version: z.literal(32),
   pack: packIdentitySchema,
   phase: phaseSchema,
   campaign: campaignSchema,
@@ -114,7 +114,7 @@ export const inspectGameSave = (raw: string, definition: GameDefinition): SaveIn
     if (!identity.success) return { status: "damaged" };
     const { pack, game } = identity.data;
     if (
-      game.version !== 30 ||
+      game.version !== 32 ||
       [pack, game.pack].some(
         (value) =>
           value.id !== definition.packId || value.contentVersion !== definition.contentVersion

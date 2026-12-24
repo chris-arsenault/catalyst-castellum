@@ -25,7 +25,7 @@ describe("audio settings", () => {
     expect(getAudioSettings().musicVolume).toBeCloseTo(0.25, 9);
     expect(getAudioSettings().muted).toBe(true);
 
-    const stored = JSON.parse(window.localStorage.getItem("castellum.audio.v1") ?? "{}");
+    const stored = JSON.parse(window.localStorage.getItem("catalyst-castellum:audio:v1") ?? "{}");
     expect(stored.musicVolume).toBeCloseTo(0.25, 9);
     expect(stored.muted).toBe(true);
   });
@@ -40,7 +40,7 @@ describe("audio settings", () => {
 
   it("sanitizes corrupt stored values back to defaults", async () => {
     window.localStorage.setItem(
-      "castellum.audio.v1",
+      "catalyst-castellum:audio:v1",
       JSON.stringify({ muted: "yes", musicVolume: "loud", sfxVolume: 0.4 })
     );
     const { getAudioSettings } = await import("./settings");
@@ -48,7 +48,7 @@ describe("audio settings", () => {
   });
 
   it("survives unparseable storage", async () => {
-    window.localStorage.setItem("castellum.audio.v1", "not json");
+    window.localStorage.setItem("catalyst-castellum:audio:v1", "not json");
     const { getAudioSettings } = await import("./settings");
     expect(getAudioSettings().musicVolume).toBeCloseTo(0.7, 9);
   });

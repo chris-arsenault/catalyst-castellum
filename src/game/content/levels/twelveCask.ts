@@ -17,6 +17,7 @@ export const TWELVE_CASK_LEVEL: LevelDefinition = {
   enemyLevel: 22,
   focusRoomId: "reservoir",
   featuredReactionIds: [],
+  waveMatter: [30, 30, 24, 14, 16],
   startingMatter: 142,
   startingCoreIntegrity: 100,
   assaultTheme: "standard",

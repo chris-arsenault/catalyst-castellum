@@ -38,6 +38,7 @@ export interface ModuleTemplate {
   graftSlots: readonly { id: string; cell: GridCell; facing: GraftSlot["facing"] }[];
   joint: JointSpec;
   graftCost: number;
+  service: import("./graftServices").GraftService;
 }
 
 const FACING_DELTAS: Record<GraftSlot["facing"], GridCell> = {
@@ -113,6 +114,7 @@ export const instantiateModuleRoom = (
   const ladderColumn = origin.column + Math.floor(template.footprint.width / 2);
   return {
     id: graftedRoomId(hostRoomId, graftSlot.id),
+    graftService: template.service,
     code,
     structure: "room",
     ambientTemperature: template.ambientTemperature,

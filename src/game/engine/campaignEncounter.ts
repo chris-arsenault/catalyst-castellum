@@ -72,6 +72,7 @@ export const campaignEncounterDefinition = (
       level: resolveEnemyLevel(level.enemyLevel, entry.levelOffset),
     })),
     availability: round.availability,
+    waveMatter: level.waveMatter[roundIndex]!,
     maximumTicks: 1_000_000,
     startingMatter: level.startingMatter,
     startingCoreIntegrity: level.startingCoreIntegrity,

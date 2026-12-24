@@ -1,4 +1,4 @@
-import { Compass, Database, FlaskConical, Play, Plus, RotateCcw, Trash2 } from "lucide-react";
+import { ArrowLeft, Compass, Play, RotateCcw, Trash2 } from "lucide-react";
 import { useCallback, useState } from "react";
 import { useGameStore } from "../application/store";
 import { useGamePresentation } from "../application/presentationContext";
@@ -138,13 +138,6 @@ const EmptySlot = ({ slotId }: { slotId: SaveSlotId }) => {
         </span>
         <strong>{translator.text("ui.save.available")}</strong>
       </header>
-      <div className="save-slot-empty-mark">
-        <Plus size={28} />
-      </div>
-      <div className="save-slot-copy">
-        <h2>{translator.text("ui.save.newCampaign")}</h2>
-        <p>{translator.text("ui.save.newDetail")}</p>
-      </div>
       <GuidanceChoice id={slotId} enabled={guidance} onChange={setGuidance} />
       <button
         className="save-slot-primary"
@@ -270,36 +263,25 @@ export const SaveSlotScreen = () => {
   const saveSlots = useGameStore((state) => state.saveSlots);
   return (
     <main className="save-selection" data-testid="save-selection">
-      <div className="save-selection-grid" aria-hidden="true" />
-      <header className="save-selection-header">
-        <div className="save-selection-brand">
-          <div className="save-selection-mark">
-            <FlaskConical size={25} />
-          </div>
-          <div>
-            <span>{translator.text("ui.brand.first").toUpperCase()}</span>
-            <strong>{translator.text("ui.brand.second").toUpperCase()}</strong>
-          </div>
-        </div>
-        <div className="save-selection-status">
-          <Database size={15} /> {translator.text("ui.save.archive")}
+      <header className="works-poster">
+        <a className="back-to-town" href="https://frontierarcana.com/">
+          <ArrowLeft size={17} /> {translator.text("ui.save.back")}
+        </a>
+        <div className="works-title">
+          <div className="works-banner">{translator.text("ui.save.control")}</div>
+          <h1>
+            <span>{translator.text("ui.brand.first")}</span> {translator.text("ui.brand.second")}
+          </h1>
+          <p>{translator.text("ui.save.hook")}</p>
+          <a className="quick-play" data-testid="quick-play" href="?fixture=harker-catalyst">
+            <Play size={18} fill="currentColor" />
+            {translator.text("catalyst.play")}
+            <span>{translator.text("catalyst.subtitle")}</span>
+          </a>
         </div>
       </header>
-
       <section className="save-selection-content" aria-labelledby="save-selection-title">
-        <section className="quick-play" aria-labelledby="quick-play-title">
-          <div>
-            <span>{translator.text("catalyst.subtitle")}</span>
-            <h1 id="quick-play-title">{translator.text("catalyst.objective")}</h1>
-            <p>{translator.text("catalyst.intro")}</p>
-            <a className="primary-action" data-testid="quick-play" href="?fixture=harker-catalyst">
-              <Play size={16} /> {translator.text("catalyst.play")}
-            </a>
-          </div>
-          <div className="quick-play-core" aria-hidden="true" />
-        </section>
         <div className="save-selection-heading">
-          <span>{translator.text("ui.save.control")}</span>
           <h2 id="save-selection-title">{translator.text("ui.save.select")}</h2>
           <p>{translator.text("ui.save.description")}</p>
         </div>
@@ -315,11 +297,6 @@ export const SaveSlotScreen = () => {
         </div>
         {DEBUG_BUILD ? <DebugCampaignLauncher saveSlots={saveSlots} /> : null}
       </section>
-
-      <footer className="save-selection-footer">
-        <span>{translator.text("ui.save.records")}</span>
-        <span>{translator.text("ui.save.resetWarning")}</span>
-      </footer>
     </main>
   );
 };

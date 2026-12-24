@@ -45,6 +45,8 @@ export interface MapView {
   mapHeight: number;
   groundY: number;
   fitZoom: number;
+  battlefieldCamera: CameraTransform;
+  battlefieldBounds: MapRect;
   initialCamera(): CameraTransform;
   worldToMapPoint(point: WorldPoint): Point;
   mapToWorldPoint(point: Point): WorldPoint;
@@ -87,6 +89,43 @@ const rectHelpers = (
   },
 });
 
+// The campaign grid reserves empty space for later hull expansion. Fit the
+// playable area between the top map tools and bottom supplies and event log.
+const frameBattlefield = (
+  map: WorldMap,
+  worldToMapPoint: (point: WorldPoint) => Point
+): Pick<MapView, "battlefieldCamera" | "battlefieldBounds"> => {
+  let left = map.entryCell.column,
+    right = left + 1;
+  let bottom = map.entryCell.elevation,
+    top = bottom + 1;
+  const include = ({ column, elevation }: GridCell, width = 1, height = 1) => {
+    left = Math.min(left, column);
+    right = Math.max(right, column + width);
+    bottom = Math.min(bottom, elevation);
+    top = Math.max(top, elevation + height);
+  };
+  for (const { bounds } of Object.values(map.rooms)) include(bounds, bounds.width, bounds.height);
+  for (const { cells } of Object.values(map.routeGraph.edges))
+    for (const cell of cells) include(cell);
+  const center = worldToMapPoint({ x: (left + right) / 2, elevation: (bottom + top) / 2 });
+  const width = (right - left) * map.cellSize;
+  const height = (top - bottom) * map.cellSize;
+  const zoom = Math.min(
+    (VIEWPORT_WIDTH - 2 * 36) / width,
+    (VIEWPORT_HEIGHT - 2 * 112) / height,
+    1.35
+  );
+  return {
+    battlefieldBounds: { left: center.x - width / 2, top: center.y - height / 2, width, height },
+    battlefieldCamera: {
+      x: VIEWPORT_WIDTH / 2 - center.x * zoom,
+      y: VIEWPORT_HEIGHT / 2 - center.y * zoom,
+      zoom,
+    },
+  };
+};
+
 const createMapView = (map: WorldMap): MapView => {
   const pixelsPerUnit = map.cellSize;
   const mapWidth = map.width * pixelsPerUnit + WORLD_MARGIN_X * 2;
@@ -118,6 +157,7 @@ const createMapView = (map: WorldMap): MapView => {
     mapHeight,
     groundY,
     fitZoom,
+    ...frameBattlefield(map, worldToMapPoint),
     initialCamera: () => ({
       zoom: fitZoom,
       x: (VIEWPORT_WIDTH - mapWidth * fitZoom) / 2,

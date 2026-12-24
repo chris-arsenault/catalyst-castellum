@@ -2,6 +2,7 @@ import type { GameDefinition } from "../definitionTypes";
 import type { CommandResult, GameState } from "../types";
 import { acceptCommand } from "./commandResult";
 import { addEvent } from "./events";
+import { departure, detachSiteTowers } from "./departure";
 import { advanceRound } from "./phases";
 import { cloneGame } from "./gameState";
 import { createScenarioGame } from "./scenarioState";
@@ -12,18 +13,9 @@ import { transitionPhase } from "./phaseModel";
 import { restoreOperationCheckpoint } from "../persistence/operationCheckpoint";
 
 const recoverSiteTowers = (state: GameState, definition: GameDefinition): void => {
-  for (const [towerId, tower] of Object.entries(state.encounter.towers)) {
-    if (tower.provenance !== "site") continue;
-    state.encounter.matter += Math.floor(
-      tower.totalMatterSpent * definition.towers[tower.chassisId].recoveryRatio
-    );
-    delete state.encounter.towers[towerId];
-    delete state.encounter.process.towerSupply[towerId];
-    delete state.encounter.process.towerResources[towerId];
-    state.encounter.towerAttacks = state.encounter.towerAttacks.filter(
-      (attack) => attack.towerId !== towerId
-    );
-  }
+  const launch = departure(state, definition);
+  state.encounter.matter = launch.matter;
+  detachSiteTowers(state);
 };
 
 export const beginLevelCommand = (source: GameState): CommandResult => {
@@ -66,7 +58,7 @@ export const dockAtSiteCommand = (source: GameState, definition: GameDefinition)
   return acceptCommand(
     createScenarioGame(next, source.campaign.completedLevelIds, definition, site, {
       matter: source.encounter.matter,
-      coreIntegrity: source.encounter.coreIntegrity,
+      coreIntegrity: departure(source, definition).coreIntegrity,
       retryCount: source.campaign.retryCount,
       settledEncounterIds: source.campaign.settledEncounterIds,
     })

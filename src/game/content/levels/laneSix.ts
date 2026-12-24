@@ -37,7 +37,8 @@ export const LANE_SIX_LEVEL: LevelDefinition = {
   enemyLevel: 30,
   focusRoomId: "gallery",
   featuredReactionIds: ["chlor_alkali_electrolysis", "nickel_carbonyl_deposition"],
-  startingMatter: 500,
+  waveMatter: [20, 20, 20, 20, 12],
+  startingMatter: 350,
   startingCoreIntegrity: 100,
   assaultTheme: "standard",
   supplies: actThreeSupplies("lane_marker", {
@@ -84,35 +85,35 @@ export const LANE_SIX_LEVEL: LevelDefinition = {
     {
       id: "field_column",
       wave: wave(
-        on("west_convoy", enemySequence(6, "splitback", 0.5, 2.1, -9)),
-        on("paired_convoy", enemySequence(5, "redlung", 1, 2.2, -9)),
-        on("paired_convoy", enemySequence(4, "glowbag", 1.5, 2.2, -10)),
-        on("paired_convoy", enemySequence(1, "anchor", 3, 1, -10))
+        on("west_convoy", enemySequence(6, "splitback", 0.5, 2.1, -8)),
+        on("paired_convoy", enemySequence(5, "redlung", 1, 2.2, -8)),
+        on("paired_convoy", enemySequence(4, "glowbag", 1.5, 2.2, -9)),
+        on("paired_convoy", enemySequence(1, "anchor", 3, 1, -9))
       ),
       availability: AVAILABLE,
     },
     {
       id: "convoy_window",
       wave: wave(
-        on("west_convoy", enemySequence(9, "flintjack", 0.5, 0.95, -9)),
-        on("paired_convoy", enemySequence(7, "deckmouth", 1, 1.35, -9)),
-        on("west_convoy", enemySequence(6, "clatter", 1.5, 1.45, -9)),
-        on("paired_convoy", enemySequence(5, "shear_jelly", 2, 1.9, -9)),
-        on("paired_convoy", enemySequence(4, "glowbag", 2.5, 2, -9))
+        on("west_convoy", enemySequence(10, "flintjack", 0.5, 0.7, -6)),
+        on("paired_convoy", enemySequence(7, "deckmouth", 1, 1.35, -6)),
+        on("west_convoy", enemySequence(6, "clatter", 1.5, 1.45, -6)),
+        on("paired_convoy", enemySequence(5, "shear_jelly", 2, 1.9, -6)),
+        on("paired_convoy", enemySequence(4, "glowbag", 2.5, 2, -6))
       ),
       availability: AVAILABLE,
     },
     {
       id: "whole_lane",
       wave: wave(
-        on("west_convoy", enemySequence(8, "flintjack", 0.5, 0.95, -9)),
-        on("paired_convoy", enemySequence(4, "deckmouth", 1, 1.3, -9)),
-        on("west_convoy", enemySequence(6, "splitback", 1.5, 1.9, -9)),
-        on("paired_convoy", enemySequence(3, "redlung", 2, 2, -9)),
-        on("west_convoy", enemySequence(6, "clatter", 2.5, 1.4, -9)),
-        on("paired_convoy", enemySequence(2, "glowbag", 3, 2, -9)),
-        on("paired_convoy", enemySequence(3, "shear_jelly", 3.5, 2, -9)),
-        on("paired_convoy", enemySequence(1, "anchor", 5, 1, -10))
+        on("west_convoy", enemySequence(10, "flintjack", 3, 0.7, -5)),
+        on("paired_convoy", enemySequence(4, "deckmouth", 1, 1.3, -5)),
+        on("west_convoy", enemySequence(6, "splitback", 1.5, 1.9, -5)),
+        on("paired_convoy", enemySequence(4, "redlung", 2, 2, -5)),
+        on("west_convoy", enemySequence(6, "clatter", 2.5, 1.4, -5)),
+        on("paired_convoy", enemySequence(4, "glowbag", 3, 1.35, -5)),
+        on("paired_convoy", enemySequence(3, "shear_jelly", 3.5, 2, -5)),
+        on("paired_convoy", enemySequence(1, "anchor", 5, 1, -6))
       ),
       availability: AVAILABLE,
     },

@@ -1,21 +1,11 @@
 {
   "name": "Catalyst Castellum",
   "short_name": "Castellum",
-  "description": "A chemical-flow tower defense game about routing matter, engineering reactions, and defending the Catalyst Core.",
-  "start_url": "/",
+  "description": "Defend a traveling waterworks as a buried sea rises beneath twelve towns.",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#07100d",
-  "theme_color": "#08110f",
-  "icons": [
-    {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
-    },
-    {
-      "src": "/apple-touch-icon.png",
-      "sizes": "180x180",
-      "type": "image/png"
-    }
-  ]
+  "background_color": "#f7e5be",
+  "theme_color": "#103e43",
+  "icons": [{ "src": "./works/valve.svg", "sizes": "any", "type": "image/svg+xml" }]
 }

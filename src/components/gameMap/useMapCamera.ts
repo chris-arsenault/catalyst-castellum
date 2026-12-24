@@ -20,11 +20,34 @@ const clampAxis = (offset: number, viewport: number, world: number): number => {
   return Math.min(0, Math.max(viewport - world, offset));
 };
 
-const clampCamera = (view: MapView, camera: CameraTransform): CameraTransform => ({
-  ...camera,
-  x: clampAxis(camera.x, VIEWPORT_WIDTH, view.mapWidth * camera.zoom),
-  y: clampAxis(camera.y, VIEWPORT_HEIGHT, view.mapHeight * camera.zoom),
-});
+const clampCamera = (
+  view: MapView,
+  campaign: boolean,
+  camera: CameraTransform
+): CameraTransform => {
+  const { x, y, zoom } = camera;
+  // Keep the camera center within the rooms and routes. This also lets the
+  // player bring a low mount above the controls on the bottom edge.
+  if (campaign) {
+    const { left, top, width, height } = view.battlefieldBounds;
+    return {
+      x: Math.min(
+        VIEWPORT_WIDTH / 2 - left * zoom,
+        Math.max(VIEWPORT_WIDTH / 2 - (left + width) * zoom, x)
+      ),
+      y: Math.min(
+        VIEWPORT_HEIGHT / 2 - top * zoom,
+        Math.max(VIEWPORT_HEIGHT / 2 - (top + height) * zoom, y)
+      ),
+      zoom,
+    };
+  }
+  return {
+    zoom,
+    x: clampAxis(x, VIEWPORT_WIDTH, view.mapWidth * zoom),
+    y: clampAxis(y, VIEWPORT_HEIGHT, view.mapHeight * zoom),
+  };
+};
 
 const panDelta = (
   currentGesture: PointerGesture | null,
@@ -41,7 +64,9 @@ const panDelta = (
     event.currentTarget.setPointerCapture(event.pointerId);
   }
   event.preventDefault();
-  const bounds = event.currentTarget.getBoundingClientRect();
+  const bounds = (
+    event.currentTarget.querySelector("canvas") ?? event.currentTarget
+  ).getBoundingClientRect();
   const scale = VIEWPORT_WIDTH / bounds.width;
   const dx = (event.clientX - currentGesture.lastX) * scale;
   const dy = (event.clientY - currentGesture.lastY) * scale;
@@ -87,28 +112,55 @@ export const useMapInteractions = (
   };
 };
 
-export const useMapCamera = (map: WorldMap) => {
+const useCameraTransform = (map: WorldMap, levelId: string | null) => {
   const view = mapViewFor(map);
-  const [camera, setCamera] = useState<CameraTransform>(view.initialCamera);
-  const gesture = useRef<PointerGesture | null>(null);
+  const campaign = levelId !== null;
+  const initial = campaign ? view.battlefieldCamera : view.initialCamera();
+  const [manual, setManual] = useState<{
+    levelId: string | null;
+    camera: CameraTransform;
+  } | null>(null);
+  const camera = manual && manual.levelId === levelId ? manual.camera : initial;
+  const adjust = useCallback(
+    (change: (current: CameraTransform) => CameraTransform) => {
+      setManual((previous) => ({
+        levelId,
+        camera: clampCamera(
+          view,
+          campaign,
+          change(previous && previous.levelId === levelId ? previous.camera : initial)
+        ),
+      }));
+    },
+    [campaign, initial, levelId, view]
+  );
 
   const zoomBy = useCallback(
     (factor: number) => {
-      setCamera((current) => {
-        const zoom = Math.min(1.35, Math.max(view.fitZoom, current.zoom * factor));
+      adjust((current) => {
+        const zoom = Math.min(
+          1.35,
+          Math.max(Math.min(view.fitZoom, initial.zoom), current.zoom * factor)
+        );
         const worldCenterX = (VIEWPORT_WIDTH / 2 - current.x) / current.zoom;
         const worldCenterY = (VIEWPORT_HEIGHT / 2 - current.y) / current.zoom;
-        return clampCamera(view, {
+        return {
           zoom,
           x: VIEWPORT_WIDTH / 2 - worldCenterX * zoom,
           y: VIEWPORT_HEIGHT / 2 - worldCenterY * zoom,
-        });
+        };
       });
     },
-    [view]
+    [adjust, initial.zoom, view.fitZoom]
   );
 
-  const resetCamera = useCallback(() => setCamera(view.initialCamera()), [view]);
+  const resetCamera = useCallback(() => setManual(null), []);
+  return { camera, adjust, zoomBy, resetCamera };
+};
+
+export const useMapCamera = (map: WorldMap, levelId: string | null = null) => {
+  const { camera, adjust, zoomBy, resetCamera } = useCameraTransform(map, levelId);
+  const gesture = useRef<PointerGesture | null>(null);
   const handleWheel = useCallback(
     (event: WheelEvent<HTMLDivElement>) => {
       event.preventDefault();
@@ -130,11 +182,9 @@ export const useMapCamera = (map: WorldMap) => {
     (event: PointerEvent<HTMLDivElement>) => {
       const pan = panDelta(gesture.current, event);
       if (!pan) return;
-      setCamera((current) =>
-        clampCamera(view, { ...current, x: current.x + pan.dx, y: current.y + pan.dy })
-      );
+      adjust((current) => ({ ...current, x: current.x + pan.dx, y: current.y + pan.dy }));
     },
-    [view]
+    [adjust]
   );
   const handlePointerUp = useCallback((event: PointerEvent<HTMLDivElement>) => {
     if (gesture.current?.pointerId === event.pointerId) gesture.current = null;

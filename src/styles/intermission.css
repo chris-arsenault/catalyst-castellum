@@ -44,87 +44,6 @@
     auto;
 }
 
-.claim-rig-graphic {
-  position: absolute;
-  top: 5px;
-  left: 2%;
-  display: block;
-  width: 96%;
-  height: 285px;
-  overflow: visible;
-}
-
-.claim-rig-drift path {
-  fill: none;
-  stroke: #4d796a;
-  stroke-width: 2;
-  stroke-dasharray: 22 16;
-  animation: claim-rig-drift 2.8s linear infinite;
-}
-
-.claim-rig-field {
-  fill: url("#claim-rig-field");
-  animation: claim-rig-field 1.8s ease-in-out infinite alternate;
-}
-
-.claim-rig-tow {
-  fill: none;
-  stroke: #8bc9b6;
-  stroke-width: 4;
-  filter: drop-shadow(0 0 7px rgba(139, 201, 182, 0.55));
-}
-
-.claim-rig-hull {
-  animation: claim-rig-hull 1.8s ease-in-out infinite alternate;
-}
-
-.claim-rig-hull > path:first-child,
-.claim-rig-hull > rect {
-  fill: url("#claim-rig-hull");
-  stroke: #80b5a0;
-  stroke-width: 3;
-}
-
-.claim-rig-hull > rect {
-  fill: #153b2f;
-}
-
-.claim-rig-keel {
-  fill: #0a1a15;
-  stroke: #547d6d;
-  stroke-width: 3;
-}
-
-.claim-rig-bracket {
-  fill: none;
-  stroke: #68d7e3;
-  stroke-width: 4;
-  stroke-linecap: square;
-}
-
-.claim-rig-core {
-  fill: #203d2b;
-  stroke: #e7f76f;
-  stroke-width: 4;
-  filter: drop-shadow(0 0 8px rgba(231, 247, 111, 0.38));
-}
-
-.claim-rig-pipe,
-.claim-rig-array {
-  fill: none;
-  stroke: #59b6c2;
-  stroke-width: 6;
-}
-
-.claim-rig-array {
-  stroke-width: 3;
-}
-
-.claim-rig-light {
-  fill: #e7f76f;
-  filter: drop-shadow(0 0 4px #e7f76f);
-}
-
 .campaign-route-map {
   position: absolute;
   top: 265px;
@@ -1198,6 +1117,11 @@
   color: #d4efff;
   text-align: left;
   cursor: pointer;
+}
+
+.graft-module-select span {
+  font-size: 12px;
+  line-height: 1.35;
 }
 
 .graft-module-select small {

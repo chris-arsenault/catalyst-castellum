@@ -23,9 +23,13 @@ describe("selectMusicCue", () => {
     });
   });
 
-  it("keeps the planning bed sparse", () => {
+  it("carries the title music into campaign planning and preserves Quick Play’s interlude", () => {
     for (const phase of ["level_briefing", "build", "round_result"] as const) {
-      expect(selectMusicCue(inputs({ phase }))).toEqual({ track: "interlude", mood: "planning" });
+      expect(selectMusicCue(inputs({ phase }))).toEqual({ track: "menu", mood: "planning" });
+      expect(selectMusicCue(inputs({ phase, assaultTheme: "harker" }))).toEqual({
+        track: "interlude",
+        mood: "planning",
+      });
     }
   });
 

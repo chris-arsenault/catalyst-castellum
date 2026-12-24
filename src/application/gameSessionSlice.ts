@@ -43,7 +43,9 @@ export const createGameSessionActions = (
     set({
       game,
       notice: null,
-      ...(current.phase !== game.phase ? { paused: false, simulationRemainder: 0 } : {}),
+      ...(current.phase !== game.phase
+        ? { paused: false, simulationRemainder: 0, focusedRouteId: null }
+        : {}),
       ...(levelChanged || checkpointRestarted
         ? {
             selectedRoomId: dependencies.runtime.level(game).focusRoomId,

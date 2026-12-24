@@ -27,17 +27,24 @@ const play = (plan: ExerciseCommand[][]) => {
   return { spend, phase: state.encounter.phase, core: state.encounter.coreIntegrity };
 };
 
-const precision = (
+const weapon = (
+  chassisId: "flash_chamber" | "carbon_burner" | "caustic_jet" | "carbonyl_marker",
   column: number,
   elevation: number,
   wall: "left_wall" | "right_wall"
 ): ExerciseCommand => ({
   type: "place_tower",
-  chassisId: "flash_chamber",
+  chassisId,
   anchor: { column, elevation },
   mountFace: wall,
   orientation: wall === "left_wall" ? "right" : "left",
 });
+
+const precision = (
+  column: number,
+  elevation: number,
+  wall: "left_wall" | "right_wall"
+): ExerciseCommand => weapon("flash_chamber", column, elevation, wall);
 
 const upgrade = (
   towerSequence: number,
@@ -93,6 +100,46 @@ describe("Harker strategy comparisons", () => {
 });
 
 describe("equal-cost tactical choices", () => {
+  const opening = [precision(7, 7, "left_wall"), precision(20, 7, "left_wall")];
+
+  it("rewards charging before discharge across the upper gallery", () => {
+    const compare = (first: Parameters<typeof weapon>[0], second: Parameters<typeof weapon>[0]) =>
+      play([opening, [weapon(first, 20, 15, "left_wall"), weapon(second, 29, 15, "right_wall")]]);
+    const pair = compare("caustic_jet", "carbonyl_marker");
+    expect(pair.spend).toEqual([40, 40]);
+    expect(pair.core).toBe(100);
+    const direct = ["flash_chamber", "carbon_burner"] as const;
+    const alternatives = [
+      compare("carbonyl_marker", "caustic_jet"),
+      ...direct.flatMap((left) => direct.map((right) => compare(left, right))),
+    ];
+    for (const result of alternatives) {
+      expect(result.spend).toEqual(pair.spend);
+      expect(result.core).toBeLessThan(pair.core);
+    }
+  });
+
+  it("a shared induction lane at the drop can hold every wave flawlessly", () => {
+    const result = play([
+      opening,
+      [weapon("caustic_jet", 31, 7, "left_wall"), weapon("carbonyl_marker", 40, 7, "right_wall")],
+      [weapon("carbon_burner", 31, 5, "left_wall"), precision(51, 7, "right_wall")],
+      [
+        weapon("carbon_burner", 20, 12, "left_wall"),
+        precision(20, 13, "left_wall"),
+        precision(40, 12, "right_wall"),
+      ],
+      [
+        weapon("carbon_burner", 40, 13, "right_wall"),
+        weapon("carbon_burner", 29, 15, "right_wall"),
+        precision(31, 6, "left_wall"),
+        precision(51, 8, "right_wall"),
+      ],
+    ]);
+    expect(result.spend).toEqual([40, 40, 40, 60, 80]);
+    expect(result.phase).toBe("complete");
+    expect(result.core).toBe(100);
+  });
   it("reverses the better specialization as the gun moves from a straight run to the ladder", () => {
     const opening = (column: number, id: "precision_long" | "precision_rapid") =>
       play([[precision(column, 7, "left_wall"), upgrade(1, id)]]);

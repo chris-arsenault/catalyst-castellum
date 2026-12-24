@@ -1,168 +1,162 @@
 export const TUTORIAL_TOWER_MESSAGES = {
-  "tutorial.tower.claim.label": "Claim 8-Delta field guidance",
-  "tutorial.tower.claim.completion.title": "Pressure defense commissioned",
+  "tutorial.tower.claim.label": "Eightpenny Well field notes",
+  "tutorial.tower.claim.completion.title": "First pressure check passed",
   "tutorial.tower.claim.completion.explanation":
-    "The Flash Chamber acquired the route, vented pressure into the formation, and accepted a field upgrade.",
+    "Your Flash Chamber has hit a deckmouth. Its new fitting gives the next one a harder knock.",
   "tutorial.tower.claim.completion.instruction":
-    "Apply the same coverage reading to the remaining waves.",
-  "tutorial.tower.claim.story.kicker": "First claim defense",
-  "tutorial.tower.claim.story.title": "Hold Claim 8-Delta",
+    "Fast runners come next. Cover the far end of the route with a Caustic Jet.",
+  "tutorial.tower.claim.story.kicker": "County Water Board · First call",
+  "tutorial.tower.claim.story.title": "Hold Eightpenny Well",
   "tutorial.tower.claim.story.paragraph.0":
-    "The remote cutter has opened a path through the Deep Shear claim. Mount compact breach apparatus on the cutaway surfaces and keep the Cthonic approach clear of the Catalyst Core.",
-  "tutorial.tower.claim.mission.title": "Establish route coverage",
+    "The cellar is flooding. Five Deckmouths are heading for the Core that drives our pump. Give them a long walk past a Flash Chamber.",
+  "tutorial.tower.claim.mission.title": "Cover the well approach",
   "tutorial.tower.claim.mission.summary":
-    "Mount a Flash Chamber, confirm its pressure strike, and improve it during the first wave.",
+    "Mount a Flash Chamber on a wall, watch it fire, then spend Matter on its first upgrade.",
   "tutorial.tower.claim.task.mount": "Mount a Flash Chamber on a wall.",
   "tutorial.tower.claim.task.damage": "Record pressure damage.",
   "tutorial.tower.claim.task.upgrade": "Install one chamber upgrade.",
-  "tutorial.tower.claim.task.hold": "Hold the first claim wave.",
+  "tutorial.tower.claim.task.hold": "Hold the first wave.",
   "tutorial.tower.claim.step.route.title": "Read the approach",
   "tutorial.tower.claim.step.route.explanation":
-    "The red route begins at the breach and ends at the Catalyst Core. A useful mount keeps the route inside its firing range for several cells.",
+    "Follow the arrows from the intake to the Core. Look for a long straight stretch where one tower can take several shots.",
   "tutorial.tower.claim.step.route.instruction":
-    "Inspect the red route, then open the Flash Chamber placement controls.",
-  "tutorial.tower.claim.step.route.result": "The route is ready for a pressure chamber.",
+    "Find the first bend, then choose Flash Chamber under Place defenses.",
+  "tutorial.tower.claim.step.route.result": "The map shows open mounts.",
   "tutorial.tower.claim.step.select.title": "Select a Flash Chamber",
   "tutorial.tower.claim.step.select.explanation":
-    "The Flash Chamber meters a pressure charge and vents it into one target across a long firing line.",
-  "tutorial.tower.claim.step.select.instruction": "Choose the Flash Chamber in the defense array.",
-  "tutorial.tower.claim.step.select.result":
-    "The cutaway now shows its candidate footprint and range.",
+    "A Flash Chamber hits one target at a time. Aim along the route to keep that target in reach for longer.",
+  "tutorial.tower.claim.step.select.instruction": "Choose Flash Chamber under Place defenses.",
+  "tutorial.tower.claim.step.select.result": "The map shows where the chamber fits.",
   "tutorial.tower.claim.step.mount.title": "Mount on a wall",
   "tutorial.tower.claim.step.mount.explanation":
-    "Wall mounts preserve the walking route and aim across the chamber. Lit footprints have support and clearance.",
+    "Green marks show open mounts. Blue squares show where your shot can reach the route.",
   "tutorial.tower.claim.step.mount.instruction":
-    "Move the Flash Chamber to a wall, aim along the route, and click the lit footprint.",
-  "tutorial.tower.claim.step.mount.result": "The Flash Chamber covers the claim approach.",
+    "Point at a green wall mark. Aim along the arrows and click when several route squares turn blue.",
+  "tutorial.tower.claim.step.mount.result": "The chamber is on the wall.",
   "tutorial.tower.claim.step.coverage.title": "Inspect the firing line",
   "tutorial.tower.claim.step.coverage.explanation":
-    "Selection shows the exact range. Orientation and route overlap determine how long enemies remain eligible.",
+    "More blue squares give the chamber more time to fire. A wall in the way cuts the line short.",
   "tutorial.tower.claim.step.coverage.instruction":
-    "Keep the mounted tower selected and read its range on the cutaway.",
-  "tutorial.tower.claim.step.coverage.result": "The firing line is visible before the wave begins.",
-  "tutorial.tower.claim.step.assault.title": "Open the approach",
+    "Select the chamber to check its reach. Move it if the route stays dark.",
+  "tutorial.tower.claim.step.coverage.result": "The blue squares mark the firing line.",
+  "tutorial.tower.claim.step.assault.title": "Open the intake",
   "tutorial.tower.claim.step.assault.explanation":
-    "The tower acquires and fires on the fixed simulation clock. Its target priority breaks equal choices by stable enemy identity.",
-  "tutorial.tower.claim.step.assault.instruction": "Start the assault.",
-  "tutorial.tower.claim.step.assault.result": "The first formation is entering Claim 8-Delta.",
-  "tutorial.tower.claim.step.damage.title": "Observe direct damage",
+    "The chamber fires on its own. You can pause to move a tower, change its aim or spend spare Matter.",
+  "tutorial.tower.claim.step.assault.instruction": "Choose Start assault.",
+  "tutorial.tower.claim.step.assault.result": "The first deckmouths are entering the works.",
+  "tutorial.tower.claim.step.damage.title": "Watch the pressure strike",
   "tutorial.tower.claim.step.damage.explanation":
-    "Aim, hit traces, damage numbers, and the tower combat record all come from the deterministic attack event.",
+    "A shot leaves a bright trace. The numbers over the deckmouth show how much damage gets through.",
   "tutorial.tower.claim.step.damage.instruction":
-    "Watch the Flash Chamber acquire a deckmouth and vent its pressure charge.",
-  "tutorial.tower.claim.step.damage.result": "The chamber has recorded pressure damage.",
-  "tutorial.tower.claim.step.upgrade.title": "Improve the mounted defense",
+    "Watch the first deckmouth cross the blue squares.",
+  "tutorial.tower.claim.step.damage.result": "The chamber has dealt pressure damage.",
+  "tutorial.tower.claim.step.upgrade.title": "Fit a stronger charge",
   "tutorial.tower.claim.step.upgrade.explanation":
-    "Upgrades spend Matter on visible damage, cadence, range, arc, or target-service changes.",
+    "Metered flash raises damage per shot. Check the chamber’s firing line first. An expensive miss still misses.",
   "tutorial.tower.claim.step.upgrade.instruction":
-    "Install Metered flash from the selected defense panel.",
-  "tutorial.tower.claim.step.upgrade.result":
-    "The first direct defense now carries a permanent field upgrade.",
-  "tutorial.tower.harker.label": "Harker's Brace field guidance",
-  "tutorial.tower.harker.completion.title": "Vertical coverage established",
+    "Select the Flash Chamber and buy Metered flash.",
+  "tutorial.tower.claim.step.upgrade.result": "The next pressure strike hits harder.",
+  "tutorial.tower.harker.label": "Harker’s Brace field notes",
+  "tutorial.tower.harker.completion.title": "Both burners on duty",
   "tutorial.tower.harker.completion.explanation":
-    "Wall and ceiling Carbon Burners cover different geometry, and route priority resolves targets by remaining travel distance.",
+    "The wall burner sweeps the passage. The overhead burner catches a wider group directly beneath it.",
   "tutorial.tower.harker.completion.instruction":
-    "Use the two mount geometries against the remaining brace formations.",
-  "tutorial.tower.harker.story.kicker": "Vertical defense proof",
-  "tutorial.tower.harker.story.title": "Brace the cut at two elevations",
+    "Check both firing lines when the next wave changes routes.",
+  "tutorial.tower.harker.story.kicker": "County Water Board · Ladder access",
+  "tutorial.tower.harker.story.title": "Cover both floors at Harker’s Brace",
   "tutorial.tower.harker.story.paragraph.0":
-    "Harker's Brace rises through stacked cuttings. Carbon Burners on walls fire along corridors; ceiling mounts trade reach for a wider downward combustion field.",
+    "The pipe climbs two floors here. So does the trouble. A Carbon Burner on a wall sweeps a long passage. One on the ceiling covers a shorter, wider patch below.",
   "tutorial.tower.harker.mission.title": "Compare burner mounts",
   "tutorial.tower.harker.mission.summary":
-    "Mount one Carbon Burner on a wall and one overhead, then set route-based target priority.",
+    "Mount a Carbon Burner on a wall and a second overhead. Set one to Last.",
   "tutorial.tower.harker.task.wall": "Mount a wall burner.",
   "tutorial.tower.harker.task.ceiling": "Mount a ceiling burner.",
   "tutorial.tower.harker.task.priority": "Set Last target priority.",
-  "tutorial.tower.harker.task.hold": "Hold the first brace wave.",
+  "tutorial.tower.harker.task.hold": "Hold the first wave.",
   "tutorial.tower.harker.step.select.title": "Select the Carbon Burner",
   "tutorial.tower.harker.step.select.explanation":
-    "The burner applies heat across a fixed combustion field. Its mounting face determines the shape of that field.",
-  "tutorial.tower.harker.step.select.instruction": "Choose the Carbon Burner in the defense array.",
+    "A Carbon Burner hits several targets in a cone. Its shape depends on where you bolt it.",
+  "tutorial.tower.harker.step.select.instruction": "Choose Carbon Burner under Place defenses.",
   "tutorial.tower.harker.step.select.result": "Burner placement controls are active.",
   "tutorial.tower.harker.step.wall.title": "Burn along a corridor",
   "tutorial.tower.harker.step.wall.explanation":
-    "A wall burner reaches farther along the horizontal cutting through a narrow firing arc.",
+    "A wall mount casts a long, narrow cone. Look for a straight stretch of the route.",
   "tutorial.tower.harker.step.wall.instruction":
     "Mount the burner on a wall and aim it along the route.",
-  "tutorial.tower.harker.step.wall.result": "The corridor has a long combustion field.",
-  "tutorial.tower.harker.step.ceiling.title": "Burn down from the brace",
+  "tutorial.tower.harker.step.wall.result": "The burner covers the passage.",
+  "tutorial.tower.harker.step.ceiling.title": "Cover the landing",
   "tutorial.tower.harker.step.ceiling.explanation":
-    "A ceiling burner has shorter reach and a wider field, covering clustered movement beneath it.",
+    "Overhead burners trade reach for width. Check the blue squares under the mount to make sure it reaches the floor.",
   "tutorial.tower.harker.step.ceiling.instruction":
-    "Select Ceiling and Down, then mount a second burner overhead.",
-  "tutorial.tower.harker.step.ceiling.result":
-    "The lower approach now crosses a broad downward field.",
-  "tutorial.tower.harker.step.priority.title": "Prioritize the rear of the route",
+    "Aim Down and place a second burner on a green ceiling mark.",
+  "tutorial.tower.harker.step.ceiling.result": "The overhead burner is in place.",
+  "tutorial.tower.harker.step.priority.title": "Catch the tail of the pack",
   "tutorial.tower.harker.step.priority.explanation":
-    "Last resolves by greatest remaining route distance across elevation changes, independent of screen position.",
+    "Last picks the enemies with the longest trip left to the Core. That includes the ladders.",
   "tutorial.tower.harker.step.priority.instruction":
     "Select a burner and set its target priority to Last.",
-  "tutorial.tower.harker.step.priority.result":
-    "The burner now services the rear of the formation.",
-  "tutorial.tower.harker.step.assault.title": "Release the brace formation",
+  "tutorial.tower.harker.step.priority.result": "The burner starts at the back of the pack.",
+  "tutorial.tower.harker.step.assault.title": "Open the intake",
   "tutorial.tower.harker.step.assault.explanation":
-    "Climbs and falls preserve route progress while each mount checks its own range, arc, layer, and line of sight.",
+    "One burner can catch the leaders on the landing while the other takes the stragglers.",
   "tutorial.tower.harker.step.assault.instruction": "Start the assault.",
-  "tutorial.tower.harker.step.assault.result": "The formation is climbing through Harker's Brace.",
-  "tutorial.tower.harker.step.damage.title": "Compare the two fields",
+  "tutorial.tower.harker.step.assault.result": "The first wave is climbing through Harker’s Brace.",
+  "tutorial.tower.harker.step.damage.title": "Compare the two cones",
   "tutorial.tower.harker.step.damage.explanation":
-    "The corridor sweep and downward fan acquire different portions of the same vertical route.",
+    "A good ceiling mount catches several enemies together as they turn. Watch how often the wall burner can hit the same group.",
   "tutorial.tower.harker.step.damage.instruction":
-    "Watch both burners acquire targets across the stacked cuttings.",
-  "tutorial.tower.harker.step.damage.result": "Vertical mount geometry has produced direct damage.",
-  "tutorial.tower.reason.wall": "Mount a defense on a claim wall before opening the approach.",
-  "tutorial.tower.reason.vertical":
-    "Mount one wall burner and one ceiling burner before opening the brace.",
-  "tutorial.tower.twelve.label": "Twelve-Cask reaction guidance",
-  "tutorial.tower.twelve.completion.title": "Neutralization proven",
+    "Watch for hits on the landing and along the passage.",
+  "tutorial.tower.harker.step.damage.result": "The burners have dealt heat damage.",
+  "tutorial.tower.reason.wall": "Mount a Flash Chamber on a wall to open the intake.",
+  "tutorial.tower.reason.vertical": "Mount a Carbon Burner on a wall and a second on the ceiling.",
+  "tutorial.tower.twelve.label": "Barrel Ford field notes",
+  "tutorial.tower.twelve.completion.title": "Both coats reacted",
   "tutorial.tower.twelve.completion.explanation":
-    "Acid and caustic coats met on the same target, consumed each other, and released a bounded heat burst.",
+    "Acid and caustic met on the same target. The burst used up both coats and dealt extra heat damage.",
   "tutorial.tower.twelve.completion.instruction":
-    "Use overlapping coatings when the extra heat justifies two firing lines; Quench Coils offer a separate way to extend coverage time.",
-  "tutorial.tower.twelve.story.kicker": "Cask gallery chemistry",
-  "tutorial.tower.twelve.story.title": "Cross two defensive feeds",
+    "Try a Quench Coil to hold the next pack in the overlap longer.",
+  "tutorial.tower.twelve.story.kicker": "County Water Board · Barrel stores",
+  "tutorial.tower.twelve.story.title": "Cross the firing lines at Barrel Ford",
   "tutorial.tower.twelve.story.paragraph.0":
-    "Twelve-Cask provides stable floors for Acid Pots and long wall runs for Caustic Jets. Their coats can meet on the same return while every defense still fires from its own carried charge.",
+    "The Board stores acid and caustic on separate shelves for a reason. Put an Acid Pot on the floor and a Caustic Jet on the wall. Let the two coats meet on a moving target.",
   "tutorial.tower.twelve.mission.title": "Create a neutralization burst",
   "tutorial.tower.twelve.mission.summary":
-    "Overlap an Acid Pot and Caustic Jet on one route segment, then observe their coating reaction during the assault.",
+    "Aim an Acid Pot and a Caustic Jet at the same stretch of route. Watch for extra heat when both hit one enemy.",
   "tutorial.tower.twelve.task.acid": "Mount an Acid Pot.",
   "tutorial.tower.twelve.task.caustic": "Mount a Caustic Jet.",
   "tutorial.tower.twelve.task.reaction": "Record neutralization damage.",
-  "tutorial.tower.twelve.task.hold": "Hold the first cask wave.",
+  "tutorial.tower.twelve.task.hold": "Hold the first wave.",
   "tutorial.tower.twelve.step.acidSelect.title": "Select an Acid Pot",
   "tutorial.tower.twelve.step.acidSelect.explanation":
-    "The Acid Pot lobs a corrosive charge into a ground cluster and leaves an acid coat on each serviced target.",
-  "tutorial.tower.twelve.step.acidSelect.instruction": "Choose the Acid Pot in the defense array.",
+    "The pot lobs a charge at a group on the ground. Each target it hits carries a coat of acid.",
+  "tutorial.tower.twelve.step.acidSelect.instruction": "Choose Acid Pot under Place defenses.",
   "tutorial.tower.twelve.step.acidSelect.result": "Acid Pot placement controls are active.",
-  "tutorial.tower.twelve.step.acidMount.title": "Cover a clustered route segment",
+  "tutorial.tower.twelve.step.acidMount.title": "Allow room for the lob",
   "tutorial.tower.twelve.step.acidMount.explanation":
-    "The pot needs a floor, clear minimum range, and enough route inside its rupture radius.",
+    "An Acid Pot needs a floor and some distance. Check the blue squares to see where its shots can land.",
   "tutorial.tower.twelve.step.acidMount.instruction":
     "Mount the Acid Pot on a floor and aim across the route.",
-  "tutorial.tower.twelve.step.acidMount.result": "The route now crosses an acid rupture area.",
+  "tutorial.tower.twelve.step.acidMount.result": "The pot is ready to coat ground targets.",
   "tutorial.tower.twelve.step.causticSelect.title": "Add a Caustic Jet",
   "tutorial.tower.twelve.step.causticSelect.explanation":
-    "The fast jet leaves an alkaline coat. Acid and caustic coats consume each other on contact and release heat.",
+    "The jet fires quickly. Its alkaline coat reacts with the pot’s acid to release a burst of heat.",
   "tutorial.tower.twelve.step.causticSelect.instruction":
-    "Choose the Caustic Jet in the defense array.",
+    "Choose Caustic Jet under Place defenses.",
   "tutorial.tower.twelve.step.causticSelect.result": "Caustic Jet placement controls are active.",
   "tutorial.tower.twelve.step.causticMount.title": "Overlap the coatings",
   "tutorial.tower.twelve.step.causticMount.explanation":
-    "Shared route coverage creates repeated chances for one coat to meet the other.",
+    "A longer overlap gives both towers more chances to hit the same enemy.",
   "tutorial.tower.twelve.step.causticMount.instruction":
     "Mount the Caustic Jet where its firing line overlaps the Acid Pot.",
-  "tutorial.tower.twelve.step.causticMount.result":
-    "Both coatings can now reach the same formation.",
-  "tutorial.tower.twelve.step.assault.title": "Release the cask formation",
+  "tutorial.tower.twelve.step.causticMount.result": "Both towers are in place.",
+  "tutorial.tower.twelve.step.assault.title": "Open the intake",
   "tutorial.tower.twelve.step.assault.explanation":
-    "Each apparatus fires normally; the reaction occurs only when the second coating reaches a coated target.",
+    "Either coat can land first. The second has to hit while the first is still on the target.",
   "tutorial.tower.twelve.step.assault.instruction": "Start the assault.",
-  "tutorial.tower.twelve.step.assault.result": "The first formation is entering Twelve-Cask.",
+  "tutorial.tower.twelve.step.assault.result": "The first wave enters Barrel Ford.",
   "tutorial.tower.twelve.step.reaction.title": "Observe neutralization",
   "tutorial.tower.twelve.step.reaction.explanation":
-    "The combat ledger attributes the extra heat to neutralization while both coats clear from the target.",
+    "The battle log lists the extra heat as a neutralization burst. The next burst takes two fresh coats.",
   "tutorial.tower.twelve.step.reaction.instruction":
     "Watch the overlapping firing lines and confirm neutralization damage.",
   "tutorial.tower.twelve.step.reaction.result": "The coating reaction has produced a heat burst.",

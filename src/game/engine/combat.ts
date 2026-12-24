@@ -82,8 +82,14 @@ export const neutralizeEnemy = (
   const finalChannel = application.dominantChannel;
   state.stats.killed += 1;
   if (finalSource) state.stats.killsBySource[finalSource] += 1;
-  state.stats.matterHarvested += leveled.matterYield;
-  state.pendingMatter += leveled.matterYield;
+  // Round the cumulative share so a complete clear pays the exact contract.
+  const { waveMatter, wave } = gameDefinition.definition;
+  const matterYield =
+    waveMatter === undefined
+      ? leveled.matterYield
+      : Math.floor((waveMatter * state.stats.killed) / wave.length) - state.stats.matterHarvested;
+  state.stats.matterHarvested += matterYield;
+  state.pendingMatter += matterYield;
   clearEnemyCharge(state, enemy.id, "death");
   const process = configuredProcess(state, gameDefinition);
   process?.bridge.enemyDeath(process.state, enemy, roomId, process.context);
@@ -98,7 +104,7 @@ export const neutralizeEnemy = (
       finalSource: finalSource ?? "",
       finalChannel: finalChannel ?? "",
       lifetimeSource: lifetimeSource && lifetimeSource !== finalSource ? lifetimeSource : "",
-      matterYield: leveled.matterYield,
+      matterYield,
     },
     roomId
   );

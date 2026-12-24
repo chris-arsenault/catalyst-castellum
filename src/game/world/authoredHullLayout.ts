@@ -82,11 +82,17 @@ const bridgeConnection = (
     cell(bridgeColumn, dockEndpoint.elevation)
   );
   return {
-    siteRoom: withLadder(siteRoom, siteEndpoint.column),
-    dockRoom: withLadder(dockRoom, dockEndpoint.column),
+    siteRoom:
+      siteEndpoint.elevation === dockEndpoint.elevation
+        ? siteRoom
+        : withLadder(siteRoom, siteEndpoint.column),
+    dockRoom:
+      siteEndpoint.elevation === dockEndpoint.elevation
+        ? dockRoom
+        : withLadder(dockRoom, dockEndpoint.column),
     connection: {
       id: "site_to_hull_dock",
-      kind: "ladder_shaft",
+      kind: "passage",
       rooms: [siteRoom.id, dockRoom.id],
       connectorCells,
       endpoints: [siteEndpoint, dockEndpoint],
@@ -163,7 +169,6 @@ const expandedHullOffset = (
   offset: HullOffset
 ): HullOffset => ({
   columns:
-    offset.columns +
     Math.max(
       ...Object.values(source.rooms).map((room) => room.bounds.column + room.bounds.width - 1)
     ) -

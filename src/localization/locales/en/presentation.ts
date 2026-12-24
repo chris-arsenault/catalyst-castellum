@@ -1,10 +1,8 @@
 export const PRESENTATION_MESSAGES = {
-  "presentation.round.contained.title": "Containment held",
+  "presentation.round.contained.title": "Wave stopped",
   "presentation.round.breached.title": "{count} {label} recorded",
-  "presentation.round.contained.detail":
-    "{killed} hostiles yielded {matter} matter. Every process inventory remains in place.",
-  "presentation.round.breached.detail":
-    "The core lost {damage}% integrity. The exact process state is preserved for diagnosis.",
+  "presentation.round.contained.detail": "{killed} hostiles stopped. You bank {matter} Matter.",
+  "presentation.round.breached.detail": "Breaches cost the Core {damage}% integrity.",
   "presentation.equipment.agitator": "{exchange} layer exchange · {kinetics}× gas kinetics",
   "presentation.equipment.contactor": "{kinetics}× contact kinetics",
   "presentation.equipment.coil": "{temperature}°C rated temperature",
@@ -31,7 +29,7 @@ export const PRESENTATION_MESSAGES = {
   "presentation.limit.outlet_headroom": "NaOH outlet headroom",
   "presentation.limit.cell_current": "cell current",
   "presentation.limit.vessel_medium": "loaded process medium",
-  "presentation.limit.vessel_rate": "vessel process rating",
+  "presentation.limit.vessel_rate": "equipment rating",
   "presentation.limit.ignition_hydrogen": "H₂ ignition concentration",
   "presentation.limit.ignition_oxygen": "O₂ ignition concentration",
   "presentation.limit.gas_agitation": "active gas agitation",

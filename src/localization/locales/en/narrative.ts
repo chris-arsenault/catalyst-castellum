@@ -1,298 +1,281 @@
+import { PASSAGE_MESSAGES } from "./passages";
+import { STROKE_MESSAGES } from "./strokes";
+
 export const NARRATIVE_MESSAGES = {
-  "narrative.acts.good_standing.name": "Act I · Good Standing",
+  "narrative.acts.good_standing.name": "Act I · The sea in the well",
   "narrative.acts.good_standing.summary":
-    "Four contracts, a clean ledger, and the standing to file a claim under your own name.",
+    "At dawn a salt tide hits the schoolhouse. The coast is three hundred miles away.",
   "narrative.acts.good_standing.introduction.1":
-    "The Long Rake is a scatter of dead mines, gutted refineries, and freight wrecks strung along the edge of the Deep Shear. Nobody lives out here on purpose. The people who work it are Ratters — licensed salvage crews who cut into whatever the last owners walked away from, recover what still has value, and file an honest claim with the board before another crew does. The good ones are known by two things: a clean ledger, and a full roster at the end of the year.",
+    "Every spring we take the Castellum round the twelve river towns. We hook our engine to the pumps, clear the winter nests and get the water moving. This year the water got moving first.",
   "narrative.acts.good_standing.introduction.2":
-    "Your crew works the Rake from a converted claim rig with a chemical plant built through its hull. The vessel holds at stand-off range; a remote cutter goes in alone. Mavo drives the cutter, T’kesh watches the resonance instruments, and you run the plant that turns recovered material into something worth selling. Malk Tern holds your paper and supplies the first contracts. Pay off the vessel, and the board will let you file claims in your own name.",
-  "narrative.acts.same_grade.name": "Act II · The Same Grade",
+    "Captain Kit Bell has the throttle. You have the guns. The Catalyst Core draws beasts like a lantern draws moths. Keep them off it for five waves at each stop. Every wave you hold gives the pump another stroke. At the first well, twenty-six children are waiting on the roof.",
+  "narrative.acts.same_grade.name": "Act II · A road through the air",
   "narrative.acts.same_grade.summary":
-    "The strangers on the comm want proof, and proof means working at scale.",
+    "Four arches stand where the ground split open. Eight more lie under towns ahead.",
   "narrative.acts.same_grade.introduction.1":
-    "The crew leaves the Long Rake with a clean record and a set of instrument logs nobody can explain. Samples cut from different claims react at the same instant, though they sit in sealed cases in separate rooms. T’kesh can repeat the result on demand. What no one aboard can say is what still connects them — the material, the cutter, or something the process itself is doing.",
+    "The millers built their wheels on old shafts. The railway laid its track on old stone. Now the stone is waking up. Each pump we finish turns a gear deep underground and raises another arch. Between them the air is wet, even on a clear day.",
   "narrative.acts.same_grade.introduction.2":
-    "The two strangers on the comm have stopped pretending to be casual. Surveyor asks for raw records and warns against anything larger. Buyer offers enough to clear the vessel’s debt outright, if the crew can prove the process at industrial scale. Kettleblack is where both of them expect an answer.",
-  "narrative.acts.new_boundary.name": "Act III · A New Boundary",
+    "The Collector wants to seal the mountain before the sea gets out. The Surveyor says the pressure will split it in two. Kit has sent the warning train down to the ferry. We have to get the flood through Four Gates without washing the train off the tracks.",
+  "narrative.acts.new_boundary.name": "Act III · The pilot light",
   "narrative.acts.new_boundary.summary":
-    "What the scale test opened, the cordon has to close before it takes root.",
+    "A whale looks down over the dam. Below her, a hundred lamps call for the ferry.",
   "narrative.acts.new_boundary.introduction.1":
-    "The scale test tore something open at Pell Cut. Rooms there stand in two positions at once, radio calls arrive in familiar voices from empty places, and the distortion grows stronger every time it plays the vessel’s rhythm back at it. The Displacement Council has sealed the surrounding lanes. Inside the cordon, its crews are still counting the people who didn’t get out.",
+    "We opened all four spillways. The water still rises. At the front of the flood a whale as long as a freight train keeps pace with us, one great gold eye on the lamp above our boiler. When we slow down, she slows down.",
   "narrative.acts.new_boundary.introduction.2":
-    "Captain Kethra commands the rescue. Vela Norr believes the process that helped make the breach is the only thing that can close it, because the vessel holds a complete record of the pattern the distortion learned. The work ahead is plain and hard: recover the material her plan needs, clear a route to Pell Cut, and break the signal the Council has started calling the Near Voice.",
-
-  "narrative.speakers.malk_tern.name": "Malk Tern",
-  "narrative.speakers.malk_tern.role": "Ratter contract broker",
-  "narrative.speakers.tkesh.name": "T’kesh",
-  "narrative.speakers.tkesh.role": "Vessel tuner",
-  "narrative.speakers.mavo.name": "Mavo",
-  "narrative.speakers.mavo.role": "Remote-cut engineer",
-  "narrative.speakers.surveyor.name": "Surveyor",
-  "narrative.speakers.surveyor.role": "Encrypted caller",
-  "narrative.speakers.buyer.name": "Buyer",
-  "narrative.speakers.buyer.role": "Private client",
-  "narrative.speakers.vela_norr.name": "Vela Norr",
-  "narrative.speakers.vela_norr.role": "Displacement Council remote-operations engineer",
-  "narrative.speakers.daro_venn.name": "Daro Venn",
-  "narrative.speakers.daro_venn.role": "Coremark route officer",
-  "narrative.speakers.kethra.name": "Kethra",
-  "narrative.speakers.kethra.role": "Displacement Council cordon captain",
-  "narrative.speakers.soft_wake.name": "Soft Wake",
-  "narrative.speakers.soft_wake.role": "Council spatial surveyor",
-  "narrative.speakers.dern_talish.name": "Dern Talish",
-  "narrative.speakers.dern_talish.role": "First Threshold of the Displacement Council",
-  "narrative.speakers.rig_telemetry.name": "Vessel Telemetry",
-  "narrative.speakers.rig_telemetry.role": "Vessel operations system",
-
-  "narrative.sites.claim_8_delta.name": "Claim 8-Delta",
-  "narrative.sites.claim_8_delta.code": "RAT-08D",
-  "narrative.sites.claim_8_delta.region": "Long Rake Verge",
-  "narrative.sites.claim_8_delta.contract": "Licensed fuel recovery",
+    "The ferry gets one crossing before the crest comes over. First get the people off that bank. Then we have to find somewhere to put a whole sea. The only open road points straight up.",
+  "narrative.speakers.malk_tern.name": "Kit Bell",
+  "narrative.speakers.malk_tern.role": "Captain of the Castellum",
+  "narrative.speakers.tkesh.name": "Dot Pike",
+  "narrative.speakers.tkesh.role": "Meter reader",
+  "narrative.speakers.mavo.name": "Clem Reed",
+  "narrative.speakers.mavo.role": "Pipe fitter",
+  "narrative.speakers.surveyor.name": "The Surveyor",
+  "narrative.speakers.surveyor.role": "Ridge line",
+  "narrative.speakers.buyer.name": "The Collector",
+  "narrative.speakers.buyer.role": "Deep line",
+  "narrative.speakers.vela_norr.name": "Nell Flint",
+  "narrative.speakers.vela_norr.role": "County engineer",
+  "narrative.speakers.daro_venn.name": "Asa Price",
+  "narrative.speakers.daro_venn.role": "Night switchman",
+  "narrative.speakers.kethra.name": "Jo Rusk",
+  "narrative.speakers.kethra.role": "Ferry master",
+  "narrative.speakers.soft_wake.name": "Pip Moss",
+  "narrative.speakers.soft_wake.role": "School bell ringer",
+  "narrative.speakers.dern_talish.name": "Ada Spring",
+  "narrative.speakers.dern_talish.role": "Laundry forewoman",
+  "narrative.speakers.rig_telemetry.name": "Works printer",
+  "narrative.speakers.rig_telemetry.role": "Automatic record",
+  "narrative.sites.claim_8_delta.name": "Eightpenny Well",
+  "narrative.sites.claim_8_delta.code": "EW-01",
+  "narrative.sites.claim_8_delta.region": "Mill Reach",
+  "narrative.sites.claim_8_delta.contract": "Raise the schoolhouse",
   "narrative.sites.claim_8_delta.briefing":
-    "Claim 8-Delta is a dead gas-processing station with salable fuel still trapped in its tanks. The board has cleared it for remote work only: the crew stays aboard the ship, the cutter opens the station from inside, and whatever has been nesting in the dark follows it back toward the vessel’s defense rooms.",
+    "The well blows its lid clean through the school bell. Salt water pours down the cellar steps. The children are on the roof.",
   "narrative.sites.harkers_brace.name": "Harker’s Brace",
-  "narrative.sites.harkers_brace.code": "RAT-HB4",
-  "narrative.sites.harkers_brace.region": "Long Rake Verge",
-  "narrative.sites.harkers_brace.contract": "Licensed brine recovery",
+  "narrative.sites.harkers_brace.code": "HB-02",
+  "narrative.sites.harkers_brace.region": "Mill Reach",
+  "narrative.sites.harkers_brace.contract": "Turn the hill main",
   "narrative.sites.harkers_brace.briefing":
-    "Harker’s Brace is a broken salt refinery folded around a pocket of clean brine, and the whole wreck is drifting out of the marked lane. The contract pays for the recovered chemicals, with a bonus for speed: crack the reservoir, run the brine through the plant, and be gone before the tow window closes.",
-  "narrative.sites.twelve_cask.name": "Twelve-Cask",
-  "narrative.sites.twelve_cask.code": "RAT-12C",
-  "narrative.sites.twelve_cask.region": "Caskward Drift",
-  "narrative.sites.twelve_cask.contract": "Industrial chemical salvage",
+    "Every drinking fountain on the hill starts spitting shells. Water hammers the underside of the stairs. The parade is still coming downhill.",
+  "narrative.sites.twelve_cask.name": "Barrel Ford",
+  "narrative.sites.twelve_cask.code": "BF-03",
+  "narrative.sites.twelve_cask.region": "Mill Reach",
+  "narrative.sites.twelve_cask.contract": "Catch the turning ford",
   "narrative.sites.twelve_cask.briefing":
-    "Twelve-Cask is a freight store abandoned with its inventory intact. A dozen small tanks still hold a chlorine-rich cleaning stock, some of it already weeping into the lower deck, and the salvage board wants the chemicals recovered and every stamped serial plate on record.",
-  "narrative.sites.morrow_pocket.name": "Morrow Pocket",
-  "narrative.sites.morrow_pocket.code": "IND-MP7",
-  "narrative.sites.morrow_pocket.region": "Morrow Spur",
-  "narrative.sites.morrow_pocket.contract": "Independent processing claim",
+    "The river rolls itself into a tight green coil. Twelve vats and a wagon team are circling the same spot. The teamster has already gone round twice.",
+  "narrative.sites.morrow_pocket.name": "Morrow Mill",
+  "narrative.sites.morrow_pocket.code": "MM-04",
+  "narrative.sites.morrow_pocket.region": "Mill Reach",
+  "narrative.sites.morrow_pocket.contract": "Brake the mill",
   "narrative.sites.morrow_pocket.briefing":
-    "Morrow Pocket is the first claim filed in the crew’s own name — no broker, no employer, nobody else to answer for the result. A complete recovery here puts an independent record on the board and proves the vessel can carry a whole job from filing to sale.",
-  "narrative.sites.kettleblack.name": "Kettleblack",
-  "narrative.sites.kettleblack.code": "IND-KB2",
-  "narrative.sites.kettleblack.region": "Kettleblack Drifts",
-  "narrative.sites.kettleblack.contract": "Independent ringglass survey",
+    "The mill runs backward. Flour streams up the chute into sacks. The wheel is pulling its iron anchors out of the cliff.",
+  "narrative.sites.kettleblack.name": "Kettle Bend",
+  "narrative.sites.kettleblack.code": "KB-05",
+  "narrative.sites.kettleblack.region": "High Canal",
+  "narrative.sites.kettleblack.contract": "Bleed the ridge",
   "narrative.sites.kettleblack.briefing":
-    "Kettleblack is a sealed cutter wreck seamed with dark flakes of ringglass. Surveyor wants every deposit numbered and mapped before it is touched. Buyer is paying for a fast, continuous recovery. For the first time, the two contracts pull in opposite directions.",
-  "narrative.sites.cordon_41.name": "Cordon 41",
-  "narrative.sites.cordon_41.code": "DC-C41",
-  "narrative.sites.cordon_41.region": "Outer Pell Approach",
-  "narrative.sites.cordon_41.contract": "Council sensor recovery",
+    "The kettles are screaming. Steam bursts from a seam in the canyon wall and strips the rock away in sheets. The whole ridge is starting to lift.",
+  "narrative.sites.cordon_41.name": "Bell Ladder",
+  "narrative.sites.cordon_41.code": "BL-06",
+  "narrative.sites.cordon_41.region": "High Canal",
+  "narrative.sites.cordon_41.contract": "Ring the high bells",
   "narrative.sites.cordon_41.briefing":
-    "Cordon 41 is a closed Council test site where the instruments have stopped agreeing with the walls. A damaged sensor array is still transmitting from inside the unstable zone — reporting the same wall in two locations — and Vela Norr wants it brought out by a machine instead of a person.",
-  "narrative.sites.junction_l6.name": "Junction L-6",
-  "narrative.sites.junction_l6.code": "CM-L06",
-  "narrative.sites.junction_l6.region": "Pell Freight Lattice",
-  "narrative.sites.junction_l6.contract": "Coremark equipment trial",
+    "The tower hangs over an open shaft. Far below, a single lamp swings. The only way to lift Nell out is to fill the tank that drives the hoist.",
+  "narrative.sites.junction_l6.name": "Freight Fork",
+  "narrative.sites.junction_l6.code": "FF-07",
+  "narrative.sites.junction_l6.region": "High Canal",
+  "narrative.sites.junction_l6.contract": "Throw the sky switch",
   "narrative.sites.junction_l6.briefing":
-    "Junction L-6 is a working Coremark freight station — crewed, lit, and loud, nothing like a wreck. Daro Venn has opened its pumps, storage tanks, and mining equipment for a qualification trial, and the fee on the table would clear the last of the vessel’s debt.",
-  "narrative.sites.pell_cut.name": "Pell Cut",
-  "narrative.sites.pell_cut.code": "CM-PC9",
-  "narrative.sites.pell_cut.region": "Pell Freight Lattice",
-  "narrative.sites.pell_cut.contract": "Full-scale extraction trial",
+    "Freight cars slide uphill with their brakes on. Under the turntable, something white is trying to unfold. The last passenger train stands across the joint.",
+  "narrative.sites.pell_cut.name": "Four Gates",
+  "narrative.sites.pell_cut.code": "FG-08",
+  "narrative.sites.pell_cut.region": "High Canal",
+  "narrative.sites.pell_cut.contract": "Keep the dam standing",
   "narrative.sites.pell_cut.briefing":
-    "Pell Cut is Coremark’s full-scale test: four industrial arrays working one deposit while the vessel processes their combined output. Daro calls it the future of extraction. Vela is on the channel with a shutdown order ready, and everyone has agreed her call is final.",
-  "narrative.sites.station_14.name": "Station 14",
-  "narrative.sites.station_14.code": "DC-S14",
-  "narrative.sites.station_14.region": "Pell Emergency Cordon",
-  "narrative.sites.station_14.contract": "Council beacon recovery",
+    "The buried sea hits the foot of the dam. The valley below is full of people. Four spillways can buy the ferry time, if all four open before the crest arrives.",
+  "narrative.sites.station_14.name": "Ferry Steps",
+  "narrative.sites.station_14.code": "FS-09",
+  "narrative.sites.station_14.region": "Low Meadows",
+  "narrative.sites.station_14.contract": "Bring the far bank home",
   "narrative.sites.station_14.briefing":
-    "Station 14 is a Council monitoring post caught inside the new distortion at Pell. Three navigation beacons are still transmitting from rooms the map can no longer place. Kethra sends the cutter in ahead of her rescue crews — machines first, people after.",
-  "narrative.sites.vasker_store.name": "Vasker Store",
-  "narrative.sites.vasker_store.code": "DC-VS3",
-  "narrative.sites.vasker_store.region": "Pell Emergency Cordon",
-  "narrative.sites.vasker_store.contract": "Closure material recovery",
+    "Only the ferry can reach the low bank before the crest. The river has swallowed the landing. Out on the black water, a girl lights a candle on a school desk.",
+  "narrative.sites.vasker_store.name": "Salt Cellar",
+  "narrative.sites.vasker_store.code": "SC-10",
+  "narrative.sites.vasker_store.region": "Low Meadows",
+  "narrative.sites.vasker_store.contract": "Find the missing stroke",
   "narrative.sites.vasker_store.briefing":
-    "Vasker Store holds the treated ringglass Vela needs for her closure device, in a building that no longer keeps one shape. The storerooms alternate between two layouts, so Soft Wake steers the cutter by the landmarks that stay true in both while the vessel takes the stock aboard.",
-  "narrative.sites.lane_six.name": "Lane Six",
-  "narrative.sites.lane_six.code": "DC-L06",
-  "narrative.sites.lane_six.region": "Pell Inner Cordon",
-  "narrative.sites.lane_six.contract": "Council approach clearance",
+    "The old shaft is breathing in time with our Core. At the bottom, the sea is licking centuries of salt off a carving. Keep the chamber dry until we can read it.",
+  "narrative.sites.lane_six.name": "Washday",
+  "narrative.sites.lane_six.code": "WD-11",
+  "narrative.sites.lane_six.region": "Low Meadows",
+  "narrative.sites.lane_six.contract": "Rig every sail in town",
   "narrative.sites.lane_six.briefing":
-    "Lane Six is the last approach to Pell Cut that every map still agrees on, and the Council convoy moves the moment it is cleared. The vessel’s part is to hold the lane and give the Near Voice something to listen to that is not Kethra’s people.",
-  "narrative.sites.pell_cordon.name": "Pell Cordon",
-  "narrative.sites.pell_cordon.code": "DC-PELL",
-  "narrative.sites.pell_cordon.region": "Pell Emergence",
-  "narrative.sites.pell_cordon.contract": "Council closure operation",
+    "The white rail climbs into a crosswind. A bare hull will swing broadside and lead the sea straight into the ridge. The women of Washday are sewing every sheet in town into one sail.",
+  "narrative.sites.pell_cordon.name": "Common Head",
+  "narrative.sites.pell_cordon.code": "CH-12",
+  "narrative.sites.pell_cordon.region": "Low Meadows",
+  "narrative.sites.pell_cordon.contract": "Launch the Castellum",
   "narrative.sites.pell_cordon.briefing":
-    "The Near Voice has settled into the center of Pell Cut and holds the distortion open around itself. Everything ends here: the vessel breaks the rhythm the signal learned, Vela’s device closes the breach behind it, and the cordon comes home across Lane Six.",
-
+    "The last arch lies folded under the head tank. Four passages run straight into our hull. Keep the Core beating through five waves and Clem can cut us free before the crest breaks over the towns.",
   "narrative.dialogue.claim_8_delta.briefing.clean_ledger":
-    "Morning. Eight-Delta is an abandoned gas plant about forty minutes from your berth. The tanks are still pressurized, so the board has cleared it for remote work only. Recover what you can, record what comes aboard, and I can have the payment waiting before you return.",
+    "We’re three hundred miles from the sea. Explain the mackerel on my windscreen later. Get that school dry.",
   "narrative.dialogue.claim_8_delta.briefing.empty_spine":
-    "Cutter’s linked and ready. The station won’t take boarders, but the machine can go in through a service hatch and open the tanks from inside. Anything that’s made a home in there will follow it back toward our defense rooms.",
+    "Our Core can pull the whole cellar dry in five strokes. I’ll need that long wall covered.",
   "narrative.dialogue.claim_8_delta.briefing.read_from_core":
-    "I’ll watch the cutter’s link from here. Routine claim — my work is making sure the signal holds while the station comes apart around the machine. The plant is yours.",
+    "Five Deckmouths coming up the pipe. They’re climbing over each other to get here.",
   "narrative.dialogue.claim_8_delta.debrief.license_stands":
-    "The board accepted the recovery report and released full payment. One clean job on the record; the next contract comes easier.",
+    "All twenty-six kids safe. One’s brought a fish aboard in his boot.",
   "narrative.dialogue.claim_8_delta.debrief.mounts_carry_hush":
-    "There is one odd entry in the log. The cutter’s clock lost six seconds while it was inside the station, but our clock aboard the ship kept perfect time. I’ve saved both records so we can compare them after the next job.",
-
+    "There’s a blue arch sticking out of the schoolyard. When our Core finished pumping, the stone lit up.",
   "narrative.dialogue.harkers_brace.briefing.brace_terms":
-    "Harker’s Brace is a broken salt refinery with a good brine reservoir and a short towing window. The owner pays the normal salvage rate, plus a respectable bonus if you finish before the wreck drifts away from the marked lane.",
+    "Turn that band round. I want the big drum at the front and the whole hill marching uphill behind it.",
   "narrative.dialogue.harkers_brace.briefing.cell_train":
-    "The refinery’s intake pipe is intact, so I can feed its brine straight into our membrane cell. We’ll get chlorine, hydrogen, and caustic soda from the same run. I’ve marked the connections you need to open.",
+    "I can feed the surge into the high tanks. Cover the ladder. There’s things climbing it two abreast.",
   "narrative.dialogue.harkers_brace.briefing.quiet_beyond_cut":
-    "I checked the cutter before launch. Its clock is accurate again, and I’ve added a second recorder in case those missing seconds return. Once is a fault; twice is something worth understanding.",
+    "The Clatters are letting the Deckmouths ride on their backs. I’ve seen them fight to the death over a wet sock.",
   "narrative.dialogue.harkers_brace.debrief.coherent_timing":
-    "I reviewed the public log from Eight-Delta. Your cutter recorded six seconds that are absent from the station record. Send me the original clock files from this job as well, and I’ll pay for the trouble.",
+    "Surveyor calling. Did the second arch light up? Look through it toward the well.",
   "narrative.dialogue.harkers_brace.debrief.clock_disagreement":
-    "The same gap happened again. The cutter finished every command we sent, but it insists the job took longer than we observed from the vessel. Whoever that caller is, they noticed the same thing from a public filing.",
-
+    "The first arch is shining through it. And all the beasts on the hill are running away from the sound below us.",
   "narrative.dialogue.twelve_cask.briefing.storage_claim":
-    "Twelve-Cask stored industrial cleaners before the crew abandoned it. The useful stock is spread across a dozen small tanks, and several have leaked into the lower deck. Recover the chemicals and photograph each serial plate for the salvage board.",
+    "Throw him a line next time he comes past. Get the pump across that whirlpool before it takes the bridge.",
   "narrative.dialogue.twelve_cask.briefing.raw_return":
-    "Keep the extra clock recorder running from launch to recovery. I want to see when the missing time begins, when it ends, and whether moving the chemicals between rooms changes it. I’ll pay the same rate as I did for Harker’s Brace.",
+    "Your wheels are standing on a gear. I can see the teeth from up here. Each stroke turns it one notch.",
   "narrative.dialogue.twelve_cask.briefing.discard_premium":
-    "Your assay will leave a dark residue after the useful chlorine is removed. Seal that residue in a sample case and send it to my courier. I’m offering more for the sample than the board is paying for the rest of the claim.",
+    "I collect sounds from deep wells. I’ve got a cylinder here you ought to hear before you turn that thing any further.",
   "narrative.dialogue.twelve_cask.debrief.same_harmonic":
-    "I tested the recovered cleaner and the dark residue in separate rooms. When I excited one sample, the other reacted at exactly the same moment. A wall, two sealed cases, and twenty meters of distance produced identical timing.",
+    "There’s the bottom of the river. That gear’s bronze, and the third arch is bolted to it.",
   "narrative.dialogue.twelve_cask.debrief.receipt_cleared":
-    "The sample arrived in good condition, and your payment has cleared. Keep my channel open. I have access to larger sites if your crew is willing to prove this process can handle them.",
+    "Hear that roar? I took it down a dry shaft last winter. This morning it broke the needle on my recorder.",
   "narrative.dialogue.twelve_cask.debrief.preserve_timing":
-    "Please keep the cutter’s clock and both samples isolated from the ship’s network. We have a repeatable result now, and I want the next test to tell us whether the connection comes from the material or from your equipment.",
-
+    "The teeth run under the mill. If the wheel catches, it’ll wind the whole town into the river.",
   "narrative.dialogue.morrow_pocket.briefing.solo_claim":
-    "Morrow Pocket belongs to your crew from filing to sale. Finish this one cleanly and you’ll have enough standing to bid on claims under your own name. I’ll still answer the comm when you need an old Ratter’s opinion.",
+    "My sister’s in that mill with both hands on the brake. Give her a hand before she goes over the falls.",
   "narrative.dialogue.morrow_pocket.briefing.complete_return":
-    "Use every stage of the plant and keep a sample from each product. The earlier tests suggest that processing changes how the material appears, but some connection survives underneath. A complete run lets me see where that connection weakens.",
+    "Drive the pump against the wheel. Hold both approaches until the teeth line up.",
   "narrative.dialogue.morrow_pocket.briefing.sealed_fraction":
-    "I want the final residue again, sealed with the grey clasp my courier supplied. If it still reacts to the other samples after a full processing run, I’ll double the fee and offer your crew an industrial contract.",
+    "Listen to the gap between turns. That’s surf. There’s a sea under this valley and it’s found a way out.",
   "narrative.dialogue.morrow_pocket.debrief.one_grade":
-    "I understand what the instruments are showing now. The products look different after processing, but they still behave like pieces of the same original sample. We are separating the material here while part of its behavior remains shared.",
+    "The wheel’s locked. Four arches up now, right across the valley. You can walk under the first one with a church on your back.",
   "narrative.dialogue.morrow_pocket.debrief.buyer_knows_next":
-    "I checked Buyer’s sample clasp. It came through the Coremark freight office at Pell, and the shipping date is older than our first conversation with him. He was looking for this result before he knew our crew existed.",
+    "I went down to see what they’re built on. The rock’s grown over the bolts. Somebody laid this line before the hills cooled.",
   "narrative.dialogue.morrow_pocket.debrief.boundary_request":
-    "There is a sealed wreck called Kettleblack two days from your position. Its ringglass deposits are mapped well enough to make a controlled test. Accept the claim, mark every deposit before you touch it, and I’ll explain who I am when the work is done.",
-
+    "I’ve found eight more sockets in the mountains. Something is climbing toward them. Get ahead of it.",
   "narrative.dialogue.kettleblack.briefing.mark_dark_grains":
-    "Before the cutter removes anything, photograph each dark deposit and assign it a number. I need to know whether a sample remains connected to the place it came from after your vessel processes it.",
+    "I drove a bore through that seam last week. The drill came back with a barnacle on it. Still feeding.",
   "narrative.dialogue.kettleblack.briefing.premium_doubles":
-    "Run the entire recovery in one continuous shift and I’ll double my offer. Small laboratory tests are interesting, but a process that survives hours of real production is worth building a business around.",
+    "Shut the bore. Every new arch brings that roar closer. I’ve got a son on the low bank.",
   "narrative.dialogue.kettleblack.briefing.field_has_edges":
-    "The deposits are reacting in pairs. One member of each pair is inside Kettleblack, while the instruments point toward a second location farther along the Pell route. That should be impossible, which makes Surveyor’s map more important than Buyer’s deadline.",
+    "Seal it now and the steam takes the roof off the baths. I can send the heat through the Core if you keep the way clear.",
   "narrative.dialogue.kettleblack.debrief.unauthored_pattern":
-    "Something sent a control pulse back through the cutter after we closed the last tank. It used our equipment address, but the command history contains nothing that could have caused it. I’ve locked the cutter out of the main network until we know where it came from.",
+    "The ridge settled. I can see what you hit. It’s a curled shell the size of the hotel. The fifth arch grows right out of it.",
   "narrative.dialogue.kettleblack.debrief.council_channel":
-    "Incoming priority call. The sender is using a verified Displacement Council engineering channel.",
+    "Incoming vibration. Twelve beats. Source moving east beneath the ridge.",
   "narrative.dialogue.kettleblack.debrief.meeting_offer":
-    "You kept careful records and stopped when the return signal changed. That is why I chose a working crew over a laboratory. My name is Vela Norr. Meet me at Cordon 41 and I’ll show you what your cutter has been touching.",
-
+    "I’m Nell Flint. That bore runs under my boots. I’m going down it with a lamp. Meet me at Bell Ladder.",
   "narrative.dialogue.cordon_41.briefing.identity":
-    "I run remote operations for the Displacement Council. I used the name Surveyor because your method was untested, and an official request would have buried both of us in hearings before I had evidence worth presenting.",
+    "Nell here. You knew me as the Surveyor. I’m hanging off the end of a ladder a quarter mile above a beach.",
   "narrative.dialogue.cordon_41.briefing.reach_costs_people":
-    "When a Bloom boundary moves, someone has to enter it and place new sensors by hand. Your cutter reached through a smaller version of that distortion while your crew stayed safely aboard. I need to learn whether we can do that deliberately.",
+    "The white line on the sand is moving. I thought it was foam till I saw the legs. They’re running from the tide.",
   "narrative.dialogue.cordon_41.briefing.wall_is_working":
-    "The damaged array is still transmitting, but it reports the same wall on both sides of the cordon. I can steer the cutter using the camera feed; the position display is useless. Tell me which room you want it to draw the animals through.",
+    "I’ve got her rope wound round the float drum. Cover that short gallery. The flyers will reach us first.",
   "narrative.dialogue.cordon_41.debrief.same_material":
-    "The sensor wall contains the same treated ringglass that you recovered at Kettleblack. When the cutter disturbed one, the other changed with it. Your vessel exposed the connection and gave us a way to observe it safely.",
+    "Thank you. Give me a moment on the floor. The beach went under just as my boots came clear.",
   "narrative.dialogue.cordon_41.debrief.related_across_distance":
-    "Distance weakens the reaction while leaving the connection intact. Processing the ringglass changes what each sample does while preserving the timing between them. That is useful, and it becomes dangerous very quickly at a larger scale.",
+    "The sixth arch rang like a bell. Six beams straight up. Look where they meet above the pass.",
   "narrative.dialogue.cordon_41.debrief.buyer_trace":
-    "Buyer’s channel has been identified. It belongs to Daro Venn, a route officer in Coremark’s Pell freight division.",
-
+    "Signal intercepted from Freight Fork. Cylinder collector identified by station whistle. Asa Price, night switchman.",
   "narrative.dialogue.junction_l6.briefing.identity":
-    "My name is Daro Venn. I run freight routes for Coremark now, but I spent eleven years cutting salvage claims before I took this desk. I know exactly why your crew built a machine that can enter a site in your place.",
+    "Asa Price here. The Collector on the wire. My boy’s on the far bank and this is the last train with room for him.",
   "narrative.dialogue.junction_l6.briefing.scale_solves_exposure":
-    "Every dangerous site eventually costs someone a hand, a lung, or a life. A remote machine can be replaced. If your method works at the scale of a real mine, thousands of workers can earn a living from a safer distance.",
+    "Let me take the engine down there. You can have the switch the instant I clear the points.",
   "narrative.dialogue.junction_l6.briefing.left_clean":
-    "Daro’s old claim record is clean, and the crews who worked with him came home. I trust that part of the man. Coremark pays him to think in cargo volume now, so make him explain every shortcut before you agree to it.",
+    "Take every carriage. We’ll hold the junction. If you hear me whistle twice, jump.",
   "narrative.dialogue.junction_l6.debrief.test_scheduled":
-    "The qualification run passed. I’ve reserved Pell Cut for the full trial: four mining arrays, a steady industrial feed, and one shift to prove the process. Complete it and the balance on your vessel is cleared.",
+    "Last coach clear. I’m back on the switch. The handle’s pointing straight up at the moon.",
   "narrative.dialogue.junction_l6.debrief.samples_answer":
-    "The samples reacted across the entire junction. Pell Cut would connect four arrays around the same deposit, making the effect far stronger than anything we have tested. I want authority to stop the trial the moment that connection begins to spread.",
+    "The seventh arch is carrying a rail. Follow its curve and it clears the highest peak by a mile.",
   "narrative.dialogue.junction_l6.debrief.choose_distance":
-    "The connection grew stronger when the arrays started together. Daro sees proof that the method scales; Vela sees the beginning of a boundary. They are looking at the same result and choosing different risks.",
-
+    "Something else just took that curve. A shoal of silver fish. I’m looking up through their bellies at the stars.",
   "narrative.dialogue.pell_cut.briefing.parallel_arrays":
-    "The four mining arrays start on my mark and send their output directly to your vessel. Keep the process running and route the finished material into Junction L-6 storage. Coremark handles the mine; your crew handles the extraction.",
+    "The train’s on the near bank. I can see my boy across the water. He’s waving a red shirt over his head.",
   "narrative.dialogue.pell_cut.briefing.stop_condition":
-    "I have a direct shutdown on every array. If the samples begin reacting beyond the marked work area, I end the test and close the feeds. Daro has agreed that my call is final.",
+    "Open a gate with each approach. Take the strain on our hull. Give that train a chance to fill.",
   "narrative.dialogue.pell_cut.briefing.pattern_listens":
-    "The idle arrays are already repeating the timing of our pumps. They learned it during the junction test. Once we start, change the cycle if you hear the same rhythm coming back through the cutter.",
+    "The roar’s gone quiet. There’s a knock in the pipe. Two quick ones. Just like the ford.",
   "narrative.dialogue.pell_cut.debrief.distress_call":
-    "Emergency report from Pell Cut: several rooms now occupy overlapping positions, the outer work lane has disappeared from navigation, and an unidentified signal is transmitting through the extraction equipment.",
+    "Four spillways open. Eighth arch lit. Crest rising above the dam.",
   "narrative.dialogue.pell_cut.debrief.call_counts":
-    "The signal is using our vessel code and a recording of T’kesh’s voice. It keeps counting the process rooms, then starting again from a different number. Everyone at the mine heard it before the channel went dead.",
+    "A girl’s shouting through the fire hose. “Send the big boat.” I can see a light above her bigger than our whole train.",
   "narrative.dialogue.pell_cut.debrief.cordon_mobilizing":
-    "The Council is closing the Pell lanes and sending a rescue cordon. Keep every log from the scale test aboard your ship. The distortion copied your process, which means your records may be the only reliable map into it.",
-
+    "That’s an eye. There’s a whale inside the wave. It’s looking right at us.",
   "narrative.dialogue.station_14.briefing.field_command":
-    "I’m Captain Kethra, and every Council crew in this lane answers to me. Station 14 went silent with three navigation beacons still active inside. Your cutter retrieves them and marks a path before I send people across the cordon.",
+    "Jo Rusk on the big boat. I’ve got steam enough for one crossing. Where am I putting in?",
   "narrative.dialogue.station_14.briefing.cutter_first":
-    "The cutter goes first because I can afford to lose a machine. I’ll keep a recovery line on it, and my crews pull it out if the route begins to close. Your job is to keep that route clear while it works.",
+    "And who in blazes has got hold of my bell rope?",
   "narrative.dialogue.station_14.briefing.two_boundaries":
-    "Station 14 appears in two places on our map, but both readings lead to the same rooms inside. I can keep one route stable for about eleven minutes. Follow my markers even when the camera shows a door somewhere else.",
+    "Me. Follow the desks. There’s a hundred and nine of us up here on the roof. A hundred and ten if you count the baker twice, which he does.",
   "narrative.dialogue.station_14.debrief.buoys_recovered":
-    "We recovered the three missing beacons. A fourth signal followed the cutter back, although the station only carried three. I’ve isolated it in the same clock recorder that caught the first six-second gap.",
+    "Last one aboard. Asa’s boy is halfway up his dad already. He brought a hammer for the bell.",
   "narrative.dialogue.station_14.debrief.new_voice":
-    "The extra signal has started assembling pieces of our old radio traffic. It repeats the ship’s pump rhythm whenever it wants a reply, then tests fragments of our voices. Something inside Pell is learning how we communicate.",
+    "I’m Pip. That’s the Long Yard going under. See the light at the bottom of our well? There’s a staircase down there.",
   "narrative.dialogue.station_14.debrief.near_voice_designation":
-    "The Council has named the signal Near Voice. Its strongest transmission comes from the center of the original Pell Cut excavation.",
-
+    "Ninth arch lit. Water dropping in the well shaft. Lower passage open to Salt Cellar.",
   "narrative.dialogue.vasker_store.briefing.grain_locus":
-    "Vasker Store holds treated ringglass that dampens nearby resonance. I can build a closure device from that stock, but I need the original inventory labels so I know how each batch was prepared.",
+    "My grandad used to bring me down here to skate. There’s a picture under the salt. He said it was the way home.",
   "narrative.dialogue.vasker_store.briefing.room_overlap":
-    "The building is shifting between two layouts. The far wall of one storage room is also the near wall of the next, and the relationship changes every few minutes. I’ll guide the cutter by landmarks that remain true in both versions.",
+    "He’d sing twelve beats and leave a space. You’re supposed to jump in the space.",
   "narrative.dialogue.vasker_store.briefing.quiet_glass_recipe":
-    "I can prepare the ringglass for Vela while you defend the plant. Keep the chemical feeds steady and give me time to check the batch numbers; mixing the wrong treatments would make her device amplify the breach.",
+    "Kit, I’ve got the lamp on the carving. You’ll want to sit down on something that stays put.",
   "narrative.dialogue.vasker_store.debrief.closure_mass":
-    "We have enough treated ringglass for one attempt. The device can weaken the Pell distortion for as long as the vessel maintains a complete processing cycle. When the process stops, the effect stops with it.",
+    "Twelve arches lift the water over the divide. The thirteenth stroke tells it where to go. There’s a pilot boat ahead of the whales.",
   "narrative.dialogue.vasker_store.debrief.voice_tracks_process":
-    "The Near Voice followed every change in our process. It treats the order of our reactions like directions through the distortion. That is how it found the cutter again after we moved to Vasker.",
+    "Look at the crooked little lamp on its nose. Yours is just like that.",
   "narrative.dialogue.vasker_store.debrief.lane_six_warning":
-    "Lane Six is still open, but the safe part of it is shrinking. My convoy moves on the next stable reading. Have the vessel ready to draw the signal away from us.",
-
+    "Look lower. That’s our engine under all that iron. Someone put wheels on a boat.",
   "narrative.dialogue.lane_six.briefing.first_threshold_review":
-    "Dern Talish has approved Vela’s closure plan and placed the operation under Council authority. From this point forward, your vessel is part of my cordon and follows the same withdrawal orders as every crewed ship.",
+    "I can steer her in a river. In the air I’ll need a sail the size of the market square.",
   "narrative.dialogue.lane_six.briefing.mission_authority":
-    "This is Dern Talish. Captain Kethra commands the cordon, and Vela Norr controls the closure attempt. Your crew has the final say over its own plant. If any of the three calls a withdrawal, the operation ends and every vessel comes home.",
+    "Ada Spring. I run the laundry. I’ve got three hundred pairs of hands and a wedding tent. Keep those drying drums turning.",
   "narrative.dialogue.lane_six.briefing.hold_real_boundary":
-    "I’ll place a white line on your map that marks the route shared by every version of Lane Six. Follow that line when doors move or rooms repeat. The camera can lie here; the shared route cannot.",
+    "We’ll take the lines from the ground. I know which knot comes loose when you pull it wet.",
   "narrative.dialogue.lane_six.debrief.lane_secure":
-    "Lane Six is clear, and the full cordon has reached its final position. The route back is marked and every crew has confirmed the withdrawal signal.",
+    "She’s taking the wind. There goes the eleventh arch. And there goes Ada’s hat.",
   "narrative.dialogue.lane_six.debrief.pell_stabilizing":
-    "The distortion is settling around the Near Voice. If it holds this shape through another full cycle, Pell becomes a permanent Bloom. Vela’s device must interrupt it during the next run.",
+    "The launch rail ends at Common Head. To clear it we’ll have to cut the running gear loose. Every wheel we own.",
   "narrative.dialogue.lane_six.debrief.final_authorization":
-    "Proceed to Pell Cut. Break the signal, close the breach, and bring every person under this cordon back across Lane Six.",
-
+    "Those are my girls on the lines. Tell them where to stand when you make the cut.",
   "narrative.dialogue.pell_cordon.briefing.council_mission":
-    "The Council has one objective: close the Pell breach before it becomes permanent. The Near Voice is holding it open, so your vessel must disrupt the signal while Vela activates the closure device.",
+    "We’ve hauled water all our lives. Tonight we’re taking the whole sea over the mountains. Hold that Core till I sound the whistle.",
   "narrative.dialogue.pell_cordon.briefing.cordon_ready":
-    "Every rescue team is in position and every return route ends at my vessel. We begin the withdrawal as soon as the Near Voice turns toward your ship. Keep it occupied until I report a complete count.",
+    "Clem’s under the engine with a torch. Two tugs means hold him steady. Three and I pull him out, ready or not.",
   "narrative.dialogue.pell_cordon.briefing.voice_inside_route":
-    "The Near Voice built this place from the timing of your pumps, valves, and reactions. Change that timing and the overlapping rooms begin to separate. Keep changing it, and the signal loses the structure it needs to remain here.",
+    "We’ve got the ropes. I can see your lamp from the school roof. The big one’s got her eye on you.",
   "narrative.dialogue.pell_cordon.briefing.process_has_pattern":
-    "We have every old process log, including the mistakes and shutdowns. I can use those variations to keep the Near Voice guessing. You keep the plant alive; I’ll feed it a new rhythm every time it adjusts.",
+    "Twelve beats from the arches when the last one rises. Leave the gap to us. Our Core will give her the thirteenth.",
   "narrative.dialogue.pell_cordon.debrief.boundary_holds":
-    "The breach is closed, and our instruments agree on where Pell Cut begins and ends. The Council is recording the event as a contained emergence.",
+    "The sail’s full. There’s our valley under us. Look, the wind’s blowing the washing back onto the lines.",
   "narrative.dialogue.pell_cordon.debrief.bring_people_home":
-    "Final count complete. Every Council crew and every civilian we found has returned across Lane Six. Your cutter is the only machine we left behind.",
+    "Three tugs! Haul! Clear the wheels! Kit, NOW!",
   "narrative.dialogue.pell_cordon.debrief.new_method_recorded":
-    "Your remote process is entering the Council’s containment manual, with the shutdown rules we learned here attached to it. The next cordon can reach farther while keeping more people outside the boundary.",
+    "The sea’s lifting clear. Every arch is carrying water. Twelve towns underneath it, and I can see lights in every one.",
   "narrative.dialogue.pell_cordon.debrief.debt_remains":
-    "Coremark has suspended my office and opened an inquiry into the scale test. That is fair. I still owe your crew the payment I promised, and I intend to make sure the company pays it.",
-
-  "narrative.ui.act.eyebrow": "Campaign",
-  "narrative.ui.act.continue": "Answer contract call",
-  "narrative.ui.briefing.channel": "Incoming call",
-  "narrative.ui.debrief.channel": "After-action call",
-  "narrative.ui.dialogue.progress": "{current} of {total}",
-  "narrative.ui.dialogue.continue": "Next",
-  "narrative.ui.route.title": "Deep-Shear contract route",
-  "narrative.ui.route.current": "Current site",
-  "narrative.ui.route.secured": "Secured",
-  "narrative.ui.route.next": "Next filing",
-  "narrative.ui.route.pending": "Route pending",
+    "All six axles gone. I can see the old track through the floor. It’s getting very small.",
+  "narrative.ui.act.eyebrow": "County Water Board",
+  "narrative.ui.act.continue": "Take the call",
+  "narrative.ui.briefing.channel": "Before pumping",
+  "narrative.ui.debrief.channel": "After pumping",
+  "narrative.ui.route.title": "County water route",
+  "narrative.ui.route.current": "Current town",
+  "narrative.ui.route.secured": "Arch raised",
+  "narrative.ui.route.next": "Next town",
+  "narrative.ui.route.pending": "Orders pending",
   "narrative.ui.route.hazardGrade": "Hazard grade {level}",
-  "narrative.ui.transit.label": "Extraction vessel under KITE tow",
-  "narrative.ui.transit.title": "Vessel underway",
-  "narrative.ui.transit.detail": "KITE tow carries the vessel toward {site}.",
-  "narrative.ui.transit.holdTitle": "Vessel holding",
-  "narrative.ui.transit.holdDetail": "The vessel holds station at {site}.",
-  "narrative.ui.progress.complete": "{site} secured",
-  "narrative.ui.progress.next": "Next contract",
-  "narrative.ui.progress.campaign": "The filed route ends here",
-  "narrative.ui.progress.ledger":
-    "Morrow Pocket closes the ledger Malk opened. Kettleblack’s coordinates are logged in the operations record, and Surveyor is still waiting on an answer.",
+  "narrative.ui.progress.complete": "{site} · Arch raised",
+  "narrative.ui.progress.next": "Next town",
+  "narrative.ui.progress.campaign": "Route complete",
+  "narrative.ui.progress.ledger": "Twelve arches carry the sea. The Castellum leads the crossing.",
+  "narrative.ui.stroke": "Pump stroke {stroke} of {total}",
+  ...PASSAGE_MESSAGES,
+  ...STROKE_MESSAGES,
 } as const;

@@ -44,7 +44,8 @@ export const STATION_14_LEVEL: LevelDefinition = {
   enemyLevel: 28,
   focusRoomId: "reservoir",
   featuredReactionIds: ["hydrogen_fluoride_electrolysis", "chlor_alkali_electrolysis"],
-  startingMatter: 440,
+  waveMatter: [20, 20, 20, 20, 12],
+  startingMatter: 350,
   startingCoreIntegrity: 100,
   assaultTheme: "standard",
   supplies: actThreeSupplies("first_beacon", {
@@ -84,41 +85,39 @@ export const STATION_14_LEVEL: LevelDefinition = {
       wave: wave(
         on("council_west", enemySequence(6, "flintjack", 0.5, 1.7, -9)),
         on("council_lower", enemySequence(5, "clatter", 1, 1.9, -9)),
-        on("council_high", enemySequence(2, "glowbag", 1.5, 2.6, -10))
+        on("council_high", enemySequence(4, "glowbag", 1.5, 2.6, -10))
       ),
       availability: AVAILABLE,
     },
     {
       id: "shielded_return",
       wave: wave(
-        on("council_west", enemySequence(5, "splitback", 0.5, 2.5, -9)),
-        on("council_lower", enemySequence(5, "redlung", 1, 2.5, -9)),
-        on("council_high", enemySequence(2, "shear_jelly", 1.5, 2.4, -9)),
-        on("council_lower", enemySequence(1, "anchor", 3, 1, -10))
+        on("council_west", enemySequence(5, "splitback", 0.5, 2.5, -8)),
+        on("council_lower", enemySequence(5, "redlung", 1, 2.5, -8)),
+        on("council_high", enemySequence(2, "shear_jelly", 1.5, 2.4, -8)),
+        on("council_lower", enemySequence(1, "anchor", 3, 1, -9))
       ),
       availability: AVAILABLE,
     },
     {
       id: "fourth_signal",
       wave: wave(
-        on("council_west", enemySequence(7, "flintjack", 0.5, 1.4, -8)),
-        on("council_lower", enemySequence(6, "clatter", 1, 1.7, -8)),
-        on("council_high", enemySequence(3, "glowbag", 1.5, 2.2, -9)),
-        on("council_lower", enemySequence(2, "shear_jelly", 2, 2.2, -8))
+        on("council_west", enemySequence(7, "flintjack", 0.5, 1.4, -5)),
+        on("council_lower", enemySequence(6, "clatter", 1, 1.7, -5)),
+        on("council_high", enemySequence(8, "glowbag", 1.5, 0.7, -5)),
+        on("council_high", enemySequence(5, "shear_jelly", 2, 1, -5))
       ),
       availability: AVAILABLE,
     },
     {
       id: "near_echo",
       wave: wave(
-        on("council_west", enemySequence(6, "deckmouth", 0.5, 1.8, -8)),
-        on("council_west", enemySequence(6, "flintjack", 1, 1.4, -8)),
-        on("council_lower", enemySequence(5, "splitback", 1.5, 2.1, -8)),
-        on("council_lower", enemySequence(5, "redlung", 2, 2.3, -8)),
-        on("council_lower", enemySequence(5, "clatter", 2.5, 1.8, -8)),
-        on("council_high", enemySequence(2, "glowbag", 3, 2.3, -8)),
-        on("council_high", enemySequence(2, "shear_jelly", 3.5, 2.4, -8)),
-        on("council_lower", enemySequence(1, "anchor", 5, 1, -9))
+        on("council_west", enemySequence(8, "flintjack", 1, 0.8, -4)),
+        on("council_lower", enemySequence(5, "splitback", 1.5, 1.2, -4)),
+        on("council_lower", enemySequence(6, "clatter", 2.5, 1.2, -4)),
+        on("council_high", enemySequence(8, "glowbag", 2, 1, -4)),
+        on("council_high", enemySequence(7, "shear_jelly", 3, 1.1, -4)),
+        on("council_lower", enemySequence(1, "anchor", 3, 1, -5))
       ),
       availability: AVAILABLE,
     },

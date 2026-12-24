@@ -200,9 +200,6 @@ const drawStatusIcons = (graphics: Graphics, model: RoomDrawModel): void => {
 
 const drawIndicators = (graphics: Graphics, model: RoomDrawModel): void => {
   const left = -model.width / 2;
-  if (model.structure === "entry") {
-    graphics.poly([left + 20, -16, left - 12, 0, left + 20, 16]).fill({ color: 0xe3785d });
-  }
   if (model.occupied > 0) {
     graphics.circle(-left - 12, -model.height / 2 + 12, 11).fill({ color: 0xe9584a, alpha: 0.9 });
   }

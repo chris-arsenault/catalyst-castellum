@@ -26,6 +26,7 @@ export const KETTLEBLACK_LEVEL: LevelDefinition = {
   enemyLevel: 24,
   focusRoomId: "washlock",
   featuredReactionIds: [],
+  waveMatter: [22, 22, 22, 22, 16],
   startingMatter: 300,
   startingCoreIntegrity: 100,
   assaultTheme: "standard",
@@ -65,17 +66,19 @@ export const KETTLEBLACK_LEVEL: LevelDefinition = {
       wave: mixed(
         enemySequence(8, "clatter", 0.5, 2, -4),
         enemySequence(8, "shear_jelly", 1.5, 2.4, -5),
-        enemySequence(8, "deckmouth", 3, 2.2, -4)
+        enemySequence(8, "deckmouth", 3, 2.2, -4),
+        enemySequence(1, "glowbag", 4, 2, -4)
       ),
       availability: kettleblackAvailability,
     },
     {
       id: "edge_condition",
       wave: mixed(
-        enemySequence(12, "flintjack", 0.5, 1.4, -3),
-        enemySequence(8, "splitback", 1.5, 2.2, -3),
-        enemySequence(6, "redlung", 3, 3.2, -4),
-        enemySequence(6, "shear_jelly", 4, 2, -4)
+        enemySequence(12, "flintjack", 0.425, 1.19, -3),
+        enemySequence(8, "splitback", 1.275, 1.87, -3),
+        enemySequence(6, "redlung", 2.55, 2.72, -4),
+        enemySequence(6, "shear_jelly", 3.4, 1.7, -4),
+        enemySequence(4, "glowbag", 4, 2, -4)
       ),
       availability: kettleblackAvailability,
     },

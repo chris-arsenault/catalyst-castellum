@@ -9,7 +9,7 @@ const enterGame = async (page: Page): Promise<void> => {
 };
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/");
+  await page.goto("./");
 });
 
 test("audio settings open, adjust, mute, and persist", async ({ page }) => {
@@ -25,7 +25,7 @@ test("audio settings open, adjust, mute, and persist", async ({ page }) => {
   await expect(popover.getByTestId("audio-mute-toggle")).toHaveText(/Unmute audio/);
 
   const stored = await page.evaluate(() =>
-    JSON.parse(window.localStorage.getItem("castellum.audio.v1") ?? "{}")
+    JSON.parse(window.localStorage.getItem("catalyst-castellum:audio:v1") ?? "{}")
   );
   expect(stored.muted).toBe(true);
   expect(stored.musicVolume).toBeCloseTo(0.4, 9);

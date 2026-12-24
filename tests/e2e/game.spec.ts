@@ -4,7 +4,7 @@ import { skipGuidance, startGuidedTutorial, startNewGame } from "./tutorialAsser
 test.beforeEach(async ({ page }) => {
   const errors: Error[] = [];
   page.on("pageerror", (error) => errors.push(error));
-  await page.goto("/");
+  await page.goto("./");
   await expect(page.getByTestId("save-selection")).toBeVisible();
   await expect(page.locator('[data-testid^="save-slot-"]')).toHaveCount(3);
   expect(errors).toEqual([]);
@@ -19,7 +19,7 @@ test("save slots preserve independent campaign and guidance state", async ({ pag
 
   await startNewGame(page, 2, true);
   await page.getByTestId("enter-control-room").click();
-  await expect(page.getByTestId("tutorial-stage-intro")).toContainText("Hold Claim 8-Delta");
+  await expect(page.getByTestId("tutorial-stage-intro")).toContainText("Hold Eightpenny Well");
   await page.getByTestId("enter-stage-controls").click();
   await page.getByRole("button", { name: "Return to save slots" }).click();
 
@@ -41,7 +41,7 @@ test("the first tutorial teaches Flash Chamber coverage", async ({ page }) => {
   await expect(page.getByTestId("start-assault")).toBeEnabled();
 });
 
-test("the vessel manual exposes the complete tower catalog", async ({ page }) => {
+test("the Field Guide exposes the complete tower catalog", async ({ page }) => {
   await startNewGame(page, 1, false);
   await page.getByTestId("enter-control-room").click();
   await page.getByTestId("open-encyclopedia").click();

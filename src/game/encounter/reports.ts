@@ -1,6 +1,22 @@
 import type { EncounterReport, EncounterResult, EncounterState } from "./types";
 import { catalystReport } from "./catalystReport";
 
+export const resetTowerReports = (encounter: EncounterState): void => {
+  for (const tower of Object.values(encounter.towers)) {
+    tower.damageDealt = 0;
+    tower.kills = 0;
+    tower.shots = 0;
+    tower.currentTargetIds = [];
+    tower.telemetry = {
+      engagedSeconds: 0,
+      targetsServiced: 0,
+      overkillDamage: 0,
+      controlApplications: 0,
+      downtime: { noTarget: 0, cooldown: 0, supply: 0 },
+    };
+  }
+};
+
 export const encounterReport = (state: EncounterState): EncounterReport => ({
   ...structuredClone(state.stats),
   catalyst: catalystReport(state),

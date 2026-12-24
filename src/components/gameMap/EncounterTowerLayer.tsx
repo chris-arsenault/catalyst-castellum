@@ -10,18 +10,37 @@ import { colorNumber, mapViewFor } from "./mapGeometry";
 import { drawTowerAttack } from "./towerGraphics";
 import { drawTower, drawTowerBody, drawTowerCoverage } from "./towerDrawing";
 
-const drawArrows = (graphics: Graphics, points: Point[], color: number, alpha: number) => {
+const drawArrows = (graphics: Graphics, points: Point[], alpha: number) => {
   for (let index = 2; index < points.length; index += 5) {
     const { x, y } = points[index]!;
     const prev = points[index - 1]!;
     const dx = Math.sign(x - prev.x);
     const dy = Math.sign(y - prev.y);
     graphics
-      .moveTo(x - 6 * dx - 6 * dy, y - 6 * dy + 6 * dx)
-      .lineTo(x + 2 * dx, y + 2 * dy)
-      .lineTo(x - 6 * dx + 6 * dy, y - 6 * dy - 6 * dx)
-      .stroke({ color, width: 3, alpha, cap: "round" });
+      .poly([
+        x - 7 * dx - 8 * dy,
+        y - 7 * dy + 8 * dx,
+        x + 7 * dx,
+        y + 7 * dy,
+        x - 7 * dx + 8 * dy,
+        y - 7 * dy - 8 * dx,
+        x - 4 * dx,
+        y - 4 * dy,
+      ])
+      .fill({ color: 0xfff1ac, alpha })
+      .stroke({ color: 0x281e13, width: 1.8, alpha, join: "round" });
   }
+};
+
+const traceLane = (graphics: Graphics, points: Point[], flying: boolean) => {
+  const first = points[0]!;
+  graphics.moveTo(first.x, first.y);
+  for (let i = 1; i < points.length; i++) {
+    const point = points[i]!;
+    if (flying && i % 2 === 0) graphics.moveTo(point.x, point.y);
+    else graphics.lineTo(point.x, point.y);
+  }
+  return graphics;
 };
 
 const RouteLayer = () => {
@@ -32,21 +51,27 @@ const RouteLayer = () => {
     (graphics: Graphics) => {
       graphics.clear();
       const view = mapViewFor(map);
-      const color = focusedRouteId ? 0xffdf78 : 0xff914f;
-      const alpha = phase === "assault" ? 0.42 : 0.83;
+      const color = focusedRouteId ? 0xffdf62 : 0xff803c;
+      const alpha = phase === "assault" ? 0.63 : 1;
       for (const { routeId, cells, layer } of paths) {
         if (focusedRouteId && routeId !== focusedRouteId) continue;
         const points = view.worldPathToMap(gridPathToWorldPath(cells));
         const first = points[0];
         if (!first) continue;
-        graphics.moveTo(first.x, first.y);
-        for (const [index, point] of points.slice(1).entries()) {
-          if (layer === "flying" && index % 2) graphics.moveTo(point.x, point.y);
-          else graphics.lineTo(point.x, point.y);
-        }
-        graphics.stroke({ color, width: 3, alpha });
+        traceLane(graphics, points, layer === "flying").stroke({
+          color: 0x251b15,
+          width: 9,
+          alpha,
+          join: "round",
+        });
+        traceLane(graphics, points, layer === "flying").stroke({
+          color,
+          width: 4.5,
+          alpha,
+          join: "round",
+        });
         graphics.circle(first.x, first.y, 9).fill({ color: 0x26160c }).stroke({ color, width: 3 });
-        drawArrows(graphics, points, color, alpha);
+        drawArrows(graphics, points, alpha);
       }
     },
     [map, phase, paths, focusedRouteId]

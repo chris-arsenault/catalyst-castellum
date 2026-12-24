@@ -121,7 +121,7 @@ export const createScenarioGame = (
   if (!encounter.process)
     throw new Error("Campaign encounter requires its configured process state.");
   const state: GameState = {
-    version: 30,
+    version: 32,
     pack: { id: definition.packId, contentVersion: definition.contentVersion },
     phase: "level_briefing",
     campaign: {

@@ -18,10 +18,10 @@ describe("game presentation context", () => {
       </GamePresentationProvider>
     );
 
-    expect(screen.getByRole("heading", { name: "⟦Run the defense machine⟧" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "⟦Keep the water running⟧" })).toBeTruthy();
     expect(
       screen.getByText(
-        "⟦Inspect every approach, place towers on compatible surfaces, and spend Matter on the upgrades that answer the next formation.⟧"
+        "⟦The Castellum defends twelve towns against a sea rising from underground. Fleeing beasts crowd the pumps. Keep them off the Core for five waves at each stop.⟧"
       )
     ).toBeTruthy();
   });

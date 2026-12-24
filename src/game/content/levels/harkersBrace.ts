@@ -18,6 +18,7 @@ export const HARKERS_BRACE_LEVEL: LevelDefinition = {
   enemyLevel: 21,
   focusRoomId: "switchyard",
   featuredReactionIds: [],
+  waveMatter: [25, 20, 20, 20, 20],
   startingMatter: 104,
   startingCoreIntegrity: 100,
   assaultTheme: "standard",

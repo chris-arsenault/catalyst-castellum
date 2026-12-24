@@ -1,5 +1,8 @@
 @AGENTS.md
 
+Every push to `main` publishes the checked game to https://frontierarcana.com/catalyst-castellum/.
+Before changing it, read the [Frontier Arcana integration guide](https://raw.githubusercontent.com/chris-arsenault/frontier-arcana/main/INTEGRATION.md).
+
 ## Claude-specific
 
 - Use `repo-docs` for repository documentation creation, updates, and audits.

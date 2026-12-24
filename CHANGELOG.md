@@ -4,7 +4,49 @@ All notable user-visible changes are recorded here.
 
 ## Unreleased
 
+### The Thirteenth Stroke
+
+- Defend twelve towns against a rising inland sea. Each wave lets the crew finish another
+  pump stroke. The report shows what changed at the scene and the next tactical objective.
+- Eleven illustrated journeys and a closing panorama follow the crew from the schoolhouse to
+  Common Head. Read the complete calls and local records again from the captain’s log.
+- Quick Play tells a self-contained story at Harker’s Brace. The five waves use the same
+  defense controls as the campaign.
+- The title poster, illustrated crew and field guide, working carriage cutaways and
+  paper logbook share the waterworks setting.
+- “The Penny Pump,” a new Voltaflora tune, follows the crew from the menu into planning.
+- The production build loads from a subdirectory and keeps all game assets local.
+
 ### Tower defense
+
+- Campaign waves split a fixed Matter reward across kills. At departure, site towers return
+  salvage and hull towers travel with the ship. A site supplies a shortfall when cash and the
+  dismantling value of carried defenses fall below 70% of its starting budget.
+- Hull grafts now show the next site's budget and Core before purchase. A utility pod adds ten
+  percentage points to site tower recovery. A process chamber boosts upgraded hull tower damage
+  by 25%. A reservoir stack repairs up to 12 Core on docking. Each service applies once.
+- Grafting preserves site salvage through save and reload. Hull edits protect installed mounts,
+  and expanded hulls dock across a short horizontal passage.
+- Redlungs absorb pressure, Anchors resist corrosion and Glowbags shed almost all caustic spray.
+  The forecast lists effective and resisted weapons per approach and direct damage per hit.
+  Revised late waves split attacks across entrances and tighten the timing of reinforcements.
+- The defense panel explains priorities and shows output before placement. Each wave reports
+  its own tower activity, highlighting unused guns and breach routes.
+- Hydrogen raises Carbon Burner heat from 22 to 55 per target. Gas pipes fill faster and draw
+  equipment output before room air. Burner controls show fuel, shot cost and the next supply action.
+- Quick Play marks shared charge coverage in gold, previews which route segments a field speeds up
+  or slows, and explains stalled discharges and harmful field directions in the wave report.
+- Select an entrance in the forecast to trace its path and check tower reach. Ground and air
+  counts update with placement, aim and upgrades. Starting the assault restores all routes.
+- The campaign camera fits the site and its approaches at planning time. Manual zoom and pan
+  carry through launch.
+- Wave reports identify the busiest breach route and the last attacker. Replay from launch
+  before advancing or editing the hull to try another defense. Replaying restores the launch
+  inventory and Core, reversing the wave reward and all mid-wave changes.
+- Kettleblack previews its air rush a wave early. Cordon 41 tests the short gallery route,
+  Junction L-6 delays a lower convoy and Pell Cut converges four columns. Station 14 sends
+  a concentrated air attack while Vasker Store presses the inner approach under a shared field.
+- Campaign saves use schema 32 and content pack 24. Earlier campaign saves require a fresh start.
 
 - Added Quick Play to the main menu. Defend Harker’s Brace through five waves with a separate
   local save. Review breaches, Matter and weapon output beside the battlefield, then retry or advance.

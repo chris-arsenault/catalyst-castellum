@@ -1,3 +1,4 @@
+import { catalystPlan } from "./catalystPlanning";
 import { cellKey, gridCellToWorldPoint } from "../game/spatial";
 import type { GridCell } from "../game/types";
 import {
@@ -30,7 +31,7 @@ const pathCache = new WeakMap<
   EncounterState["map"],
   { portals: string; paths: Map<string, WavePath> }
 >();
-const wavePaths = (state: EncounterState, context: EncounterContext) => {
+export const wavePaths = (state: EncounterState, context: EncounterContext) => {
   const portals = JSON.stringify(
     Object.entries(state.portalStates).map(([id, p]) => [id, p.open, p.sealed])
   );
@@ -52,6 +53,27 @@ const wavePaths = (state: EncounterState, context: EncounterContext) => {
     paths.add(path);
   }
   return [...paths];
+};
+
+const describeTower = (id: TowerChassisId, context: EncounterContext, translator: Translator) => {
+  if (context.combat.mechanics.kind !== "catalyst") return translator.text(chassisProcessKey(id));
+  const device = context.combat.mechanics.devices[id];
+  if (!device) return translator.text(chassisProcessKey(id));
+  if (device.kind === "field")
+    return translator.text("catalyst.fieldRule", { radius: device.radius });
+  if (device.kind === "discharge")
+    return translator.text("catalyst.dischargeRule", {
+      seed: device.seedThreshold,
+      link: device.secondaryThreshold,
+      cap: device.targetCap,
+    });
+  if (device.chargePerHit > 0)
+    return translator.text("catalyst.inductionRule", { amount: device.chargePerHit });
+  return translator.text(
+    context.combat.towers[id]?.attack.strategy === "cone"
+      ? "catalyst.coneRule"
+      : "catalyst.weaponRule"
+  );
 };
 
 const createTacticalTowers = (context: EncounterContext, translator: Translator) => {
@@ -79,22 +101,21 @@ const createTacticalTowers = (context: EncounterContext, translator: Translator)
         definition(id).attack.strategy === "cone" ? "catalyst.cone" : "catalyst.precision"
       );
     },
-    description: (id: TowerChassisId) => {
-      if (context.combat.mechanics.kind !== "catalyst")
-        return translator.text(chassisProcessKey(id));
-      const device = context.combat.mechanics.devices[id];
-      if (device?.kind === "field") return translator.text("catalyst.fieldRule");
-      if (device?.kind === "discharge") return translator.text("catalyst.dischargeRule");
-      if (device?.kind === "weapon" && device.chargePerHit > 0)
-        return translator.text("catalyst.inductionRule");
-      return translator.text(
-        definition(id).attack.strategy === "cone" ? "catalyst.coneRule" : "catalyst.weaponRule"
-      );
-    },
+    description: (id: TowerChassisId) => describeTower(id, context, translator),
     role: (id: TowerChassisId) => translator.text(roleKey(definition(id).role)),
     stats: (tower: EncounterTower, state?: EncounterState) =>
       effectiveTowerStats(tower, context.combat, state),
     wavePaths: (state: EncounterState) => wavePaths(state, context),
+    catalystPlan: (state: EncounterState, tower: EncounterTower, focusedRouteId: string | null) =>
+      catalystPlan(
+        state,
+        tower,
+        wavePaths(state, context).filter(
+          (path) => !focusedRouteId || path.routeId === focusedRouteId
+        ),
+        context,
+        translator
+      ),
     coveredCells: (state: EncounterState, tower: EncounterTower, focusedRouteId: string | null) => {
       const cells = new Map<string, GridCell>();
       for (const { cells: path, layer, routeId } of wavePaths(state, context)) {

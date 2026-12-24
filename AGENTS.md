@@ -27,8 +27,11 @@ Catalyst Castellum is a deterministic React/Pixi vertical tower-defense campaign
   transport subsystems.
 - Treat the current save schema as the only accepted pre-release format. Increment the schema and
   content version when durable state or authored mechanics change.
-- Keep Ahara resource names under the `catalyst` prefix.
-- Obtain explicit user authorization before pushing, deploying, or applying Terraform.
+- Obtain explicit user authorization before pushing or deploying. A push to `main` publishes the
+  checked production build to [Frontier Arcana](https://frontierarcana.com/catalyst-castellum/).
+- Keep public URLs relative to the game folder and browser storage keys under `catalyst-castellum:`.
+  Only `dist/` goes to the shared [publisher](https://github.com/chris-arsenault/frontier-arcana/blob/main/INTEGRATION.md).
+  Keep private studies and working exports in `outputs/` out of the build.
 - Run `make ci` before committing or deploying.
 - Record future work only in [BACKLOG.md](BACKLOG.md), architectural trade-offs only in
   [docs/adr/](docs/adr/README.md), and shipped behavior only in [CHANGELOG.md](CHANGELOG.md).
@@ -73,27 +76,27 @@ Review every modified player-facing string against these rules before completing
 
 ## Code map
 
-| Path                        | Purpose                                                                            |
-| --------------------------- | ---------------------------------------------------------------------------------- |
-| `src/game/`                 | Deterministic domain model, content, world generation, balance, saves, and runtime |
-| `src/application/`          | Browser session, persistence scheduling, and UI state composition                  |
-| `src/presentation/`         | Runtime-bound localized view models and copy                                       |
-| `src/components/`           | React controls and Pixi map presentation                                           |
-| `src/tutorial/`             | Typed guide definitions, predicates, and tutorial components                       |
-| `src/localization/`         | Typed locale catalogs, formatters, and validation                                  |
-| `tooling/`                  | Balance, playtest, generation, architecture, copy, and performance tools           |
-| `tests/e2e/`                | Playwright browser flows                                                           |
-| `infrastructure/terraform/` | Ahara static-site deployment                                                       |
+| Path                       | Purpose                                                                            |
+| -------------------------- | ---------------------------------------------------------------------------------- |
+| `src/game/`                | Deterministic domain model, content, world generation, balance, saves, and runtime |
+| `src/application/`         | Browser session, persistence scheduling, and UI state composition                  |
+| `src/presentation/`        | Runtime-bound localized view models and copy                                       |
+| `src/components/`          | React controls and Pixi map presentation                                           |
+| `src/tutorial/`            | Typed guide definitions, predicates, and tutorial components                       |
+| `src/localization/`        | Typed locale catalogs, formatters, and validation                                  |
+| `tooling/`                 | Balance, playtest, generation, architecture, copy, and performance tools           |
+| `tests/e2e/`               | Playwright browser flows                                                           |
+| `.github/workflows/ci.yml` | Check, build and publish the Frontier Arcana page                                  |
 
 ## Commands
 
-| Command                          | Purpose                                                              |
-| -------------------------------- | -------------------------------------------------------------------- |
-| `pnpm dev`                       | Start Vite on port 26007                                             |
-| `make quick-ci`                  | Run the normal local architecture, copy, format, type, and unit gate |
-| `make ci`                        | Run the complete local CI contract                                   |
-| `pnpm test:e2e`                  | Run all Playwright browser scenarios                                 |
-| `pnpm campaign:health`           | Assert campaign portfolios and idle-loss contracts                   |
-| `pnpm balance:combat`            | Run the combat balance workbook                                      |
-| `pnpm sprites:all`               | Regenerate every checked-in sprite sheet                             |
-| `with-cred -- scripts/deploy.sh` | Build and deploy through the approved credential path                |
+| Command                | Purpose                                                              |
+| ---------------------- | -------------------------------------------------------------------- |
+| `pnpm dev`             | Start Vite on port 26007                                             |
+| `make quick-ci`        | Run the normal local architecture, copy, format, type, and unit gate |
+| `make ci`              | Run the complete local CI contract                                   |
+| `pnpm test:e2e`        | Run all Playwright browser scenarios                                 |
+| `pnpm campaign:health` | Assert campaign portfolios and idle-loss contracts                   |
+| `pnpm balance:combat`  | Run the combat balance workbook                                      |
+| `pnpm sprites:all`     | Regenerate every checked-in sprite sheet                             |
+| `pnpm test:browser`    | Check the existing production build under the Frontier Arcana path   |

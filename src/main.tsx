@@ -19,6 +19,7 @@ import "./styles/tutorial.css";
 import "./styles/responsive.css";
 import "./styles/towers.css";
 import "./styles/exercise.css";
+import "./styles/works.css";
 
 const App = lazy(() =>
   new URLSearchParams(window.location.search).get("fixture") === "harker-catalyst"

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { GRAFT_SERVICES } from "../world/graftServices";
 
 const roomIdSchema = z.string().min(1);
 const gridCellSchema = z.object({ column: z.number().int(), elevation: z.number().int() });
@@ -15,6 +16,7 @@ const tapSchema = z.object({
   sourceIds: z.array(z.string().min(1)),
 });
 const roomSchema = z.object({
+  graftService: z.enum(GRAFT_SERVICES).optional(),
   id: roomIdSchema,
   code: z.string().min(1),
   structure: z.enum(["entry", "room", "core"]),

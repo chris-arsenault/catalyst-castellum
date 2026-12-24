@@ -56,6 +56,9 @@ export const drawEnemyOverlay = (
       .lineTo(24, -14)
       .stroke({ color: 0xd4e7d4, width: 1, alpha: 0.38 });
   }
-  graphics.roundRect(-20, -34, 40, 3, 1.5).fill({ color: 0x132720, alpha: 0.9 });
-  graphics.roundRect(-20, -34, 40 * health, 3, 1.5).fill({ color: healthColor(health) });
+  graphics
+    .roundRect(-22, -36, 44, 8.5, 2)
+    .fill({ color: 0x0d1f1f })
+    .stroke({ color: 0xfff7d0, width: 1 });
+  graphics.roundRect(-20, -34, 40 * health, 4.5, 1.5).fill({ color: healthColor(health) });
 };

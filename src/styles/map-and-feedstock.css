@@ -140,10 +140,15 @@
   cursor: grab;
   touch-action: none;
   isolation: isolate;
-  background:
-    radial-gradient(circle at 78% 58%, rgba(194, 159, 78, 0.09), transparent 25%),
-    radial-gradient(circle at 26% 48%, rgba(67, 146, 126, 0.065), transparent 31%),
-    linear-gradient(135deg, rgba(61, 104, 89, 0.025), transparent 38%), #040907;
+  background-color: #eddcb6;
+  background-image:
+    linear-gradient(#8665321a 1px, transparent 1px),
+    linear-gradient(90deg, #8665321a 1px, transparent 1px),
+    radial-gradient(ellipse at center, #fff4d4, #eeddb8 75%, #dabe8c);
+  background-size:
+    24px 24px,
+    24px 24px,
+    auto;
 }
 .game-map-canvas:active {
   cursor: grabbing;

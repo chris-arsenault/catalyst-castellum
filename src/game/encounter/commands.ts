@@ -1,3 +1,4 @@
+import { resetTowerReports } from "./reports";
 import type { CommandDecision } from "../types";
 import { evaluateTowerCommand } from "../engine/towerCommandPolicy";
 import {
@@ -120,6 +121,7 @@ const applyCommand = (
       removeCatalystDevice(state, command.towerId);
       break;
     case "start_assault":
+      resetTowerReports(state);
       state.phase = "assault";
       state.phaseTime = 0;
       state.spawnCursor = 0;

@@ -10,11 +10,9 @@
   max-height: 92vh;
   padding: 26px 30px;
   overflow-y: auto;
-  border: 1px solid #84a74f;
-  border-radius: 8px;
-  background:
-    radial-gradient(circle at 92% 10%, rgba(230, 129, 58, 0.15), transparent 34%),
-    linear-gradient(145deg, #14261f, #0a1512);
+  border: 4px double #e4b366;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #1b5155, #0e333d);
   box-shadow: 0 28px 90px rgba(0, 0, 0, 0.64);
 }
 .tutorial-stage-intro .guide-intro {
@@ -25,11 +23,34 @@
   gap: 14px;
 }
 .tutorial-stage-intro .guide-intro h3 {
-  font-size: clamp(26px, 4vw, 38px);
-  line-height: 1;
+  color: var(--paper);
+  font: 400 clamp(24px, 3.4vw, 36px)/1.12 var(--slab);
 }
 .tutorial-stage-intro .guide-intro-story p {
-  font-size: 13px;
+  color: var(--paper);
+  font:
+    400 17px/1.45 Georgia,
+    serif;
+}
+.tutorial-stage-intro .guide-intro-kicker {
+  color: var(--brass);
+  font: 700 15px/1.15 var(--sign);
+}
+.tutorial-stage-intro .guide-intro-goal {
+  background: var(--paper);
+  border-left: 5px solid var(--brass);
+}
+.tutorial-stage-intro .guide-intro-goal > span {
+  color: var(--verm);
+  font: 700 14px/1.1 var(--sign);
+}
+.tutorial-stage-intro .guide-intro-goal strong {
+  color: var(--ink);
+  font: 700 21px/1.1 var(--sign);
+}
+.tutorial-stage-intro .guide-intro-goal p {
+  color: var(--ink);
+  font-size: 14px;
 }
 .tutorial-stage-enter {
   width: 100%;

@@ -93,12 +93,27 @@ const wallPoint = (height = 3.5) => {
   const view = mapViewFor(map);
   const point = view.worldToViewportPoint(
     { x: room.bounds.column, elevation: room.bounds.elevation + height },
-    view.initialCamera()
+    view.battlefieldCamera
   );
   return { clientX: point.x, clientY: point.y };
 };
 
 describe("map construction input", () => {
+  it("keeps manual zoom through the assault and fits the current battlefield on reset", () => {
+    render(<MapFixture onConnect={NO_CONNECT} />);
+    const zoom = () => Number(screen.getByTestId("game-map").getAttribute("data-camera-zoom"));
+    const initial = zoom();
+    fireEvent.click(screen.getByRole("button", { name: /zoom in/i }));
+    const manual = zoom();
+    expect(manual).toBeGreaterThan(initial);
+    act(() => {
+      useGameStore.getState().dispatch({ type: "start_assault" });
+    });
+    expect(zoom()).toBe(manual);
+    fireEvent.click(screen.getByRole("button", { name: /fit/i }));
+    expect(zoom()).toBe(initial);
+  });
+
   it("keeps camera, material, and pipe controls independent from an active placement", () => {
     render(<MapFixture onConnect={NO_CONNECT} />);
     selectTower();
@@ -141,7 +156,7 @@ describe("map construction input", () => {
     selectTower();
     fireEvent.click(screen.getByTestId("map-canvas"), wallPoint());
     const cost = DEFAULT_GAME_RUNTIME.definition.towers.flash_chamber.buildCost;
-    expect(screen.getByRole("status").textContent).toBe(`This action requires ${cost} matter.`);
+    expect(screen.getByRole("status").textContent).toBe(`This action requires ${cost} Matter.`);
     fireEvent.click(screen.getByTestId("map-canvas"), wallPoint());
     expect(useGameStore.getState().game.encounter.towers).toEqual({});
   });

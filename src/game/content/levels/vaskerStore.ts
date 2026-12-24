@@ -44,7 +44,8 @@ export const VASKER_STORE_LEVEL: LevelDefinition = {
   enemyLevel: 29,
   focusRoomId: "reservoir",
   featuredReactionIds: ["chlor_alkali_electrolysis", "ammonia_oxidation"],
-  startingMatter: 470,
+  waveMatter: [20, 20, 20, 20, 12],
+  startingMatter: 350,
   startingCoreIntegrity: 100,
   assaultTheme: "standard",
   supplies: actThreeSupplies("outer_store", {
@@ -105,34 +106,35 @@ export const VASKER_STORE_LEVEL: LevelDefinition = {
     {
       id: "upper_store",
       wave: wave(
-        on("outer_store", enemySequence(6, "clatter", 0.5, 1.8, -9)),
-        on("upper_store", enemySequence(5, "shear_jelly", 1, 2.2, -9)),
-        on("inner_store", enemySequence(4, "glowbag", 1.5, 2.5, -10)),
-        on("upper_store", enemySequence(1, "anchor", 3, 1, -10))
+        on("outer_store", enemySequence(6, "clatter", 0.5, 1.8, -8)),
+        on("upper_store", enemySequence(5, "shear_jelly", 1, 2.2, -8)),
+        on("inner_store", enemySequence(4, "glowbag", 1.5, 2.5, -9)),
+        on("upper_store", enemySequence(1, "anchor", 3, 1, -9))
       ),
       availability: AVAILABLE,
     },
     {
       id: "overlap_cycle",
       wave: wave(
-        on("outer_store", enemySequence(7, "flintjack", 0.5, 1.35, -8)),
-        on("upper_store", enemySequence(6, "deckmouth", 1, 1.7, -8)),
-        on("inner_store", enemySequence(5, "redlung", 1.5, 2.3, -8)),
-        on("inner_store", enemySequence(4, "glowbag", 2, 2.3, -9))
+        on("outer_store", enemySequence(7, "flintjack", 0.5, 1.35, -6)),
+        on("upper_store", enemySequence(6, "deckmouth", 1, 1.7, -6)),
+        on("inner_store", enemySequence(5, "redlung", 4, 1.4, -7)),
+        on("inner_store", enemySequence(6, "glowbag", 5, 0.9, -7)),
+        on("inner_store", enemySequence(1, "anchor", 4, 1, -6))
       ),
       availability: AVAILABLE,
     },
     {
       id: "closure_stock",
       wave: wave(
-        on("outer_store", enemySequence(6, "flintjack", 0.5, 1.35, -8)),
-        on("outer_store", enemySequence(6, "deckmouth", 1, 1.7, -8)),
-        on("upper_store", enemySequence(5, "splitback", 1.5, 2.1, -8)),
-        on("inner_store", enemySequence(5, "redlung", 2, 2.3, -8)),
-        on("upper_store", enemySequence(5, "clatter", 2.5, 1.8, -8)),
-        on("inner_store", enemySequence(4, "glowbag", 3, 2.2, -8)),
-        on("inner_store", enemySequence(4, "shear_jelly", 3.5, 2.3, -8)),
-        on("upper_store", enemySequence(1, "anchor", 5, 1, -9))
+        on("outer_store", enemySequence(7, "flintjack", 0.5, 1.2, -5)),
+        on("outer_store", enemySequence(7, "deckmouth", 1, 1.1, -5)),
+        on("inner_store", enemySequence(4, "splitback", 2, 1.8, -5)),
+        on("inner_store", enemySequence(6, "redlung", 6, 1, -5)),
+        on("upper_store", enemySequence(6, "clatter", 5, 1.2, -5)),
+        on("inner_store", enemySequence(4, "glowbag", 6, 1.1, -5)),
+        on("inner_store", enemySequence(4, "shear_jelly", 3, 1.4, -5)),
+        on("inner_store", enemySequence(1, "anchor", 4, 1, -6))
       ),
       availability: AVAILABLE,
     },

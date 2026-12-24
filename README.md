@@ -1,13 +1,12 @@
 # Catalyst Castellum
 
-A browser-based vertical tower-defense campaign set in the Glass Frontier universe.
+Salt water erupts from a school well three hundred miles inland. Captain Kit Bell has a
+traveling waterworks, a crew of river hands and a very short time to
+get twenty-six children off a roof.
 
-The player commands a mostly unmanned Deep Shear vessel. A remote cutter couples recovered
-material into the vessel's process rooms, and Cthonic intruders cross in the cutter wake. The player mounts
-automated defenses throughout the ship's side-view rooms and holds the Core until each extraction
-finishes.
-
-Play the current build at [catalyst.ahara.io](https://catalyst.ahara.io).
+Mount weapons on floors, walls and ceilings. Keep the beasts out of the Core while the
+pump works. Each wave you hold buys another stroke. Play Harker’s Brace in five waves
+or follow the rising sea through all twelve towns in _The Thirteenth Stroke_.
 
 ## Quickstart
 
@@ -24,9 +23,26 @@ Run the normal local verification gate with:
 make quick-ci
 ```
 
-Use `make ci` for the complete repository gate and `pnpm test:e2e` for the browser suite.
-Shared Ahara CI runs the complete Chromium suite through `test:browser` and requires it
-to pass before deployment.
+Use `make ci` for the complete repository gate. Run `pnpm exec playwright install chromium` once,
+then `pnpm test:e2e` to build and run the browser suite. To test an existing build, use
+`pnpm test:browser`. Playwright previews `dist/` at `http://127.0.0.1:26008/catalyst-castellum/`.
+
+## Publishing on Frontier Arcana
+
+[CI](.github/workflows/ci.yml) runs `make ci` and Chromium against the production build.
+On a successful push to `main`, the [shared publisher](https://github.com/chris-arsenault/frontier-arcana/blob/main/INTEGRATION.md#publish-an-existing-build)
+receives `dist/` as the `site` artifact and publishes it at
+[frontierarcana.com/catalyst-castellum/](https://frontierarcana.com/catalyst-castellum/).
+Pull requests and manual checks stop after verification. Only the publish job requests an identity token.
+
+The hub reads the title, description and card image from `index.html`. Keep asset paths
+relative to the page and every browser storage key under `catalyst-castellum:`.
+The build includes the game bundle, manifest and runtime assets selected in `vite.config.ts`.
+Private studies, source scores and local exports stay outside the public build.
+
+After publication, check [app.json](https://frontierarcana.com/catalyst-castellum/app.json)
+for the repository and publication time. The hub can return its home page with HTTP 200 for
+a missing file.
 
 ## Documentation
 

@@ -9,7 +9,7 @@ describe("bound game presentation", () => {
   it("binds an alternate definition and complete locale without component changes", () => {
     const level = DEFAULT_GAME_DEFINITION.levels.cordon_41;
     const site = level.site;
-    if (!site) throw new Error("Cordon 41 is missing its fixed site.");
+    if (!site) throw new Error("Bell Ladder is missing its fixed site.");
     const definition = deriveGame(DEFAULT_GAME_DEFINITION, {
       id: "presentation-fixture",
       packId: "presentation-fixture",
@@ -35,7 +35,7 @@ describe("bound game presentation", () => {
     const presentation = createGamePresentation(runtime, TEST_LOCALE);
     const game = runtime.createScenario("cordon_41");
 
-    expect(presentation.levelCopy.level(runtime.level(game)).name).toBe("⟦Cordon 41⟧");
+    expect(presentation.levelCopy.level(runtime.level(game)).name).toBe("⟦Bell Ladder⟧");
     expect(roomState(game.encounter, "furnace").temperature).toBe(51);
     expect(
       presentation.selectors.roomAnalysis(roomState(game.encounter, "furnace")).hazardLabel

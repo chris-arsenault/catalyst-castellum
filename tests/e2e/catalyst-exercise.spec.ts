@@ -26,7 +26,7 @@ test("places and fires an exercise defense, keeps controls independent, and retr
   // Allow for the real-time assault, setup and reload on slower browser workers.
   test.setTimeout(120_000);
   await page.setViewportSize({ width: 1366, height: 768 });
-  await page.goto("/");
+  await page.goto("./");
   await page.getByTestId("quick-play").click();
   await expect(page.getByTestId("catalyst-exercise")).toBeVisible();
   await expect(page.getByTestId("tower-build-caustic_jet")).toHaveCount(0);

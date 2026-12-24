@@ -8,7 +8,8 @@ import { DAMAGE_SOURCE_IDS, type DamageSourceId } from "../types";
 import { cellKey } from "../spatial";
 import { createScenarioGame } from "../simulation";
 import { architecturalConnections, portalOpeningCells } from "../world/map";
-import { referencePlans } from "./policies";
+import { placeTower } from "../content/playtestPortfolios/buildCommands";
+import { failureControlPlans, referencePlans } from "./policies";
 import { evaluateDiversity, runPlan } from "./runner";
 import type { BuildArchetypeId, PlaytestResult } from "./types";
 
@@ -118,7 +119,9 @@ describe("reference-build portfolios", () => {
       }
     }
   });
+});
 
+describe("playtest reports", () => {
   it("exercises the optional Acid-Caustic reaction in Twelve-Cask", () => {
     const plan = referencePlans("twelve_cask")[0];
     if (!plan) throw new Error("Twelve-Cask reference plan is missing.");
@@ -127,6 +130,45 @@ describe("reference-build portfolios", () => {
     expect(playtest.damageBySource.tower_acid).toBeGreaterThan(0);
     expect(playtest.damageBySource.tower_caustic).toBeGreaterThan(0);
     expect(playtest.damageBySource.tower_neutralization).toBeGreaterThan(0);
+  }, 15_000);
+
+  it("rewards adapting to Kettleblack’s final air rush at equal spend", () => {
+    const plan = referencePlans("kettleblack").find((order) => order.archetype === "rapid")!;
+    const reinforce = (id: "wash_head" | "caustic_jet", columns: number[]) =>
+      runPlan("kettleblack", {
+        ...plan,
+        rounds: plan.rounds.map((round, index) =>
+          index === 4
+            ? {
+                commands: [
+                  ...round.commands,
+                  ...columns.map((column) =>
+                    placeTower(id, { column, elevation: 8 }, "left_wall", "right")
+                  ),
+                ],
+              }
+            : round
+        ),
+      });
+    const air = reinforce("wash_head", [29, 84]);
+    const spray = reinforce("caustic_jet", [29, 84, 102]);
+    expect(air.rejectedActions + spray.rejectedActions).toBe(0);
+    expect(air.matterSpent).toBe(spray.matterSpent);
+    expect(air.reports.at(-1)?.breached).toBe(0);
+    expect(spray.reports.at(-1)?.breached).toBeGreaterThan(0);
+    expect(air.coreIntegrity).toBeGreaterThan(spray.coreIntegrity);
+  }, 60_000);
+
+  it("counts the single weapon purchased on a loss even when the final wave has kills", () => {
+    const [plan] = failureControlPlans("claim_8_delta");
+    const playtest = runPlan("claim_8_delta", plan!);
+    expect(playtest.terminalPhase).toBe("defeat");
+    expect(playtest.rejectedActions).toBe(0);
+    const last = playtest.reports.at(-1)!;
+    expect(last.matterHarvested).toBeGreaterThan(0);
+    const towers = Object.values(last.towers);
+    expect(towers).toHaveLength(1);
+    expect(playtest.matterSpent).toBe(towers[0]!.matterInvested);
   }, 15_000);
 });
 

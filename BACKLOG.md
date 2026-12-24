@@ -781,7 +781,7 @@ their per-test limits are now fifteen seconds with unchanged assertions. Archite
 performance, lint, formatting, TypeScript and production build checks pass. ESLint reports
 40 warnings, and Vite reports a bundle-size warning. All twelve site portfolios and idle-loss
 contracts pass; the continuous campaign completes with 100 Core and zero rejected actions.
-Terraform formatting passes. Browser and human acceptance remain pending.
+Browser and human acceptance remain pending.
 
 Next: obtain the explicitly required development-server authorization and perform browser
 interaction checks. M4 requires unfamiliar-player observations before

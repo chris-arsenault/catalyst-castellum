@@ -1,6 +1,6 @@
 /* eslint-disable max-lines -- Opening-site reference portfolios stay together for progression review. */
 
-import type { GameCommand, LevelId } from "../types";
+import type { GameCommand, LevelId, TowerUpgradeId } from "../types";
 import type {
   BuildArchetypeId,
   DiversityRequirement,
@@ -10,6 +10,7 @@ import type {
 import { MORROW_POCKET_REFERENCE_BUILDS } from "./playtestPortfolios/morrowPocket";
 import { ACT_TWO_REFERENCE_BUILDS } from "./playtestPortfolios/actTwo";
 import { ACT_THREE_REFERENCE_BUILDS } from "./playtestPortfolios/actThree";
+import { upgradeTower } from "./playtestPortfolios/buildCommands";
 
 export interface ReferenceBuildDefinition {
   id: string;
@@ -389,7 +390,33 @@ export const LEVEL_PLAYTEST_PORTFOLIOS = {
   },
 } as Record<LevelId, LevelPlaytestPortfolio>;
 
-/** Authored partial builds that must lose once a later lesson or defense stage begins. */
+/** Match the mixed line's sixteen mounts and spend 351 Matter by the third wave. */
+const singleWeaponControl = (
+  levelId: "cordon_41" | "vasker_store",
+  chassisId: "caustic_jet" | "flash_chamber"
+): ReferenceBuildDefinition => {
+  const mixed = LEVEL_PLAYTEST_PORTFOLIOS[levelId].referenceBuilds[0]!;
+  const towers = mixed.rounds.flatMap(({ commands }) =>
+    commands.flatMap((command) =>
+      command.type === "place_tower" ? [{ ...command, chassisId }] : []
+    )
+  );
+  const jets = chassisId === "caustic_jet";
+  const positions = jets ? [4, 5, 6, 7, 8] : [4, 6, 8];
+  const improve = (upgradeId: TowerUpgradeId) =>
+    round(positions.map((position) => upgradeTower(`tower:${levelId}:${position}`, upgradeId)));
+  return {
+    id: `${levelId}_only_${chassisId}`,
+    archetype: jets ? "rapid" : "precise",
+    rounds: [
+      round(towers),
+      improve(jets ? "caustic_manifold" : "flash_calibration"),
+      improve(jets ? "caustic_split" : "flash_breach"),
+    ],
+  };
+};
+
+/** Opening underinvestment and late single-weapon defenses must lose. */
 export const LEVEL_FAILURE_CONTROL_BUILDS = {
   claim_8_delta: [
     {
@@ -408,11 +435,11 @@ export const LEVEL_FAILURE_CONTROL_BUILDS = {
   twelve_cask: [],
   morrow_pocket: [],
   kettleblack: [],
-  cordon_41: [],
+  cordon_41: [singleWeaponControl("cordon_41", "caustic_jet")],
   junction_l6: [],
   pell_cut: [],
   station_14: [],
-  vasker_store: [],
+  vasker_store: [singleWeaponControl("vasker_store", "flash_chamber")],
   lane_six: [],
   pell_cordon: [],
 } as Record<LevelId, readonly ReferenceBuildDefinition[]>;

@@ -22,7 +22,6 @@ import {
   reactionCopy,
 } from "../../presentation/entityCopy";
 import { useGamePresentation } from "../../application/presentationContext";
-import { EnemyGlyph } from "./EnemyGlyph";
 
 export type EncyclopediaKind = "equipment" | "reactions" | "bestiary";
 
@@ -204,7 +203,7 @@ const BestiaryEntry = ({ enemyType }: { enemyType: EnemyType }) => {
     >
       <header className="manual-bestiary-heading" style={{ "--enemy": definition.color }}>
         <div className="manual-bestiary-mark">
-          <EnemyGlyph appearance={definition.presentation.appearance} size={58} />
+          <div aria-hidden="true" className={`specimen specimen-${enemyType}`} />
         </div>
         <div>
           <span className="manual-entry-code">

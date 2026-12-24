@@ -10,6 +10,10 @@ import type {
 } from "../game/types";
 import { instance } from "../game/world/instances";
 import type { Translator } from "../localization/translator";
+import { gridCellToWorldPoint } from "../game/spatial";
+import { campaignEncounterContext, towerCoversPoint } from "../game/tactical";
+import { wavePaths } from "./tactical";
+import { weaponMatchups } from "./matchups";
 import { enemyCopy, roomCopy } from "./entityCopy";
 
 export type WaveCadence = "single" | "surge" | "tight" | "steady" | "spaced";
@@ -48,6 +52,7 @@ export interface WaveForecastModel extends WaveFormationModel {
 export interface WaveEnemyForecastCopy extends WaveEnemyForecast {
   name: string;
   description: string;
+  matchups: ReturnType<typeof weaponMatchups>;
   countLabel: string;
   levelLabel: string;
   traitLabels: readonly string[];
@@ -58,6 +63,7 @@ export interface WaveFormationCopy extends WaveFormationModel {
   cadenceLabel: string;
   arrivalLabel: string;
   timingLabel: string;
+  entryLabel: string;
   approachLabel: string;
   composition: readonly WaveEnemyForecastCopy[];
   traitLabels: readonly string[];
@@ -65,11 +71,13 @@ export interface WaveFormationCopy extends WaveFormationModel {
 }
 
 export interface WaveRouteForecastCopy extends WaveFormationCopy {
+  coverage: readonly { layer: "ground" | "flying"; count: number; label: string }[];
   routeId: string;
   ingressCell: GridCell;
 }
 
 export interface WaveForecastCopy extends WaveFormationCopy {
+  rewardLabel: string;
   routes: readonly WaveRouteForecastCopy[];
 }
 
@@ -287,6 +295,7 @@ const formationCopy = (
       first: model.firstArrivalSeconds,
       last: model.firstArrivalSeconds + model.durationSeconds,
     }),
+    entryLabel: entryName,
     approachLabel: translator.text("ui.waveForecast.route", {
       entry: entryName,
       core: coreName,
@@ -297,6 +306,12 @@ const formationCopy = (
         ...enemy,
         name: copy.name,
         description: copy.description,
+        matchups: weaponMatchups(
+          definition.enemies[enemy.type],
+          game.encounter.availability.towers,
+          definition,
+          translator
+        ),
         countLabel: translator.text("ui.waveForecast.enemyCount", {
           count: enemy.count,
           enemy: copy.name,
@@ -309,19 +324,43 @@ const formationCopy = (
   };
 };
 
+// Count a tower once per ingress and movement layer, even if it covers several
+// cells. The same gun may cover a shared exit on several approaches.
+const coverageByRoute = (game: GameState, definition: GameDefinition, translator: Translator) => {
+  const context = campaignEncounterContext(game, definition);
+  const encounter = game.encounter;
+  const towers = Object.values(encounter.towers);
+  return wavePaths(encounter, context).map(({ routeId, layer, cells }) => {
+    const points = cells.map(gridCellToWorldPoint);
+    const count = towers.filter((tower) =>
+      points.some((point) => towerCoversPoint(encounter, tower, point, layer, context.combat))
+    ).length;
+    const label = translator.text(
+      layer === "ground" ? "ui.waveForecast.ground" : "ui.waveForecast.air",
+      { count }
+    );
+    return { routeId, layer, count, label };
+  });
+};
+
 export const createWaveForecastPresentation =
   (definition: GameDefinition, queries: GameQueries, translator: Translator) =>
   (game: GameState): WaveForecastCopy => {
     const model = waveForecastModel(game, definition, queries);
     const summary = formationCopy(model, game, definition, translator);
+    const coverage = coverageByRoute(game, definition, translator);
     return {
       ...summary,
+      rewardLabel: translator.text("ui.waveForecast.purse", {
+        matter: queries.levelDefinitionFor(game).waveMatter[game.campaign.roundIndex]!,
+      }),
       approachLabel:
         model.routes.length > 1
           ? translator.text("ui.waveForecast.approaches", { count: model.routes.length })
           : summary.approachLabel,
       routes: model.routes.map((route) => ({
         ...formationCopy(route, game, definition, translator),
+        coverage: coverage.filter((path) => path.routeId === route.routeId),
         routeId: route.routeId,
         ingressCell: route.ingressCell,
       })),

@@ -20,7 +20,7 @@ export const EquipmentImage = ({
     >
       <span className="manual-machine-sprite">
         <img
-          src={machineSpriteUrl(equipmentId)}
+          src={import.meta.env.BASE_URL + machineSpriteUrl(equipmentId).slice(1)}
           alt={translator.text("ui.manual.fieldPlate", {
             name: equipmentCopy(definition, translator).name,
           })}

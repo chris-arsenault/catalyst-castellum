@@ -10,9 +10,11 @@ import {
   type NarrativeActId,
   type NarrativeSiteDefinition,
 } from "../../presentation/defaultGame";
+import { departureCopy } from "../../presentation/graftPlanning";
 import { CampaignRouteMap } from "../CampaignRouteMap";
+import { Passage, TownRecord } from "./Passage";
 import { NarrativeDialogue } from "../NarrativeDialogue";
-import { ReportStats, roundReportStats } from "../WaveReport";
+import { ReportStats, roundReportStats, ReplayWave, WaveAdvice } from "../WaveReport";
 
 const RoundObjective = ({ game }: { game: GameState }) => {
   const { levelCopy, translator } = useGamePresentation();
@@ -103,8 +105,14 @@ const SecuredEntry = ({ game, site }: { game: GameState; site: NarrativeSiteDefi
         <span className="logbook-record-seal">{translator.text("ui.logbook.entrySecured")}</span>
         <p>{report?.detail ?? translator.text("ui.progress.level.securedRecord")}</p>
         <ReportStats entries={roundReportStats(game, translator, formatters)} />
+        {nextSite && <p>{departureCopy(game, translator)}</p>}
+        {game.campaign.operationCheckpoint && game.encounter.result?.report.breached ? (
+          <WaveAdvice game={game} />
+        ) : null}
+        <ReplayWave game={game} />
       </div>
       <NarrativeDialogue key={`${site.id}.debrief`} phase="debrief" site={site} />
+      <TownRecord site={site} />
       {nextSite && (
         <footer className="logbook-entry-actions">
           <button
@@ -122,13 +130,46 @@ const SecuredEntry = ({ game, site }: { game: GameState; site: NarrativeSiteDefi
   );
 };
 
-export const SiteEntry = ({ game, site }: { game: GameState; site: NarrativeSiteDefinition }) =>
-  game.phase === "level_complete" ? (
+export const SiteEntry = ({
+  game,
+  site,
+  onReturn,
+}: {
+  game: GameState;
+  site: NarrativeSiteDefinition;
+  onReturn: () => void;
+}) => {
+  const { translator, narrativeCopy } = useGamePresentation();
+  const current = narrativeSiteForLevel(game.campaign.levelId);
+  if (site.order < current.order)
+    return (
+      <>
+        <SiteHeader site={site} number={site.order} />
+        <NarrativeDialogue site={site} phase="briefing" />
+        <NarrativeDialogue site={site} phase="debrief" />
+        <TownRecord site={site} />
+        <Passage site={site} />
+        <footer className="logbook-entry-actions">
+          <button
+            type="button"
+            className="logbook-primary-action"
+            data-testid="return-to-current"
+            onClick={onReturn}
+          >
+            {translator.text("narrative.ui.passage.return", {
+              site: narrativeCopy.site(current).name,
+            })}{" "}
+            <ArrowRight size={18} />
+          </button>
+        </footer>
+      </>
+    );
+  return game.phase === "level_complete" ? (
     <SecuredEntry game={game} site={site} />
   ) : (
     <BriefingEntry game={game} site={site} />
   );
-
+};
 export const ActEntry = ({
   actId,
   currentSite,

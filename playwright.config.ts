@@ -1,5 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
-import { DEV_SERVER } from "./tooling/devServer";
+// Test the same production files and nested URL that the Frontier publisher receives.
+const base = "/catalyst-castellum/";
+const port = 26008;
+const baseURL = `http://127.0.0.1:${port}${base}`;
 
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -12,7 +15,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : 4,
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
-    baseURL: DEV_SERVER.localUrl,
+    baseURL,
     trace: "on-first-retry",
     screenshot: "only-on-failure",
   },
@@ -23,9 +26,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "pnpm run dev",
-    url: DEV_SERVER.localUrl,
-    reuseExistingServer: !process.env.CI,
+    command: `pnpm exec vite preview --host 127.0.0.1 --port ${port} --base ${base}`,
+    url: baseURL,
+    reuseExistingServer: false,
     timeout: 30_000,
   },
 });

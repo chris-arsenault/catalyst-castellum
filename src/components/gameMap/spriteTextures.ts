@@ -12,7 +12,7 @@ export const loadSpriteTextures = (
   const cached = textureCache.get(cacheKey);
   if (cached) return cached;
   const loading = Assets.load<Texture>({
-    src: url,
+    src: import.meta.env.BASE_URL + url.slice(1),
     data: { autoGenerateMipmaps },
   }).then((sheet) => {
     sheet.source.scaleMode = "linear";

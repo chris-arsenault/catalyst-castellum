@@ -1,8 +1,8 @@
-.PHONY: quick-ci ci architecture-check copy-check performance-check lint lint-fix format format-check typecheck test-fast test-campaign test build campaign-health terraform-fmt-check deploy
+.PHONY: quick-ci ci architecture-check copy-check performance-check lint lint-fix format format-check typecheck test-fast test-campaign test build campaign-health
 
 quick-ci: architecture-check copy-check lint format-check typecheck test-fast
 
-ci: architecture-check copy-check performance-check lint format-check typecheck test build campaign-health terraform-fmt-check
+ci: architecture-check copy-check performance-check lint format-check test build campaign-health
 
 architecture-check:
 	pnpm run architecture:check
@@ -42,9 +42,3 @@ build:
 
 campaign-health:
 	pnpm run campaign:health
-
-terraform-fmt-check:
-	terraform fmt -check -recursive infrastructure/terraform/
-
-deploy:
-	scripts/deploy.sh

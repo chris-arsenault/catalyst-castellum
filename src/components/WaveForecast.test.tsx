@@ -38,10 +38,20 @@ describe("per-route wave forecast", () => {
       const second = forecast.querySelector('[data-route-id="array_two"]');
       if (!(first instanceof HTMLElement) || !(second instanceof HTMLElement))
         throw new Error("Missing active route");
+      expect(within(first).getByText("Ground ×0")).toBeTruthy();
+      expect(within(first).queryByText("Air ×0")).toBeNull();
+      expect(within(second).getByText("Air ×0")).toBeTruthy();
       expect(within(first).getByText("8 × Flintjack")).toBeTruthy();
       expect(within(first).queryByText("7 × Clatter")).toBeNull();
       expect(within(second).getByText("7 × Clatter")).toBeTruthy();
       expect(within(second).getByText("4 × Glowbag")).toBeTruthy();
+      if (id === "wave-forecast-strip") {
+        expect(within(second).getByText("Caustic Jet ×0.08")).toBeTruthy();
+        expect(within(second).getByText("Flash Chamber ×1.6")).toBeTruthy();
+        expect(within(forecast).getByText(/Up to 20 Matter/)).toBeTruthy();
+      } else {
+        expect(within(second).getByText(/Flash Chamber 38.4 .*Caustic Jet 0.8/)).toBeTruthy();
+      }
       expect(within(second).getByText("Arrivals 1–13 s after assault starts")).toBeTruthy();
       expect(forecast.querySelector('[data-route-id="array_three"]')).toBeNull();
     }

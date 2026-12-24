@@ -1,3 +1,4 @@
+import { loadScenario } from "./scenarioSave";
 import { expect, test, type Page } from "@playwright/test";
 import { createScenarioGame } from "../../src/game/simulation";
 import { mapViewFor, type CameraTransform } from "../../src/components/gameMap/mapGeometry";
@@ -25,7 +26,7 @@ const worldClientPoint = async (page: Page, worldPoint: WorldPoint, map = claimM
 };
 
 test("places, aims, upgrades, and fires a free wall-mounted tower", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("./");
   await startNewGame(page, 1, false);
   await page.getByTestId("enter-control-room").click();
 
@@ -68,14 +69,11 @@ test("places, aims, upgrades, and fires a free wall-mounted tower", async ({ pag
   await expect(page.getByTestId("tower-damage-dealt")).not.toContainText("Damage 0", {
     timeout: 15_000,
   });
-  await expect(page.getByTestId("phase-banner")).toContainText(/assault|round complete/i);
+  await expect(page.getByTestId("phase-banner")).toContainText(/assault|wave complete/i);
 });
 
 test("gives wall and ceiling Carbon Burners distinct vertical coverage", async ({ page }) => {
-  await page.goto("/");
-  await page.getByTestId("debug-guidance").uncheck();
-  await page.getByTestId("debug-start-level").selectOption("harkers_brace");
-  await page.getByTestId("debug-start-game").click();
+  await loadScenario(page, "harkers_brace");
   await page.getByTestId("enter-control-room").click();
 
   const switchyard = harkerMap.rooms.switchyard;

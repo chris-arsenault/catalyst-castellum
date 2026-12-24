@@ -80,6 +80,39 @@
   text-align: left;
 }
 
+/* Keep the chosen mount's aim, supply and targeting controls above the fold. */
+.tower-panel[data-mode="campaign"]:has(.selected-tower, .placement-controls) {
+  & > header,
+  & .tower-palette small,
+  & [data-tutorial-anchor="tower-palette"] h3 {
+    display: none;
+  }
+
+  & .tower-palette {
+    gap: 4px;
+  }
+
+  & .tower-palette button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 32px;
+    padding: 5px 6px 5px 11px;
+  }
+
+  & .tower-panel-section {
+    padding: 7px 0;
+  }
+}
+
+.tower-supply-status {
+  display: grid;
+  gap: 5px;
+  padding: 8px;
+  border-left: 2px solid #dfaa63;
+  background: #1d2118;
+}
+
 .tower-palette button:hover,
 .tower-option-row button:hover,
 .tower-upgrade-list button:hover:not(:disabled),

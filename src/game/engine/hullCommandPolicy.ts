@@ -15,6 +15,7 @@ import {
   withHullPortalConfiguration,
   withoutHullConnection,
 } from "../world/mapEdits";
+import { towerPlacementIssue } from "./towerPlacement";
 import { findEnemyPath, findEnemyPathBetween } from "./navigation";
 
 const decision = (allowed: boolean, code: CommandRejectionCode | null): CommandDecision => ({
@@ -58,6 +59,21 @@ export const topologyHasRoutes = (
   portalStates: Readonly<Record<string, FacilityPortalState>>,
   definition: GameDefinition
 ): boolean => {
+  if (
+    state.phase === "level_complete" &&
+    Object.values(state.encounter.towers).some(
+      (tower) =>
+        tower.provenance === "hull" &&
+        towerPlacementIssue(
+          { map, towers: state.encounter.towers },
+          tower.chassisId,
+          tower.placement,
+          definition,
+          tower.id
+        )
+    )
+  )
+    return false;
   if (findEnemyPath({ flying: false, portalStates }, map).length === 0) return false;
   return state.encounter.enemies.every((enemy) => {
     const current = enemy.path[Math.min(enemy.pathIndex, enemy.path.length - 1)];

@@ -38,14 +38,7 @@ const localRules = {
 
 export default tseslint.config(
   {
-    ignores: [
-      "node_modules/",
-      "dist/",
-      "coverage/",
-      "playwright-report/",
-      "test-results/",
-      ".terraform/",
-    ],
+    ignores: ["node_modules/", "dist/", "coverage/", "playwright-report/", "test-results/"],
   },
   {
     ...js.configs.recommended,

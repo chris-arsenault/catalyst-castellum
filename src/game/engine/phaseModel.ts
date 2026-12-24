@@ -68,7 +68,7 @@ export const PHASE_DEFINITIONS: Record<GamePhase, PhaseDefinition> = {
   },
   round_result: {
     stepMode: "static",
-    allowedCommands: ["continue_round"],
+    allowedCommands: ["continue_round", "retry_level"],
     legalTransitions: ["build"],
   },
   level_complete: {
@@ -81,9 +81,10 @@ export const PHASE_DEFINITIONS: Record<GamePhase, PhaseDefinition> = {
       "connect_hull_rooms",
       "remove_hull_connection",
       "configure_hull_portal",
+      "retry_level",
       "start_next_level",
     ],
-    legalTransitions: ["travel"],
+    legalTransitions: ["travel", "build"],
   },
   travel: {
     stepMode: "static",
@@ -98,7 +99,7 @@ export const PHASE_DEFINITIONS: Record<GamePhase, PhaseDefinition> = {
   defeat: {
     stepMode: "static",
     allowedCommands: ["retry_level"],
-    legalTransitions: ["level_briefing"],
+    legalTransitions: ["build"],
   },
 };
 

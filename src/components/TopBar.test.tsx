@@ -32,9 +32,9 @@ describe("simulation controls", () => {
       speed: 1,
     });
     render(<TopBar />);
-    fireEvent.click(screen.getByRole("button", { name: "Pause simulation" }));
+    fireEvent.click(screen.getByRole("button", { name: "Pause game" }));
     expect(useGameStore.getState().paused).toBe(true);
-    expect(screen.getByRole("button", { name: "Resume simulation" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Resume game" })).toBeTruthy();
     fireEvent.click(screen.getByTestId("simulation-speed"));
     expect(useGameStore.getState().speed).toBe(2);
     expect(screen.getByTestId("simulation-speed").textContent).toContain("2×");

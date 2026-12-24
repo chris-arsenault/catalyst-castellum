@@ -6,7 +6,7 @@ import { Encyclopedia } from "./Encyclopedia";
 afterEach(cleanup);
 
 describe("encyclopedia bestiary", () => {
-  it("presents the Ratter field record and selects every authored form by stable enemy id", () => {
+  it("presents the Water Board field record and selects every authored form by stable enemy id", () => {
     const onSelectEnemy = vi.fn();
     render(
       <Encyclopedia
@@ -22,7 +22,7 @@ describe("encyclopedia bestiary", () => {
     );
 
     expect(screen.getByRole("heading", { name: "Deckmouth" })).toBeTruthy();
-    expect(screen.getByText(/one deckmouth means the claim has started answering/i)).toBeTruthy();
+    expect(screen.getByText(/the cover starts to sing/i)).toBeTruthy();
     for (const name of [
       "Deckmouth",
       "Flintjack",

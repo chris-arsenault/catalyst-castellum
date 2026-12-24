@@ -42,7 +42,7 @@ const siteStatus = (
 };
 
 /**
- * The log reads as far as the route has been sailed. Sites the castellum has
+ * The log reads as far as the crew has traveled. Sites the castellum has
  * already cleared stay listed as a record; the current filing is the one the
  * crew can still act on.
  */
@@ -55,7 +55,7 @@ export const logbookGroups = (game: GameState): readonly LogbookActGroup[] => {
     .map((act) => {
       const sites = NARRATIVE_SITES.filter((site) => site.actId === act.id).map((site) => {
         const status = siteStatus(site, currentSite);
-        return { site, status, readable: status === "current" };
+        return { site, status, readable: status !== "sealed" };
       });
       const status = actStatus(act.order, currentAct.order);
       return { actId: act.id, order: act.order, status, readable: status !== "sealed", sites };

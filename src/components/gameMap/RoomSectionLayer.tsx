@@ -1,3 +1,4 @@
+import { WaterworksLayer } from "./WaterworksLayer";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { AnimatedSprite, Texture } from "pixi.js";
 import type { FacilityPortalState } from "../../game/types";
@@ -63,8 +64,16 @@ const StaticSections = ({ models }: { models: readonly RoomSectionSpriteModel[] 
 };
 
 export const RoomBackgroundLayer = memo(function RoomBackgroundLayer({ map }: { map: WorldMap }) {
-  const models = useMemo(() => roomSectionAssembly(map).background, [map]);
-  return <StaticSections models={models} />;
+  const models = useMemo(
+    () => roomSectionAssembly(map).background.filter((model) => !model.id.startsWith("back:")),
+    [map]
+  );
+  return (
+    <>
+      <WaterworksLayer map={map} />
+      <StaticSections models={models} />
+    </>
+  );
 });
 
 export const RoomBoundaryLayer = memo(function RoomBoundaryLayer({ map }: { map: WorldMap }) {

@@ -27,7 +27,7 @@ describe("captain's log entries", () => {
     });
   });
 
-  it("reads acts up to the current one and only the current site", () => {
+  it("reads acts up to the current one and every town reached", () => {
     const groups = logbookGroups(gameAt("kettleblack", "level_briefing"));
     const [actOne, actTwo, actThree] = groups;
 
@@ -39,6 +39,10 @@ describe("captain's log entries", () => {
 
     const sites = groups.flatMap((group) => group.sites);
     expect(sites.filter((entry) => entry.readable).map((entry) => entry.site.id)).toEqual([
+      "claim_8_delta",
+      "harkers_brace",
+      "twelve_cask",
+      "morrow_pocket",
       "kettleblack",
     ]);
     expect(sites.find((entry) => entry.site.id === "claim_8_delta")?.status).toBe("secured");

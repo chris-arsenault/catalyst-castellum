@@ -1,0 +1,486 @@
+Voltaflora project 1 "The Penny Pump"
+Master volume 0.95
+Instruments 4
+
+# The two pistons trade places every half bar.
+Patch "Walking pump"
+Voices 1
+Add osc3
+Set osc3.Wave1 to Tri
+Set osc3.Level1 to 0.92
+Set osc3.Wave2 to Square
+Set osc3.Tune2 to 12
+Set osc3.Fine2 to -4
+Set osc3.Level2 to 0.21
+Set osc3.Wave3 to Sine
+Set osc3.Tune3 to 0
+Set osc3.Fine3 to 1
+Set osc3.Level3 to 0.55
+Add envfilter
+Set envfilter.Cutoff to 340
+Set envfilter.Key to 0.38
+Set envfilter.Res to 0.14
+Set envfilter.EnvAmt to 0.38
+Set envfilter.Attack to 3
+Set envfilter.Decay to 132
+Set envfilter.Sustain to 0.26
+Add envvca
+Set envvca.Attack to 3
+Set envvca.Decay to 132
+Set envvca.Sustain to 0.38
+Set envvca.Release to 63
+Set envvca.Level to 0.45
+Connect note.Pitch to osc3.Pitch
+Connect osc3.Out to envfilter.In
+Connect note.Pitch to envfilter.Pitch
+Connect note.Gate to envfilter.Gate
+Connect envfilter.Out to envvca.In
+Connect note.Gate to envvca.Gate
+Connect note.Velocity to envvca.Vel
+Connect envvca.Out to instrument
+
+Set strips.MainVol to 0.88
+Set strips.Inst2Vol to 0.88
+Set strips.Inst3Vol to 0.82
+Set strips.Inst4Vol to 0.61
+Set strips.DrumsVol to 0.63
+Set strips.Inst2Pan to -0.24
+Set strips.Inst3Pan to 0.09
+Set strips.Inst4Pan to 0.31
+Send A
+Add reverb as cistern in A
+Set cistern.Mix to 100%
+Set cistern.Pre to 19
+Set cistern.Decay to 1.43
+Set cistern.Damp to 0.64
+Set strips.Inst2SendA to 0.23
+Set strips.Inst3SendA to 0.32
+Set strips.Inst4SendA to 0.37
+Set strips.DrumsSendA to 0.13
+Connect Ain.Stereo to cistern.In
+Connect cistern.Out to Aout.In
+
+Instrument 2 "Fitter’s mandolin"
+Voices 4
+Add string
+Set string.Type to Pick
+Set string.Decay to 0.79
+Set string.Damping to 0.44
+Set string.Brightness to 0.62
+Set string.Hardness to 0.45
+Set string.Stiffness to 0.12
+Set string.Drive to 1.32
+Set string.Pluck to 0.24
+Set string.Pickup to 0.69
+Connect note.Trigger to string.Strike
+Connect note.Velocity to string.Velocity
+Connect note.Pitch to string.Pitch
+Connect string.Out to instrument
+
+# A close pair of reeds with a soft fundamental and odd harmonics.
+Instrument 3 "Brass stop"
+Voices 2
+Add osc3
+Set osc3.Wave1 to Square
+Set osc3.Level1 to 0.56
+Set osc3.Wave2 to Tri
+Set osc3.Tune2 to 0
+Set osc3.Fine2 to 7
+Set osc3.Level2 to 0.92
+Set osc3.Wave3 to Saw
+Set osc3.Tune3 to 12
+Set osc3.Fine3 to -6
+Set osc3.Level3 to 0.19
+Add envfilter
+Set envfilter.Cutoff to 1310
+Set envfilter.Key to 0.38
+Set envfilter.Res to 0.14
+Set envfilter.EnvAmt to 0.18
+Set envfilter.Attack to 25
+Set envfilter.Decay to 187
+Set envfilter.Sustain to 0.26
+Add envvca
+Set envvca.Attack to 25
+Set envvca.Decay to 187
+Set envvca.Sustain to 0.77
+Set envvca.Release to 87
+Set envvca.Level to 0.34
+Connect note.Pitch to osc3.Pitch
+Connect osc3.Out to envfilter.In
+Connect note.Pitch to envfilter.Pitch
+Connect note.Gate to envfilter.Gate
+Connect envfilter.Out to envvca.In
+Connect note.Gate to envvca.Gate
+Connect note.Velocity to envvca.Vel
+Connect envvca.Out to instrument
+
+Instrument 4 "Coins in the strainer"
+Voices 2
+Add osc3
+Set osc3.Wave1 to Sine
+Set osc3.Level1 to 0.97
+Set osc3.Wave2 to Sine
+Set osc3.Tune2 to 19
+Set osc3.Fine2 to 13
+Set osc3.Level2 to 0.43
+Set osc3.Wave3 to Tri
+Set osc3.Tune3 to 12
+Set osc3.Fine3 to -3
+Set osc3.Level3 to 0.37
+Add envfilter
+Set envfilter.Cutoff to 1880
+Set envfilter.Key to 0.38
+Set envfilter.Res to 0.14
+Set envfilter.EnvAmt to 0.34
+Set envfilter.Attack to 2
+Set envfilter.Decay to 185
+Set envfilter.Sustain to 0.26
+Add envvca
+Set envvca.Attack to 2
+Set envvca.Decay to 185
+Set envvca.Sustain to 0.09
+Set envvca.Release to 238
+Set envvca.Level to 0.4
+Connect note.Pitch to osc3.Pitch
+Connect osc3.Out to envfilter.In
+Connect note.Pitch to envfilter.Pitch
+Connect note.Gate to envfilter.Gate
+Connect envfilter.Out to envvca.In
+Connect note.Gate to envvca.Gate
+Connect note.Velocity to envvca.Vel
+Connect envvca.Out to instrument
+
+Sketch "The Penny Pump"
+Bars 16
+Meter 4/4
+Tempo 100
+Loop bars 1 to 16
+Swing "16th swing" at 22
+
+Notes "Flywheel"
+Instrument order 1 2 3 4 1 5 6 4 2 7 3 8 1 6 4 9
+Pattern 1
+Play F2 at 0 for 2.84 velocity 0.92
+Play C3 at 6 for 1.36 velocity 0.66
+Play C3 at 8 for 2.26 velocity 0.81
+Play F2 at 14 for 1.16 velocity 0.64
+Pattern 2
+Play D2 at 0 for 2.84 velocity 0.92
+Play A2 at 6 for 1.36 velocity 0.66
+Play D2 at 8 for 2.26 velocity 0.81
+Play A2 at 14 for 1.16 velocity 0.64
+Pattern 3
+Play Bb1 at 0 for 2.84 velocity 0.92
+Play F2 at 6 for 1.36 velocity 0.66
+Play F2 at 8 for 2.26 velocity 0.81
+Play Bb1 at 14 for 1.16 velocity 0.64
+Pattern 4
+Play C2 at 0 for 2.84 velocity 0.92
+Play G2 at 6 for 1.36 velocity 0.66
+Play C2 at 8 for 2.26 velocity 0.81
+Play C2 at 11 for 0.86 velocity 0.56
+Play G2 at 14 for 1.16 velocity 0.64
+Pattern 5
+Play A1 at 0 for 2.84 velocity 0.92
+Play E2 at 6 for 1.36 velocity 0.66
+Play E2 at 8 for 2.26 velocity 0.81
+Play A1 at 14 for 1.16 velocity 0.64
+Pattern 6
+Play G2 at 0 for 2.84 velocity 0.92
+Play D3 at 6 for 1.36 velocity 0.66
+Play G2 at 8 for 2.26 velocity 0.81
+Play G2 at 11 for 0.86 velocity 0.56
+Play D3 at 14 for 1.16 velocity 0.64
+Pattern 7
+Play A2 at 0 for 2.84 velocity 0.92
+Play E3 at 6 for 1.36 velocity 0.66
+Play E3 at 8 for 2.26 velocity 0.81
+Play A2 at 11 for 0.86 velocity 0.56
+Play A2 at 14 for 1.16 velocity 0.64
+Pattern 8
+Play B1 at 0 for 2.84 velocity 0.92
+Play G2 at 6 for 1.36 velocity 0.66
+Play B1 at 8 for 2.26 velocity 0.81
+Play B1 at 11 for 0.86 velocity 0.56
+Play G2 at 14 for 1.16 velocity 0.64
+Pattern 9
+Play F2 at 0 for 2.84 velocity 0.92
+Play A2 at 6 for 1.36 velocity 0.66
+Play A2 at 8 for 2.26 velocity 0.81
+
+Instrument 2 notes
+Instrument order 1 2 3 4 1 5 6 4 2 7 3 8 1 6 4 9
+Pattern 1
+Play A3 at 2 for 1.28 velocity 0.84
+Play F4 at 2.12 for 1.28 velocity 0.71
+Play C4 at 6 for 1.28 velocity 0.66
+Play A3 at 10 for 1.28 velocity 0.74
+Play C4 at 10.12 for 1.28 velocity 0.73
+Play F4 at 14 for 1.28 velocity 0.64
+Pattern 2
+Play A3 at 2 for 1.28 velocity 0.84
+Play F4 at 2.12 for 1.28 velocity 0.71
+Play D4 at 6 for 1.28 velocity 0.66
+Play A3 at 10 for 1.28 velocity 0.74
+Play D4 at 10.12 for 1.28 velocity 0.73
+Play F4 at 14 for 1.28 velocity 0.64
+Pattern 3
+Play Bb3 at 2 for 1.28 velocity 0.84
+Play F4 at 2.12 for 1.28 velocity 0.71
+Play D4 at 6 for 1.28 velocity 0.66
+Play Bb3 at 10 for 1.28 velocity 0.74
+Play D4 at 10.12 for 1.28 velocity 0.73
+Play F4 at 14 for 1.28 velocity 0.64
+Pattern 4
+Play Bb3 at 2 for 1.28 velocity 0.84
+Play E4 at 2.12 for 1.28 velocity 0.71
+Play C4 at 6 for 1.28 velocity 0.66
+Play Bb3 at 10 for 1.28 velocity 0.74
+Play C4 at 10.12 for 1.28 velocity 0.73
+Play E4 at 14 for 1.28 velocity 0.64
+Play C4 at 15 for 0.87 velocity 0.54
+Pattern 5
+Play G3 at 2 for 1.28 velocity 0.84
+Play E4 at 2.12 for 1.28 velocity 0.71
+Play C4 at 6 for 1.28 velocity 0.66
+Play G3 at 10 for 1.28 velocity 0.74
+Play C4 at 10.12 for 1.28 velocity 0.73
+Play E4 at 14 for 1.28 velocity 0.64
+Pattern 6
+Play Bb3 at 2 for 1.28 velocity 0.84
+Play G4 at 2.12 for 1.28 velocity 0.71
+Play D4 at 6 for 1.28 velocity 0.66
+Play Bb3 at 10 for 1.28 velocity 0.74
+Play D4 at 10.12 for 1.28 velocity 0.73
+Play G4 at 14 for 1.28 velocity 0.64
+Play D4 at 15 for 0.87 velocity 0.54
+Pattern 7
+Play G3 at 2 for 1.28 velocity 0.84
+Play E4 at 2.12 for 1.28 velocity 0.71
+Play C#4 at 6 for 1.28 velocity 0.66
+Play G3 at 10 for 1.28 velocity 0.74
+Play C#4 at 10.12 for 1.28 velocity 0.73
+Play E4 at 14 for 1.28 velocity 0.64
+Pattern 8
+Play B3 at 2 for 1.28 velocity 0.84
+Play F4 at 2.12 for 1.28 velocity 0.71
+Play D4 at 6 for 1.28 velocity 0.66
+Play B3 at 10 for 1.28 velocity 0.74
+Play D4 at 10.12 for 1.28 velocity 0.73
+Play F4 at 14 for 1.28 velocity 0.64
+Play D4 at 15 for 0.87 velocity 0.54
+Pattern 9
+Play A3 at 2 for 1.28 velocity 0.84
+Play D4 at 2.12 for 1.28 velocity 0.71
+Play C4 at 6 for 1.28 velocity 0.66
+Play A3 at 10 for 1.28 velocity 0.74
+Play C4 at 10.12 for 1.28 velocity 0.73
+
+Instrument 3 notes
+Instrument order 1 2 3 4 5 6 7 8 9 10 11 12 1 13 14 15
+Pattern 1
+Play A4 at 0 for 2.65 velocity 0.87
+Play G4 at 3 for 0.82 velocity 0.69
+Play F4 at 4 for 2.98 velocity 0.79
+Play C4 at 8 for 1.64 velocity 0.87
+Play F4 at 10 for 1.25 velocity 0.69
+Play A4 at 12 for 2.12 velocity 0.79
+Pattern 2
+Play D5 at 0 for 4.7 velocity 0.87 with {"vibrato":[0.11,5.2,0.48]}
+Play C5 at 6 for 1.32 velocity 0.69
+Play A4 at 8 for 3.45 velocity 0.87
+Play F4 at 14 for 1.4 velocity 0.69
+Pattern 3
+Play G4 at 0 for 1.64 velocity 0.87
+Play F4 at 2 for 1.5 velocity 0.69
+Play D4 at 4 for 3.29 velocity 0.79
+Play Bb3 at 10 for 1.37 velocity 0.69
+Play D4 at 12 for 2.43 velocity 0.79
+Pattern 4
+Play E4 at 0 for 5.32 velocity 0.87 with {"vibrato":[0.11,5.2,0.48]}
+Play G4 at 6 for 1.36 velocity 0.69
+Play C4 at 8 for 3.45 velocity 0.87
+Pattern 5
+Play C5 at 0 for 2.57 velocity 0.87
+Play Bb4 at 3 for 0.71 velocity 0.69
+Play A4 at 4 for 2.9 velocity 0.79
+Play F4 at 8 for 1.64 velocity 0.87
+Play A4 at 10 for 1.31 velocity 0.69
+Play C5 at 12 for 2.6 velocity 0.79
+Pattern 6
+Play E5 at 0 for 4.52 velocity 0.87 with {"vibrato":[0.11,5.2,0.48]}
+Play D5 at 6 for 1.4 velocity 0.69
+Play C5 at 8 for 2.8 velocity 0.87
+Play A4 at 12 for 1.61 velocity 0.79
+Pattern 7
+Play Bb4 at 0 for 3.31 velocity 0.87
+Play G4 at 4 for 1.63 velocity 0.79
+Play D4 at 6 for 1.47 velocity 0.69
+Play F4 at 8 for 2.52 velocity 0.87
+Play A4 at 11 for 0.7 velocity 0.69
+Play G4 at 12 for 2.64 velocity 0.79
+Pattern 8
+Play E4 at 0 for 3.01 velocity 0.87
+Play C4 at 4 for 2.42 velocity 0.79
+Play G3 at 8 for 4.28 velocity 0.87 with {"vibrato":[0.11,5.2,0.48]}
+Pattern 9
+Play A3 at 2 for 1.73 velocity 0.69
+Play D4 at 4 for 3.24 velocity 0.79
+Play F4 at 8 for 2.85 velocity 0.87
+Play A4 at 12 for 1.65 velocity 0.79
+Play G4 at 14 for 1.46 velocity 0.69
+Pattern 10
+Play E4 at 0 for 2.93 velocity 0.87
+Play C#4 at 4 for 3.12 velocity 0.79
+Play A3 at 8 for 5.44 velocity 0.87 with {"vibrato":[0.11,5.2,0.48]}
+Pattern 11
+Play Bb3 at 2 for 1.6 velocity 0.69
+Play D4 at 4 for 2.76 velocity 0.79
+Play F4 at 8 for 2.85 velocity 0.87
+Play Bb4 at 12 for 1.65 velocity 0.79
+Play A4 at 14 for 1.46 velocity 0.69
+Pattern 12
+Play G4 at 0 for 2.87 velocity 0.87
+Play D4 at 4 for 2.87 velocity 0.79
+Play F4 at 8 for 3.25 velocity 0.87
+Play G4 at 12 for 2.65 velocity 0.79
+Pattern 13
+Play Bb4 at 0 for 2.62 velocity 0.87
+Play A4 at 3 for 0.76 velocity 0.69
+Play G4 at 4 for 2.93 velocity 0.79
+Play F4 at 8 for 1.63 velocity 0.87
+Play D4 at 10 for 1.43 velocity 0.69
+Play Bb3 at 12 for 2.71 velocity 0.79
+Pattern 14
+Play C4 at 0 for 2.96 velocity 0.87
+Play E4 at 4 for 1.41 velocity 0.79
+Play G4 at 6 for 1.57 velocity 0.69
+Play C5 at 8 for 2.76 velocity 0.87
+Play Bb4 at 12 for 2.55 velocity 0.79
+Pattern 15
+Play A4 at 0 for 3.4 velocity 0.87
+Play F4 at 4 for 6.1 velocity 0.79 with {"vibrato":[0.11,5.2,0.48]}
+Play C4 at 14 for 1.52 velocity 0.69
+
+Instrument 4 notes
+Instrument order 0 1 0 2 0 3 4 5 6 7 8 0 0 4 0 9
+Pattern 1
+Play A5 at 10 for 1.57 velocity 0.78
+Play F5 at 12 for 1.57 velocity 0.69
+Pattern 2
+Play E5 at 10 for 1.57 velocity 0.78
+Play G5 at 12 for 1.57 velocity 0.69
+Play C5 at 14 for 1.57 velocity 0.78
+Pattern 3
+Play E5 at 10 for 1.57 velocity 0.78
+Play C5 at 12 for 1.57 velocity 0.69
+Pattern 4
+Play G5 at 10 for 1.57 velocity 0.78
+Play D5 at 12 for 1.57 velocity 0.69
+Pattern 5
+Play G5 at 10 for 1.57 velocity 0.78
+Play E5 at 12 for 1.57 velocity 0.69
+Play C5 at 14 for 1.57 velocity 0.78
+Pattern 6
+Play D5 at 10 for 1.57 velocity 0.78
+Play A4 at 12 for 1.57 velocity 0.69
+Pattern 7
+Play E5 at 10 for 1.57 velocity 0.78
+Play C#5 at 12 for 1.57 velocity 0.69
+Play A4 at 14 for 1.57 velocity 0.78
+Pattern 8
+Play F5 at 10 for 1.57 velocity 0.78
+Play D5 at 12 for 1.57 velocity 0.69
+Pattern 9
+Play A5 at 10 for 1.57 velocity 0.78
+Play F5 at 12 for 1.57 velocity 0.69
+Play C5 at 14 for 1.57 velocity 0.78
+
+Drums "Rails and rivets"
+Pad 1 plays kick on 1/16
+Pad 2 plays snare on 1/16
+Pad 3 plays hat on 1/16
+Pad 4 plays rim on 1/16
+Drum order 1 2 1 3 1 2 1 4 5 6 5 3 1 2 3 7
+Beat 1
+Hits 1 at 0 8
+Hits 2 at 4 12
+Hits 3 at 2 6 10 14
+Hits 4 at 3 7 11
+Beat 2
+Hits 1 at 0 8
+Hits 2 at 4 12
+Hits 3 at 2 6 10 14
+Hits 4 at 3 11 15
+Hit 2 at 15 velocity 0.39
+Beat 3
+Hits 1 at 0 8
+Hits 2 at 4 12
+Hits 3 at 2 6 10 14
+Hits 4 at 3 7 13 15
+Hit 2 at 15 velocity 0.39
+Beat 4
+Hits 1 at 0 8
+Hits 2 at 4 12
+Hits 3 at 2 6 10 14
+Hits 4 at 7 11
+Hit 2 at 15 velocity 0.39
+Beat 5
+Hits 1 at 0 8
+Hits 2 at 4
+Hits 3 at 2 6 10 14
+Hits 4 at 11
+Beat 6
+Hits 1 at 0 8
+Hits 2 at 4
+Hits 3 at 2 6 10 14
+Hits 4 at 3 7
+Beat 7
+Hits 1 at 0
+Hits 2 at 4
+Hits 3 at 2 6
+Hits 4 at 3 7 14 15
+
+Kit "County rolling stock"
+Pad 1 {"name": "Piston", "level": 0.36, "pan": 0}
+Voices 1
+Add kick
+Set kick.Tune to 4
+Set kick.Decay to 133
+Set kick.Sweep to 6
+Set kick.Drive to 1.13
+Connect note.Trigger to kick.Trigger
+Connect note.Velocity to kick.Velocity
+Connect kick.Out to instrument
+Pad 2 {"name": "Steam", "level": 0.185, "pan": -0.1}
+Voices 1
+Add snare
+Set snare.Tune to 2
+Set snare.Decay to 104
+Set snare.Sweep to 1
+Set snare.Drive to 1.13
+Connect note.Trigger to snare.Trigger
+Connect note.Velocity to snare.Velocity
+Connect snare.Out to instrument
+Pad 3 {"name": "Rail", "level": 0.128, "pan": 0.29}
+Voices 1
+Add metal
+Set metal.Tune to 7
+Set metal.Decay to 54
+Set metal.Sweep to 0
+Set metal.Drive to 1.13
+Connect note.Trigger to metal.Trigger
+Connect note.Velocity to metal.Velocity
+Connect metal.Out to instrument
+Pad 4 {"name": "Rivet", "level": 0.12, "pan": -0.42}
+Voices 1
+Add metal
+Set metal.Tune to -13
+Set metal.Decay to 51
+Set metal.Sweep to 2
+Set metal.Drive to 1.13
+Connect note.Trigger to metal.Trigger
+Connect note.Velocity to metal.Velocity
+Connect metal.Out to instrument
+Kit bus "Rivets"
+Connect kit.Pair to instrument

@@ -11,7 +11,7 @@ const FIXTURE_URL = new URL("./__fixtures__/intended-run-snapshot.json", import.
 type Snapshot = Record<string, { terminalPhase: string; reports: RoundReport[] }>;
 
 /**
- * Content-version 21 behavior lock after firing/targeting repairs and exact tick advancement.
+ * Campaign behavior lock for authored formations, tower activity and wave settlement.
  * Every level's primary reference build reproduces this per-round report series.
  * Regenerate only for deliberate mechanics or content changes (`pnpm determinism:snapshot`).
  */

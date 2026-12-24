@@ -22,7 +22,7 @@ describe("tutorial task card", () => {
   it("shows the complete direct-defense mission and state-driven progress", () => {
     let game = command(createScenarioGame("claim_8_delta"), { type: "begin_level" });
     const guide = guideDefinitionFor(game);
-    if (!guide) throw new Error("Claim 8-Delta guide missing");
+    if (!guide) throw new Error("Eightpenny Well guide missing");
     const view = render(
       <TutorialTaskCard activeStep={guide.steps[0] ?? null} guide={guide} game={game} />
     );
@@ -30,7 +30,7 @@ describe("tutorial task card", () => {
     expect(screen.getByTestId("tutorial-task-card").textContent).toContain("0 / 4");
     expect(screen.getByText("Mount a Flash Chamber on a wall.")).toBeTruthy();
     expect(screen.getByText("Record pressure damage.")).toBeTruthy();
-    expect(screen.getByText("Establish route coverage")).toBeTruthy();
+    expect(screen.getByText("Cover the well approach")).toBeTruthy();
     expect(screen.getByText("Read the approach")).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: "Collapse tutorial tasks" }));
@@ -54,13 +54,13 @@ describe("tutorial task card", () => {
   it("shows the direct-defense completion copy", () => {
     const game = command(createScenarioGame("claim_8_delta"), { type: "begin_level" });
     const guide = guideDefinitionFor(game);
-    if (!guide) throw new Error("Claim 8-Delta guide missing");
+    if (!guide) throw new Error("Eightpenny Well guide missing");
 
     render(<TutorialTaskCard activeStep={null} guide={guide} game={game} />);
-    expect(screen.getByText("Lesson complete")).toBeTruthy();
-    expect(screen.getByText("Pressure defense commissioned")).toBeTruthy();
+    expect(screen.getByText("Field drill complete")).toBeTruthy();
+    expect(screen.getByText("First pressure check passed")).toBeTruthy();
     expect(
-      screen.getByText("Apply the same coverage reading to the remaining waves.")
+      screen.getByText("Fast runners come next. Cover the far end of the route with a Caustic Jet.")
     ).toBeTruthy();
   });
 

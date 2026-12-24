@@ -4,8 +4,10 @@ import type { ReactNode } from "react";
 import { levelDefinitionFor } from "../game/queries";
 import { useGameStore } from "../application/store";
 import { useGamePresentation } from "../application/presentationContext";
-import { CAMPAIGN_LEVELS } from "../presentation/defaultGame";
-import { ReportStats, roundReportStats } from "./WaveReport";
+import { Passage, TownRecord } from "./logbook/Passage";
+import { NarrativeDialogue } from "./NarrativeDialogue";
+import { CAMPAIGN_LEVELS, narrativeSiteForLevel } from "../presentation/defaultGame";
+import { ReportStats, roundReportStats, ReplayWave, WaveAdvice } from "./WaveReport";
 
 interface ProgressFrameProps {
   actionLabel: string;
@@ -16,6 +18,27 @@ interface ProgressFrameProps {
   testId: string;
   title: string;
 }
+
+const PumpStroke = () => {
+  const { narrativeCopy, translator } = useGamePresentation();
+  const game = useGameStore((state) => state.game);
+  const stroke = game.campaign.roundIndex + 1;
+  const site = narrativeSiteForLevel(game.campaign.levelId);
+  const rounds = levelDefinitionFor(game).rounds;
+  return (
+    <div className="pump-stroke" data-testid="pump-stroke">
+      <div>
+        {translator.text("narrative.ui.stroke", { stroke, total: rounds.length })}
+        <span aria-hidden="true">
+          {rounds.map((round, index) => (
+            <i key={round.id} className={index < stroke ? "lit" : ""} />
+          ))}
+        </span>
+      </div>
+      {narrativeCopy.stroke(site, stroke)}
+    </div>
+  );
+};
 
 const ProgressFrame = (props: ProgressFrameProps) => {
   const { formatters, translator } = useGamePresentation();
@@ -37,8 +60,11 @@ const ProgressFrame = (props: ProgressFrameProps) => {
           <h2 id="progress-title">{props.title}</h2>
         </div>
       </header>
+      <PumpStroke />
       <p>{props.detail}</p>
       <ReportStats entries={roundReportStats(game, translator, formatters)} />
+      <WaveAdvice game={game} />
+      <ReplayWave game={game} />
       {props.next}
       <footer>
         <button className="menu-return-button" type="button" onClick={returnToMainMenu}>
@@ -104,6 +130,44 @@ export const CampaignProgressModal = () => {
 const completedCampaignSites = (completedLevelIds: readonly string[]): number =>
   CAMPAIGN_LEVELS.filter(({ id }) => completedLevelIds.includes(id)).length;
 
+const OutcomeStats = () => {
+  const { formatters, translator } = useGamePresentation();
+  const game = useGameStore((state) => state.game);
+  return (
+    <ReportStats
+      entries={[
+        {
+          label: translator.text("ui.outcome.levels"),
+          value: `${completedCampaignSites(game.campaign.completedLevelIds)} / ${CAMPAIGN_LEVELS.length}`,
+        },
+        {
+          label: translator.text("ui.outcome.core"),
+          value: formatters.percent(game.encounter.coreIntegrity / 100, 0),
+        },
+        {
+          label: translator.text("ui.outcome.kills"),
+          value: String(game.encounter.stats.killed),
+        },
+        {
+          label: translator.text("ui.outcome.hazard"),
+          value: formatters.number(game.encounter.stats.peakHazard, 0),
+        },
+      ]}
+    />
+  );
+};
+
+const ClosingCall = () => {
+  const site = useGameStore((state) => narrativeSiteForLevel(state.game.campaign.levelId));
+  return (
+    <>
+      <NarrativeDialogue site={site} phase="debrief" />
+      <Passage site={site} />
+      <TownRecord site={site} />
+    </>
+  );
+};
+
 export const OutcomeModal = () => {
   const { formatters, levelCopy: localizedLevelCopy, translator } = useGamePresentation();
   const game = useGameStore((state) => state.game);
@@ -140,26 +204,8 @@ export const OutcomeModal = () => {
                 round: game.campaign.roundIndex + 1,
               })}
         </p>
-        <ReportStats
-          entries={[
-            {
-              label: translator.text("ui.outcome.levels"),
-              value: `${completedCampaignSites(game.campaign.completedLevelIds)} / ${CAMPAIGN_LEVELS.length}`,
-            },
-            {
-              label: translator.text("ui.outcome.core"),
-              value: formatters.percent(game.encounter.coreIntegrity / 100, 0),
-            },
-            {
-              label: translator.text("ui.outcome.kills"),
-              value: String(game.encounter.stats.killed),
-            },
-            {
-              label: translator.text("ui.outcome.hazard"),
-              value: formatters.number(game.encounter.stats.peakHazard, 0),
-            },
-          ]}
-        />
+        <OutcomeStats />
+        {victory ? <ClosingCall /> : <WaveAdvice game={game} />}
         <div className="modal-footer-actions">
           <button className="menu-return-button" type="button" onClick={returnToMainMenu}>
             <LogOut size={15} /> {translator.text("ui.topbar.saveSlots")}

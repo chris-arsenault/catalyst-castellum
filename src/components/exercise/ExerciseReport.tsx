@@ -152,22 +152,63 @@ const DeviceReport = ({
             </li>
           ))}
       </ul>
+      <CatalystOutcomes catalyst={catalyst} />
       {catalyst.accounting.accepted > 0 && <ChargeReport catalyst={catalyst} />}
-      {Object.keys(catalyst.fieldByDevice).length > 0 && (
+    </>
+  );
+};
+
+const CatalystOutcomes = ({ catalyst }: { catalyst: CatalystReport }) => {
+  const { encounter, presentation } = useEncounterControls();
+  const { towers, translator, formatters } = presentation;
+  const sources = Object.entries(catalyst.sources);
+  const discharges = sources.filter(
+    ([, source]) => towers.device(source.chassisId)?.kind === "discharge"
+  );
+  const fields = sources.filter(([, source]) => towers.device(source.chassisId)?.kind === "field");
+  const fieldAdvice = (id: string) => {
+    if (!catalyst.fieldByDevice[id]?.servicedEnemySeconds)
+      return translator.text(
+        catalyst.accounting.accepted > 0 ? "catalyst.fieldIdle" : "catalyst.fieldEmpty"
+      );
+    const tower = encounter.towers[id];
+    if (!tower) return translator.text("catalyst.fieldGone");
+    const plan = towers.catalystPlan(encounter, tower, null);
+    return translator.text(plan?.speedsUpMost ? "catalyst.fieldRisk" : "catalyst.fieldWorked");
+  };
+  return (
+    <>
+      {discharges.length > 0 && (
+        <>
+          <h3>{translator.text("catalyst.discharge")}</h3>
+          <ul>
+            {discharges.map(([id]) => {
+              const result = catalyst.damageByDevice[id];
+              return (
+                <li key={id}>
+                  {sourceLabel(catalyst, id, presentation)} ·{" "}
+                  {result
+                    ? translator.text("catalyst.dischargeOutput", {
+                        damage: formatters.number(result.actual),
+                        kills: result.kills,
+                      })
+                    : translator.text("catalyst.dischargeIdle")}
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      )}
+      {fields.length > 0 && (
         <>
           <h3>{translator.text("catalyst.fieldExposure")}</h3>
           <ul>
-            {Object.entries(catalyst.fieldByDevice).map(([id, result]) => (
+            {fields.map(([id]) => (
               <li key={id}>
-                {label(id)}:{" "}
-                {translator.text("catalyst.fieldStats", {
-                  active: formatters.number(result.activeSeconds, 1),
-                  serviced: formatters.number(result.servicedEnemySeconds, 1),
-                })}
+                {sourceLabel(catalyst, id, presentation)} · {fieldAdvice(id)}
               </li>
             ))}
           </ul>
-          <p>{translator.text("catalyst.fieldExposureDetail")}</p>
         </>
       )}
     </>

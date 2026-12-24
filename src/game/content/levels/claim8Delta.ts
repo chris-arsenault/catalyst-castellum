@@ -15,6 +15,7 @@ export const CLAIM_8_DELTA_LEVEL: LevelDefinition = {
   enemyLevel: 20,
   focusRoomId: "switchyard",
   featuredReactionIds: [],
+  waveMatter: [15, 15, 15, 15, 15],
   startingMatter: 82,
   startingCoreIntegrity: 100,
   assaultTheme: "standard",

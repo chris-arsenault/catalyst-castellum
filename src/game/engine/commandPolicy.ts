@@ -1,6 +1,7 @@
 import type { GameDefinition } from "../definitionTypes";
 import type { CommandDecision, CommandRejectionCode, GameCommand, GameState } from "../types";
 import { nextLevelIdFor } from "./campaign";
+import { towerRoomId } from "./towerPlacement";
 import { phaseAllowsCommand } from "./phaseModel";
 import { graftParentJoint, plannedGraft } from "../world/graft";
 import {
@@ -61,6 +62,12 @@ const graftedRoomIsClear = (
 ): boolean => {
   const room = state.encounter.process.rooms[roomId];
   if (!room) return false;
+  if (
+    Object.values(state.encounter.towers).some(
+      (tower) => towerRoomId(state.encounter, tower) === roomId
+    )
+  )
+    return false;
   const hasEquipment = Object.values(room.equipment).some((instance) => instance !== null);
   const nonAmbientGas = (Object.keys(room.gas.lower) as (keyof typeof room.gas.lower)[])
     .filter((species) => (gameDefinition.ambientGas[species] ?? 0) <= 0)
@@ -132,8 +139,9 @@ export const evaluateCommand = (
       return evaluateHullPortalConfiguration(state, command, definition);
     case "begin_level":
     case "continue_round":
-    case "retry_level":
       return allow();
+    case "retry_level":
+      return state.campaign.operationCheckpoint ? allow() : reject("invalid_phase");
     case "start_next_level":
     case "dock_at_site":
       return nextLevelIdFor(state.campaign.levelId, definition)

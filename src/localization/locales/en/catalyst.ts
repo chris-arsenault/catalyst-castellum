@@ -18,7 +18,8 @@ export const CATALYST_MESSAGES = {
   "catalyst.trait.flintjack": "Fast runner. Cover the exit with rapid fire.",
   "catalyst.trait.clatter": "Climbs at double speed. Aim along the landing.",
   "catalyst.trait.splitback": "Resists heat and speeds up after shedding its shell. Use pressure.",
-  "catalyst.trait.shear_jelly": "Flies along the dashed route. Takes extra pressure damage.",
+  "catalyst.trait.shear_jelly":
+    "Flies along the dashed route. Takes extra pressure damage and gains half charge.",
   "catalyst.trait.other": "Check its route before launch.",
   "catalyst.runScore": "{kills} kills · {breaches} breaches across all five waves",
   "catalyst.perfect": "Flawless defense",
@@ -37,9 +38,20 @@ export const CATALYST_MESSAGES = {
   "catalyst.field": "Field projector",
   "catalyst.discharge": "Discharge catalyst",
   "catalyst.weaponRule": "Instant pressure hit on one target.",
-  "catalyst.inductionRule": "Fire pressure rounds that charge survivors.",
-  "catalyst.fieldRule": "Attract or repel charged enemies along their route.",
-  "catalyst.dischargeRule": "Chain charged targets. Pair with induction.",
+  "catalyst.inductionRule": "+{amount} charge per hit. Fire before discharge or a field.",
+  "catalyst.fieldRule":
+    "Needs induction. Pull or push within {radius} cells. Amber speeds enemies up.",
+  "catalyst.dischargeRule":
+    "Needs induction. Trigger at {seed} charge. Chain up to {cap} targets at {link}+ each.",
+  "catalyst.overlap": "{count} shared route cells · gold marks overlap",
+  "catalyst.thinOverlap": "One shared cell. Move induction earlier for more charging time.",
+  "catalyst.addPartner": "Add discharge farther along this route.",
+  "catalyst.addInduction": "Needs induction fire earlier on this route.",
+  "catalyst.wrongOrder": "Charge first. Move induction earlier on this route.",
+  "catalyst.decayRisk": "Move the devices closer so charge lasts to the next one.",
+  "catalyst.direction": "{mode} · slower segments (blue) {slow} · faster (amber) {fast}",
+  "catalyst.attractEffect": "Attract speeds up approaching enemies and slows them as they leave.",
+  "catalyst.repelEffect": "Repel slows approaching enemies and speeds them up as they leave.",
   "catalyst.charge": "Charge {amount} / {capacity}",
   "catalyst.chargePerHit": "Charge input per hit: {amount}",
   "catalyst.dischargeStats":
@@ -51,15 +63,14 @@ export const CATALYST_MESSAGES = {
   "catalyst.repel": "Repel",
   "catalyst.activating": "Activates in {seconds} s",
   "catalyst.active": "Field active",
-  "catalyst.serviced": "Servicing {count} / {capacity} targets",
-  "catalyst.acceleration":
-    "Faint arrows preview full-charge travel. Bright arrows show serviced targets; longer arrows mean faster travel.",
+  "catalyst.serviced": "Affecting {count} / {capacity} charged targets",
+  "catalyst.acceleration": "Faint arrows preview full charge. Bright arrows show current speed.",
   "catalyst.acquiring_charge": "Acquiring charge",
   "catalyst.awaiting_target": "Awaiting a target",
   "catalyst.recharging": "Recharging · {seconds} s",
   "catalyst.ready": "Discharge ready",
   "catalyst.chain": "Chain {count} / {capacity} targets",
-  "catalyst.thresholds": "Seed {seed} · link {secondary} charge",
+  "catalyst.thresholds": "Trigger at {seed} charge · link at {secondary}",
   "catalyst.blockedLinks": "Blocked links: {count}",
   "catalyst.radius": "Radius {radius} cells",
   "catalyst.input": "Charge accepted",
@@ -68,15 +79,22 @@ export const CATALYST_MESSAGES = {
   "catalyst.lost": "Charge lost with targets",
   "catalyst.damage": "Discharge damage",
   "catalyst.assists": "Inducer contribution",
-  "catalyst.accounting": "Wave charge accounting",
+  "catalyst.dischargeIdle":
+    "Idle. Place discharge where enemies have taken several induction hits.",
+  "catalyst.dischargeOutput": "{damage} discharge damage · {kills} kills",
+  "catalyst.accounting": "Charge and discharge",
   "catalyst.directOutput": "Direct weapon output",
   "catalyst.installation": "{name} {number}",
   "catalyst.device": "Device",
   "catalyst.directStats": "{damage} damage · {shots} shots · {kills} kills",
-  "catalyst.fieldExposure": "Field exposure",
-  "catalyst.fieldStats": "{active} s active · {serviced} target-seconds serviced",
-  "catalyst.fieldExposureDetail":
-    "Each second contributes one target-second for every enemy serviced by the field.",
+  "catalyst.fieldExposure": "Field performance",
+  "catalyst.fieldIdle": "Idle. Aim induction at the route before it enters the field.",
+  "catalyst.fieldEmpty": "Idle. Add induction to charge enemies before they enter.",
+  "catalyst.fieldWorked":
+    "Reached charged enemies. Check the blue arrows for slower travel under fire.",
+  "catalyst.fieldRisk":
+    "Reached charged enemies. Most nearby segments speed them up in this mode. Reverse the field to slow that stretch.",
+  "catalyst.fieldGone": "Reached charged enemies before removal.",
   "catalyst.routes": "Breaches by route",
   "catalyst.routeBreaches": "{route}: {count}",
   "catalyst.clearRoutes": "All routes held",
@@ -107,9 +125,9 @@ export const CATALYST_MESSAGES = {
   "catalyst.guide.0":
     "Pick a weapon, then a green mount along the orange route. Blue squares mark targets in reach. Select a mounted weapon to specialize it.",
   "catalyst.guide.1":
-    "Packs bunch up as the runners catch them. Overlap induction and discharge to chain hits, or sweep the pack with heat.",
+    "Aim induction along a lane and place discharge near its far end. Gold cells show shared reach. Two quick hits charge a ground target enough to trigger discharge.",
   "catalyst.guide.2":
-    "Two routes converge. A field pulls charged targets toward it or pushes them away. Check the arrows before switching modes.",
+    "Fields need induction. Blue arrows slow charged enemies. Amber arrows speed them toward the Core. Switch Attract and Repel to reverse the effect.",
   "catalyst.guide.3":
     "Flyers take the dashed route. Splitbacks shrug off heat. Check both approaches and set target priorities.",
   "catalyst.guide.4": "Choose your defense for the final mixed wave.",

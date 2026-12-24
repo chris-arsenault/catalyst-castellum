@@ -173,7 +173,7 @@ export interface WorldCatalogs {
 }
 
 export interface GameState {
-  version: 30;
+  version: 32;
   pack: { id: string; contentVersion: number };
   phase: GamePhase;
   campaign: CampaignProgress;

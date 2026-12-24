@@ -51,7 +51,8 @@ export const PELL_CUT_LEVEL: LevelDefinition = {
   enemyLevel: 27,
   focusRoomId: "furnace",
   featuredReactionIds: ["hydrogen_fluoride_electrolysis", "chlor_alkali_electrolysis"],
-  startingMatter: 420,
+  waveMatter: [20, 20, 20, 20, 12],
+  startingMatter: 350,
   startingCoreIntegrity: 100,
   assaultTheme: "boss",
   supplies: actTwoSupplies(
@@ -97,31 +98,32 @@ export const PELL_CUT_LEVEL: LevelDefinition = {
     {
       id: "array_three",
       wave: wave(
-        on("array_one", enemySequence(6, "splitback", 0.5, 2.8, -5)),
-        on("array_two", enemySequence(6, "redlung", 1, 2.9, -5)),
-        on("array_three", enemySequence(6, "shear_jelly", 1.5, 2.5, -5))
+        on("array_one", enemySequence(6, "splitback", 0.5, 2.8, -4)),
+        on("array_two", enemySequence(6, "redlung", 1, 2.9, -4)),
+        on("array_three", enemySequence(6, "shear_jelly", 1.5, 2.5, -4))
       ),
       availability: AVAILABLE,
     },
     {
       id: "array_four",
       wave: wave(
-        on("array_one", enemySequence(8, "flintjack", 0.5, 1.6, -4)),
-        on("array_two", enemySequence(7, "clatter", 1, 1.8, -4)),
-        on("array_three", enemySequence(6, "splitback", 1.5, 2.4, -5)),
-        on("array_four", enemySequence(5, "glowbag", 2, 2.6, -5))
+        on("array_one", enemySequence(8, "flintjack", 0.5, 1.6, -2)),
+        on("array_two", enemySequence(7, "clatter", 1, 1.8, -2)),
+        on("array_three", enemySequence(6, "splitback", 1.5, 2.4, -3)),
+        on("array_four", enemySequence(5, "glowbag", 5, 1.5, -3))
       ),
       availability: AVAILABLE,
     },
     {
       id: "synchronized_cut",
+      // The long approaches lead. The reservoir flyers cut in as the field reaches the join.
       wave: wave(
-        on("array_one", enemySequence(9, "splitback", 0.5, 2, -4)),
-        on("array_two", enemySequence(8, "clatter", 1, 1.7, -4)),
-        on("array_three", enemySequence(7, "redlung", 1.5, 2.3, -4)),
-        on("array_four", enemySequence(7, "shear_jelly", 2, 2.1, -4)),
-        on("array_four", enemySequence(5, "glowbag", 2.5, 2.5, -4)),
-        on("array_three", enemySequence(1, "anchor", 4, 5, -5))
+        on("array_one", enemySequence(9, "splitback", 0.5, 1.2, -1)),
+        on("array_two", enemySequence(8, "clatter", 3, 0.7, -1)),
+        on("array_three", enemySequence(7, "redlung", 6, 1, -1)),
+        on("array_three", enemySequence(1, "anchor", 6, 1, -2)),
+        on("array_four", enemySequence(7, "shear_jelly", 9, 1, -1)),
+        on("array_four", enemySequence(5, "glowbag", 9, 1, -1))
       ),
       availability: AVAILABLE,
     },

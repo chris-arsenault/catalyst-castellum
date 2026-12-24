@@ -31,6 +31,7 @@ export const MODULE_TEMPLATES: Record<string, ModuleTemplate> = {
     ],
     joint: standardJoint,
     graftCost: 88,
+    service: "salvage",
   },
   process_chamber: {
     id: "process_chamber",
@@ -49,6 +50,7 @@ export const MODULE_TEMPLATES: Record<string, ModuleTemplate> = {
     ],
     joint: standardJoint,
     graftCost: 104,
+    service: "calibration",
   },
   reservoir_stack: {
     id: "reservoir_stack",
@@ -67,5 +69,6 @@ export const MODULE_TEMPLATES: Record<string, ModuleTemplate> = {
     ],
     joint: { ...standardJoint, liquidMode: "drain", liquidConductance: 0.35 },
     graftCost: 120,
+    service: "repair",
   },
 };

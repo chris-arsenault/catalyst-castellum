@@ -77,8 +77,15 @@ export const drawFieldArrows = (
       x: arrow.origin.x + arrow.tangent.x * length,
       elevation: arrow.origin.elevation + arrow.tangent.elevation * length,
     });
-    const color = arrow.multiplier > 1 ? 0xf8bc6c : 0x8dc9ff;
-    g.circle(start.x, start.y, 5).stroke({ color, width: 1.5, alpha });
+    const nonBoost = arrow.multiplier < 1 ? 0x67bdff : 0xcecdc1;
+    const color = arrow.multiplier > 1 ? 0xffb02f : nonBoost;
+    // Separate the speed cue from the orange route and gold shared cells.
+    g.moveTo(start.x, start.y)
+      .lineTo(end.x, end.y)
+      .stroke({ color: 0x091715, width: 7, alpha, cap: "round" });
+    g.circle(start.x, start.y, 5)
+      .fill({ color: 0x091715, alpha })
+      .stroke({ color, width: 1.5, alpha });
     g.moveTo(start.x, start.y).lineTo(end.x, end.y).stroke({ color, width: 2.5, alpha });
     const angle = Math.atan2(end.y - start.y, end.x - start.x);
     g.moveTo(end.x - 6 * Math.cos(angle - 0.55), end.y - 6 * Math.sin(angle - 0.55))

@@ -1,3 +1,4 @@
+import { resetTowerReports } from "../encounter/reports";
 import { harkerCatalystCombat, harkerCatalystExercise } from "../content/exercises/harkerCatalyst";
 import { suspendCatalystField } from "../encounter/catalystDevices";
 import { cloneEncounter } from "../encounter/clone";
@@ -87,18 +88,8 @@ const nextWave = (source: ExerciseState): ExerciseState => {
     const device = encounter.catalyst?.devices[tower.id];
     if (device?.kind === "discharge") device.readyAt = encounter.elapsed;
     if (device?.kind === "field") suspendCatalystField(encounter, tower.id, context);
-    tower.damageDealt = 0;
-    tower.kills = 0;
-    tower.shots = 0;
-    tower.currentTargetIds = [];
-    tower.telemetry = {
-      engagedSeconds: 0,
-      targetsServiced: 0,
-      overkillDamage: 0,
-      controlApplications: 0,
-      downtime: { noTarget: 0, cooldown: 0, supply: 0 },
-    };
   }
+  resetTowerReports(encounter);
   resetWaveAccounting(encounter);
   state.checkpoint = null;
   return state;

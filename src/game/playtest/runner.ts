@@ -180,6 +180,9 @@ const finishResult = (
     (total, report) => total + report.matterHarvested,
     0
   );
+  // A defeated wave reports its kills, but its pending reward never reached the wallet.
+  const settledMatter =
+    matterHarvested - (state.encounter.result ? state.encounter.pendingMatter : 0);
   const startingMatter = runtime.definition.levels[state.campaign.levelId].startingMatter;
   return {
     levelId: state.campaign.levelId,
@@ -202,7 +205,7 @@ const finishResult = (
     damageBySource,
     killsBySource,
     damageByChannel,
-    matterSpent: startingMatter + matterHarvested - state.encounter.matter,
+    matterSpent: startingMatter + settledMatter - state.encounter.matter,
     buildProfile,
     buildSignature,
     plannedActions: plan.rounds.reduce((total, round) => total + round.commands.length, 0),

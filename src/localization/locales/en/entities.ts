@@ -1,9 +1,10 @@
 export const ENTITY_MESSAGES = {
   "entities.rooms.generic.name": "Module {code}",
-  "entities.rooms.generic.description": "A grafted room annexed onto the castellum hull.",
-  "entities.rooms.west_intake.name": "West Breach",
+  "entities.rooms.generic.description":
+    "A permanent addition to the Castellum. Its towers travel with the crew.",
+  "entities.rooms.west_intake.name": "West Intake",
   "entities.rooms.west_intake.description":
-    "Hostiles enter through this excavated breach before following the outer spiral.",
+    "The west intake brings in the town water and anything that fits through the grate.",
   "entities.rooms.switchyard.name": "Upper Outer Bay",
   "entities.rooms.switchyard.description":
     "A high outer chamber on the hostile path with two equipment sockets.",
@@ -24,7 +25,7 @@ export const ENTITY_MESSAGES = {
     "A low inner chamber on the final Core approach with two equipment sockets.",
   "entities.rooms.core.name": "Catalyst Core",
   "entities.rooms.core.description":
-    "The central keep houses feedstock, exhaust, recovery, and the Catalyst Core the vessel defends.",
+    "The Core runs the waterworks and holds the crew’s supplies. If it fails, the pumps stop.",
 
   "entities.families.chlorine_sodium.name": "Chlorine-sodium",
   "entities.families.carbon_steam.name": "Carbon-steam",
@@ -57,14 +58,14 @@ export const ENTITY_MESSAGES = {
     "Hosts the room's stationary bed charge and runs its solid–gas duty in place.",
   "entities.equipment.catalytic_burner.name": "Catalytic burner",
   "entities.equipment.catalytic_burner.description":
-    "Oxidizes ammonia across platinum gauze inside its authored temperature window.",
+    "Oxidizes ammonia across platinum gauze within its operating temperature range.",
   "entities.equipment.absorber_column.name": "Absorber column",
   "entities.equipment.absorber_column.description":
     "Absorbs nitrogen dioxide into pooled water and delivers nitric acid to the room.",
 
   "entities.enemies.deckmouth.name": "Deckmouth",
   "entities.enemies.deckmouth.description":
-    "A steady wreck-feeder that tests whether ordinary route coverage supplies enough direct damage.",
+    "Deckmouth walks steadily. Aim down a long stretch of its route for repeated shots.",
   "entities.enemies.flintjack.name": "Flintjack",
   "entities.enemies.flintjack.description":
     "A fast deck runner that crosses long lines before a slow chemical front arrives.",
@@ -73,19 +74,19 @@ export const ENTITY_MESSAGES = {
     "An airborne drifter that stays above ground control and enters the firing arcs of upper-layer defenses.",
   "entities.enemies.splitback.name": "Splitback",
   "entities.enemies.splitback.description":
-    "A mineral coat absorbs the first exposure, then breaks away and releases a faster climbing body.",
+    "Its coat resists heat. Set an Acid Pot to Armored and cover the climb where the exposed runner speeds up.",
   "entities.enemies.redlung.name": "Redlung",
   "entities.enemies.redlung.description":
-    "Folded breathing chambers resist heat-coded attacks, while corrosion and pressure reach its soft seams.",
+    "Folded chambers absorb pressure. Aim Caustic Jets at the soft seams.",
   "entities.enemies.clatter.name": "Clatter",
   "entities.enemies.clatter.description":
-    "Hooked limbs turn ladders into fast lanes; its ground gait remains deliberate.",
+    "Clatter rushes up ladders. Aim across the landing where it slows down.",
   "entities.enemies.anchor.name": "Anchor",
   "entities.enemies.anchor.description":
-    "A resonant organ shares a rechargeable protective field with every other hostile in its room.",
+    "Its field shields nearby attackers in the same room. Set a Marker to Support and aim Flash Chambers across its path.",
   "entities.enemies.glowbag.name": "Glowbag",
   "entities.enemies.glowbag.description":
-    "A buoyant crop vents its carried hydrogen reserve into the occupied gas layer.",
+    "This flyer vents hydrogen and shrugs off corrosion. Cover its flight path with a Wash Head or Flash Chamber.",
 
   "entities.species.oxygen.name": "Oxygen",
   "entities.species.nitrogen.name": "Nitrogen",

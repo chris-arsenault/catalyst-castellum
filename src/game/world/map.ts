@@ -49,6 +49,7 @@ export interface GraftSlot {
 }
 
 export interface MapRoom {
+  graftService?: import("./graftServices").GraftService;
   id: RoomId;
   /** Short display code (e.g. "R-02"); grafted rooms mint theirs from the module. */
   code: string;

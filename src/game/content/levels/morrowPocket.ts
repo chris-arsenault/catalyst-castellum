@@ -46,6 +46,7 @@ export const MORROW_POCKET_LEVEL: LevelDefinition = {
   enemyLevel: 23,
   focusRoomId: "gallery",
   featuredReactionIds: [],
+  waveMatter: [36, 34, 32, 30, 10],
   startingMatter: 192,
   startingCoreIntegrity: 100,
   assaultTheme: "boss",

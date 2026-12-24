@@ -14,11 +14,6 @@ const labelAccent = (map: WorldMap, roomId: RoomId): number => {
   return 0x54a891;
 };
 
-const labelTextColor = (map: WorldMap, roomId: RoomId, selected: boolean): string => {
-  if (selected) return "#f4f5d1";
-  return `#${labelAccent(map, roomId).toString(16).padStart(6, "0")}`;
-};
-
 const drawLabels = (
   graphics: Graphics,
   map: WorldMap,
@@ -41,11 +36,11 @@ const drawLabels = (
         label.left,
         label.top + label.height,
       ])
-      .fill({ color: 0x060c0a, alpha: label.selected ? 0.95 : 0.88 })
+      .fill({ color: 0x0e3034, alpha: label.selected ? 1 : 0.97 })
       .stroke({
         color: label.selected ? 0xedfaa5 : accent,
         width: label.selected ? 1.5 : 1,
-        alpha: label.selected ? 0.96 : 0.7,
+        alpha: label.selected ? 1 : 0.9,
       });
     graphics
       .rect(label.left, label.top + 3, label.selected ? 4 : 2, label.height - 6)
@@ -82,8 +77,8 @@ export const MapLabelLayer = ({
           style={{
             fontFamily: "IBM Plex Sans, ui-sans-serif, sans-serif",
             fontSize: label.fontSize,
-            fontWeight: label.selected ? "600" : "500",
-            fill: labelTextColor(game.encounter.map, label.roomId, label.selected),
+            fontWeight: "700",
+            fill: label.selected ? "#edff98" : "#fff0c9",
             letterSpacing: 0.1,
           }}
         />

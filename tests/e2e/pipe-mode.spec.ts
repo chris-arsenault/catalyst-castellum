@@ -1,3 +1,4 @@
+import { loadScenario } from "./scenarioSave";
 import { expect, test, type Page } from "@playwright/test";
 import { createScenarioGame } from "../../src/game/simulation";
 import { facilityModelForMap } from "../../src/game/world/derivedModel";
@@ -27,10 +28,7 @@ const roomClientPoint = async (page: Page, roomId: RoomId) => {
 };
 
 const startProcessSite = async (page: Page): Promise<void> => {
-  await page.goto("/");
-  await page.getByTestId("debug-guidance").uncheck();
-  await page.getByTestId("debug-start-level").selectOption("junction_l6");
-  await page.getByTestId("debug-start-game").click();
+  await loadScenario(page, "junction_l6");
   await page.getByTestId("enter-control-room").click();
   await expect(page.getByTestId("game-map")).toBeVisible();
 };
@@ -40,9 +38,15 @@ const dragRoomConnection = async (
   fromRoomId: RoomId,
   toRoomId: RoomId
 ): Promise<void> => {
-  const from = await roomClientPoint(page, fromRoomId);
+  // The pipe board can open before Pixi has registered the rooms for pointer events.
+  await expect
+    .poll(async () => {
+      const from = await roomClientPoint(page, fromRoomId);
+      await page.mouse.move(from.x, from.y);
+      return page.locator("canvas").evaluate((canvas) => canvas.style.cursor);
+    })
+    .toBe("crosshair");
   const to = await roomClientPoint(page, toRoomId);
-  await page.mouse.move(from.x, from.y);
   await page.mouse.down();
   await page.mouse.move(to.x, to.y, { steps: 8 });
   await page.mouse.up();

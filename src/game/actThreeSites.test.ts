@@ -106,14 +106,21 @@ describe("Act III defense authoring", () => {
     }
   });
 
-  it("ends every site with a supported all-archetype multi-route formation", () => {
+  it("ends each site with a supported multi-route formation and concentrates Station 14 on air defense", () => {
     for (const levelId of ACT_THREE_LEVEL_IDS) {
       const finalWave = LEVEL_DEFINITIONS[levelId].rounds.at(-1)?.wave ?? [];
       expect(
         finalWave.some(({ type }) => type === "anchor"),
         levelId
       ).toBe(true);
-      expect(new Set(finalWave.map(({ type }) => type)).size, levelId).toBe(8);
+      if (levelId === "station_14") {
+        const air = finalWave.filter(({ routeId }) => routeId === "council_high");
+        expect(air.filter(({ type }) => type === "glowbag")).toHaveLength(8);
+        expect(air.filter(({ type }) => type === "shear_jelly")).toHaveLength(7);
+        expect(new Set(finalWave.map(({ type }) => type)).size).toBe(6);
+      } else {
+        expect(new Set(finalWave.map(({ type }) => type)).size, levelId).toBe(8);
+      }
       expect(new Set(finalWave.map(({ routeId }) => routeId)).size, levelId).toBeGreaterThan(1);
     }
   });

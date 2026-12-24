@@ -1,3 +1,11 @@
+import { departure } from "../game/queries";
+import {
+  CALIBRATION_PERCENT,
+  DOCK_REPAIR,
+  SALVAGE_POINTS,
+  hasGraftService,
+} from "../game/world/graftServices";
+import type { Translator } from "../localization/translator";
 import type { GraftPreview, GraftPreviewOption } from "../application/storeTypes";
 import type { EnemyPathStep, FacilityPortalState, GameState, RoomId } from "../game/types";
 import { evaluateCommand, findEnemyPathOnMap } from "../game/simulation";
@@ -31,6 +39,40 @@ const graftOption = (
     buildable: decision.allowed,
     reason: decision.allowed ? null : (decision.code ?? null),
   };
+};
+
+const serviceAmounts = {
+  repair: DOCK_REPAIR,
+  calibration: CALIBRATION_PERCENT,
+  salvage: SALVAGE_POINTS,
+};
+
+export const graftServiceCopy = (
+  game: GameState,
+  option: GraftPreviewOption,
+  translator: Translator
+) => {
+  const { service } = PACK.modules[option.moduleId]!;
+  const detail = hasGraftService(game.encounter.map, service)
+    ? translator.text("ui.graft.service.active")
+    : translator.text(`ui.graft.service.${service}`, { amount: serviceAmounts[service] });
+  if (!option.buildable) return { detail, projected: null };
+  const launch = departure(game, PACK, { service, cost: option.cost });
+  return {
+    detail,
+    projected: translator.text("ui.graft.departure", {
+      matter: launch.matter,
+      core: launch.coreIntegrity,
+    }),
+  };
+};
+
+export const departureCopy = (game: GameState, translator: Translator) => {
+  const { matter, coreIntegrity, recovered, reserve } = departure(game, PACK);
+  const summary = translator.text("ui.graft.summary", { recovered, matter, core: coreIntegrity });
+  return reserve > 0
+    ? [summary, translator.text("ui.graft.reserve", { reserve })].join(" ")
+    : summary;
 };
 
 export const planGraftPreview = (

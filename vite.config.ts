@@ -1,22 +1,46 @@
+import { copyFileSync, globSync, mkdirSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
-import { DEV_SERVER } from "./tooling/devServer";
+
+const server = { host: "0.0.0.0", port: 26007, strictPort: true };
 
 export default defineConfig({
-  plugins: [react()],
+  base: "./",
+  build: { copyPublicDir: false },
+  plugins: [
+    react(),
+    {
+      name: "castellum-public-assets",
+      apply: "build",
+      writeBundle({ dir }) {
+        if (!dir) throw new Error("Missing site output directory");
+        // Keep the original art, alternate menu stems and working files out of the site.
+        const assets = globSync(
+          [
+            "manifest.webmanifest",
+            "works/*.{webp,woff2,svg}",
+            "works/*-LICENSE.txt",
+            "sprites/**/*.png",
+            "audio/**/*.ogg",
+          ],
+          { cwd: "public", exclude: ["audio/menu/{pulse1,pulse2,triangle}.ogg"] }
+        );
+        for (const asset of assets) {
+          const target = join(dir, asset);
+          mkdirSync(dirname(target), { recursive: true });
+          copyFileSync(join("public", asset), target);
+        }
+      },
+    },
+  ],
   server: {
-    host: DEV_SERVER.host,
-    port: DEV_SERVER.port,
-    strictPort: true,
+    ...server,
     watch: {
       ignored: ["**/playwright-report/**", "**/test-results/**"],
     },
   },
-  preview: {
-    host: DEV_SERVER.host,
-    port: DEV_SERVER.port,
-    strictPort: true,
-  },
+  preview: server,
   test: {
     environment: "node",
     include: ["src/**/*.test.{ts,tsx}", "tooling/**/*.test.ts"],

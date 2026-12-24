@@ -109,6 +109,7 @@ export const createUiActions = (
   dependencies: GameStoreDependencies
 ): Pick<
   UiSlice,
+  | "focusRoute"
   | "selectRoom"
   | "setShowHelp"
   | "openManual"
@@ -129,6 +130,7 @@ export const createUiActions = (
   | "setMovingTower"
   | "showNotice"
 > => ({
+  focusRoute: (focusedRouteId) => set({ focusedRouteId }),
   selectRoom: (selectedRoomId) => set({ selectedRoomId, notice: null }),
   setPipeMode: (pipeMode) =>
     set({

@@ -49,6 +49,8 @@ export interface EncounterDefinition {
   readonly map: WorldMap;
   readonly wave: readonly EncounterSpawn[];
   readonly availability: ScenarioAvailability;
+  /** A contracted wave splits this pool across kills. Other encounters pay individual bounties. */
+  readonly waveMatter?: number;
   readonly maximumTicks: number;
   readonly startingMatter: number;
   readonly startingCoreIntegrity: number;

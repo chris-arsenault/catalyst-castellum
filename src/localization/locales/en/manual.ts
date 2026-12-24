@@ -5,25 +5,24 @@ export const MANUAL_MESSAGES = {
   "manual.categories.process": "Process plant",
   "manual.equipment.gas_agitator.designation": "GA-series chamber recirculator",
   "manual.equipment.gas_agitator.flavor":
-    "Old watch crews called it the Lung. Its opposed rotors keep a chamber’s two atmospheres arguing until both tell the same story.",
-  "manual.equipment.gas_agitator.note.1":
-    "Exchanges material between the upper and lower gas layers every simulation tick.",
+    "The upper and lower gauges used to disagree for hours. The Board bought a fan and cancelled the afternoon meeting.",
+  "manual.equipment.gas_agitator.note.1": "Circulates gas between the upper and lower layers.",
   "manual.equipment.gas_agitator.note.2":
     "Enables OX-1 ignition and reduces the combustible batch required for each flash.",
   "manual.equipment.gas_agitator.note.3":
-    "Multiplies eligible gas-reaction kinetics, including CL-2 hydrogen–chlorine recombination.",
+    "Speeds up gas reactions, including CL-2 hydrogen–chlorine recombination.",
   "manual.equipment.wet_contactor.designation": "WC-series packed contact tower",
   "manual.equipment.wet_contactor.flavor":
-    "The tower carries the scratches of three abandoned commissioning crews. The fourth crew learned to respect the sump sight glass.",
+    "The tide marks on the sump glass record three floods and one very optimistic pencil line.",
   "manual.equipment.wet_contactor.note.1":
     "Creates active gas–liquid contact in the lower chamber layer.",
   "manual.equipment.wet_contactor.note.2":
-    "Multiplies absorption, neutralization, hypochlorite formation, and chlorine-release kinetics.",
+    "Speeds up absorption, neutralization, hypochlorite formation and chlorine release.",
   "manual.equipment.wet_contactor.note.3":
-    "Liquid inventory supplies the mixing factor, and every reaction requires its reactants and headroom.",
+    "The liquid level affects mixing. Check incoming supplies and room for products.",
   "manual.equipment.thermal_coil.designation": "TC-series resistance furnace",
   "manual.equipment.thermal_coil.flavor":
-    "The coil’s ceramic crowns came from the first Castellum switchgear. Their makers expected a century of darkness and built accordingly.",
+    "The first ceramic crowns came from the county kiln. Each still bears the stamp for a six-inch drain.",
   "manual.equipment.thermal_coil.note.1":
     "Raises the room body and both gas layers toward the installed grade’s rated temperature.",
   "manual.equipment.thermal_coil.note.2":
@@ -32,13 +31,13 @@ export const MANUAL_MESSAGES = {
     "Hot gas also increases thermal exposure and can vaporize retained water above the boiling range.",
   "manual.equipment.membrane_cell.designation": "MC-series divided electrolyzer",
   "manual.equipment.membrane_cell.flavor":
-    "Three colored lamps are the cell keeper’s entire creed: green for the anode, amber for the cathode, violet for the liquor line.",
+    "The three outlet lamps are green, amber and violet. The labels are large enough to read through a steamed-up visor.",
   "manual.equipment.membrane_cell.note.1":
     "Consumes water and sodium chloride together through CL-1 cell current.",
   "manual.equipment.membrane_cell.note.2":
-    "Produces chlorine, hydrogen, and sodium hydroxide into three equipment-owned outlet buffers.",
+    "Collects chlorine, hydrogen and sodium hydroxide in three separate outlets.",
   "manual.equipment.membrane_cell.note.3":
-    "The smallest reactant supply or outlet headroom sets the entire cell rate; uneven gas headers can cross-leak.",
+    "A full outlet slows the whole cell. Uneven gas pressure can force a leak across the separator.",
   "manual.equipment.fluorine_cell.designation": "FC-series anhydrous recovery cell",
   "manual.equipment.fluorine_cell.flavor":
     "Its two sight glasses face opposite aisles, giving each product header a dedicated operator station.",
@@ -50,34 +49,33 @@ export const MANUAL_MESSAGES = {
     "Draws more power and occupies more room volume than the chlor-alkali membrane cell at every grade.",
   "manual.equipment.catalytic_reactor.designation": "CR-series catalytic converter",
   "manual.equipment.catalytic_reactor.flavor":
-    "A jacketed pressure shell built around whichever catalyst charge the crew trusts this week.",
-  "manual.equipment.catalytic_reactor.note.1":
-    "Loads one stationary catalyst charge; the charge selects the duty shown on the spec plate.",
+    "A fitter can tell which catalyst is inside by reading the plate. An auditor prefers to weigh the whole thing.",
+  "manual.equipment.catalytic_reactor.note.1": "The loaded catalyst selects the duty on the plate.",
   "manual.equipment.catalytic_reactor.note.2":
     "Runs its duty at rated grade while feed gases and the activation window hold.",
   "manual.equipment.catalytic_reactor.note.3":
-    "Conversion holds at the grade's process rating; the readout names the limiting feed.",
+    "The grade sets the maximum rate. The gauge names the supply holding it back.",
   "manual.equipment.packed_bed.designation": "PB-series fixed bed shell",
   "manual.equipment.packed_bed.flavor":
     "A steel gallery of trays that turns a room-bound solid into a working surface.",
   "manual.equipment.packed_bed.note.1":
     "Hosts the room's stationary charge — carbon, iron oxide, nickel, or uranyl fluoride.",
   "manual.equipment.packed_bed.note.2":
-    "Feed gases react across the loaded bed, and the bed's state persists between rounds.",
+    "Gas flows across the loaded bed. Its contents carry over between waves.",
   "manual.equipment.packed_bed.note.3":
     "Bed inventory rises and falls with duty direction and shows on the room readout.",
   "manual.equipment.catalytic_burner.designation": "CB-series gauze burner",
   "manual.equipment.catalytic_burner.flavor":
-    "Platinum gauze glowing at the throat of a refractory cone.",
+    "The platinum gauze is the smallest item in the fittings book and the one the cashier counts twice.",
   "manual.equipment.catalytic_burner.note.1":
-    "Burns ammonia across platinum gauze inside its authored temperature window.",
+    "Burns ammonia across platinum gauze within the rated temperature range.",
   "manual.equipment.catalytic_burner.note.2":
     "Runs the reduction duty when ammonia meets nitric oxide in the feed.",
   "manual.equipment.catalytic_burner.note.3":
-    "Cold operation diverts output to nitrous oxide; hold the plate temperature.",
+    "Cold operation diverts output to nitrous oxide. Check the plate temperature.",
   "manual.equipment.absorber_column.designation": "AC-series tray column",
   "manual.equipment.absorber_column.flavor":
-    "Trays of falling water that turn red fumes into acid.",
+    "Water falls down a staircase of trays. The red fumes disappear and the sump fills with acid.",
   "manual.equipment.absorber_column.note.1":
     "Absorbs nitrogen dioxide into pooled water and releases nitric acid to the room.",
   "manual.equipment.absorber_column.note.2":
@@ -87,23 +85,23 @@ export const MANUAL_MESSAGES = {
   "manual.reactions.chlor_alkali_electrolysis.doctrine":
     "Maintain balanced liquid feed and continuous space in all three product outlets.",
   "manual.reactions.chlor_alkali_electrolysis.flavor":
-    "CL-1 was the process that made the buried works self-sufficient. Every later defense line begins at its bus bars.",
+    "The stores book lists salt and water on one side, three products on the other. The electricity bill gets a page of its own.",
   "manual.reactions.hydrogen_oxygen_combustion.doctrine":
     "Control the combustible ratio, capture the steam byproduct, and account for the transient pressure change in route timing.",
   "manual.reactions.hydrogen_oxygen_combustion.flavor":
-    "The first watch crews called an OX-1 cycle ‘knocking on the gate.’ The gate usually answered with a pressure wave.",
+    "The gate at Eightpenny Well rattles twice after a flash. The second knock is the latch coming back down.",
   "manual.reactions.hydrogen_chlorine_recombination.doctrine":
     "Hold equal hydrogen and chlorine in a heated, actively mixed gas layer.",
   "manual.reactions.hydrogen_chlorine_recombination.flavor":
-    "CL-2 turned the old return duct into a hydrogen chloride supply line. The stone around R-02 still carries its sour iron stain.",
+    "The first return duct still wears a band of orange rust where the lettering used to be.",
   "manual.reactions.hydrogen_chloride_absorption.doctrine":
     "Bring hydrogen chloride into contact with a liquid inventory and preserve product headroom.",
   "manual.reactions.hydrogen_chloride_absorption.flavor":
-    "The P-1 pages are warped from generations of wet gloves. Operators trusted the tower and watched the liquor.",
+    "The bottom corners of this page have gone soft from generations of wet gloves.",
   "manual.reactions.acid_neutralization.doctrine":
     "Treat shared acid and caustic inventory as a competing sink before planning downstream chemistry.",
   "manual.reactions.acid_neutralization.flavor":
-    "CL-3 appears in the manual under losses, cleanup, and occasionally salvation. Context decides which heading applies.",
+    "In the sump, the Board files this under losses. On a deckmouth, it goes under pest control.",
   "manual.reactions.hypochlorite_formation.doctrine":
     "Contact chlorine with a strong caustic pool to bank oxidizer for later transfer.",
   "manual.reactions.hypochlorite_formation.flavor":
@@ -111,17 +109,17 @@ export const MANUAL_MESSAGES = {
   "manual.reactions.acid_chlorine_release.doctrine":
     "Deliver stored hypochlorite into an acid-rich contact room with available gas volume.",
   "manual.reactions.acid_chlorine_release.flavor":
-    "CL-5 carries a red margin line in every surviving workbook. The line marks where stored liquid inventory returns to the gas network.",
+    "The red pencil mark on the gauge is where the liquid stores clerk hands the book to the gas clerk.",
   "manual.reactions.water_gas_reaction.doctrine":
-    "Pass hot steam across a carbon bed to produce equal carbon monoxide and hydrogen; cooling favors their return to carbon and steam.",
+    "Hot steam and a carbon bed produce equal amounts of carbon monoxide and hydrogen. Cooling favours the reverse reaction.",
   "manual.reactions.water_gas_reaction.flavor":
     "CS-1 turns a loaded grate and a water line into the first half of a fuel works.",
   "manual.reactions.water_gas_shift.doctrine":
     "Use steam and moderate heat across an iron catalyst to shift carbon monoxide toward carbon dioxide while building hydrogen inventory.",
   "manual.reactions.water_gas_shift.flavor":
-    "Shift crews judge the bed by two gauges: the poison entering and the hydrogen leaving.",
+    "The shift book gives two gauges a column each, one for the poison entering and one for the hydrogen leaving.",
   "manual.reactions.boudouard_reaction.doctrine":
-    "Heat carbon with carbon dioxide to produce carbon monoxide; cool a rich monoxide stream to plate carbon back onto the room.",
+    "Hot carbon reacts with carbon dioxide to make carbon monoxide. Cooling a rich monoxide stream deposits carbon.",
   "manual.reactions.boudouard_reaction.flavor":
     "CS-3 writes the room’s recent temperature history in black across every exposed surface.",
   "manual.reactions.carbon_monoxide_oxidation.doctrine":
@@ -143,7 +141,7 @@ export const MANUAL_MESSAGES = {
   "manual.reactions.ammonia_oxidation.doctrine":
     "Feed ammonia and oxygen across platinum in the hot window to produce nitric oxide and steam.",
   "manual.reactions.ammonia_oxidation.flavor":
-    "The gauze glows before the nitric line begins moving; experienced crews watch both.",
+    "Two people sign this entry. One watches the gauze, the other watches what comes out.",
   "manual.reactions.nitric_oxide_oxidation.doctrine":
     "Let nitric oxide cool in oxygen-rich gas to form the denser and more dangerous nitrogen dioxide front.",
   "manual.reactions.nitric_oxide_oxidation.flavor":
@@ -159,7 +157,7 @@ export const MANUAL_MESSAGES = {
   "manual.reactions.nitrous_oxide_side_path.doctrine":
     "Track the cooler ammonia-oxidation window where feed diverts into persistent nitrous oxide and steam.",
   "manual.reactions.nitrous_oxide_side_path.flavor":
-    "A cold gauze still consumes ammonia; the outlet tells the crew what it made.",
+    "The cold gauze still uses ammonia. The outlet gauge tells the crew where it went.",
   "manual.reactions.hematite_carbon_monoxide_reduction.doctrine":
     "Pass carbon monoxide across charged hematite to produce carbon dioxide while storing the transferred oxygen as magnetite history.",
   "manual.reactions.hematite_carbon_monoxide_reduction.flavor":
@@ -193,7 +191,7 @@ export const MANUAL_MESSAGES = {
   "manual.reactions.nickel_catalyzed_methanation.flavor":
     "A plated room keeps changing later gas fronts long after the transport cloud clears.",
   "manual.reactions.uranium_hexafluoride_hydrolysis.doctrine":
-    "Keep uranium hexafluoride dry during transport; water vapor converts it into settled uranyl fluoride and hydrogen fluoride.",
+    "Water vapour converts uranium hexafluoride into settled uranyl fluoride and hydrogen fluoride. Check the route for damp rooms.",
   "manual.reactions.uranium_hexafluoride_hydrolysis.flavor":
     "UF-1 makes the first damp room the place where a moving release becomes a lasting cleanup.",
   "manual.reactions.uranyl_fluoride_recovery.doctrine":
@@ -204,54 +202,54 @@ export const MANUAL_MESSAGES = {
     "Feed separated, dry hydrogen fluoride through a powered recovery cell to return hydrogen and fluorine to their headers.",
   "manual.reactions.hydrogen_fluoride_electrolysis.flavor":
     "UF-3 closes the fluorine ledger at the price of current, heat, and two dangerous outlet streams.",
-  "manual.enemies.deckmouth.classification": "Small Cthonic wreck-feeder",
-  "manual.enemies.deckmouth.habitat": "Pressurized wrecks and freshly opened claims",
+  "manual.enemies.deckmouth.classification": "Intake grazer",
+  "manual.enemies.deckmouth.habitat": "Well screens, settling tanks and pump decks",
   "manual.enemies.deckmouth.blurb":
-    "Deckmouths arrive first when a cutter opens an old pressure pocket. They nose through warm scrap, breathing whatever air the wreck has kept, and follow the cutter’s return tone all the way back to the vessel. Ratters use them as an early warning: one deckmouth means the claim has started answering.",
+    "A deckmouth spends the dry season scraping limescale from the underside of a well cover. When the pump starts, the cover starts to sing. The deckmouth marches straight for the noise. Aim a Flash Chamber along a long passage to catch it more than once.",
   "manual.enemies.deckmouth.fieldNote":
-    "Seal the cutter after the first mouth, or spend the shift clearing twenty. — Mavo",
-  "manual.enemies.flintjack.classification": "Cut-wake pursuit scavenger",
-  "manual.enemies.flintjack.habitat": "Live decks, power runs, and active seams",
+    "The Board paid us to descale that well. I put the first six down as assistants. — Kit Bell",
+  "manual.enemies.flintjack.classification": "Spark-footed runner",
+  "manual.enemies.flintjack.habitat": "Dry brick channels and the edges of live mains",
   "manual.enemies.flintjack.blurb":
-    "Flintjacks hunt current and sprint along decks with mouths opening in sequence down one flank. Their name comes from the pale sparks around their feet when they cross a live seam. The remote cutter gives them a bright trail from claim to vessel, so a slow-tracking tower gives them room to run.",
+    "A flintjack strikes sparks off the iron studs in a pump walk. A whole pack can cross the floor between two knocks of a slow valve. Keep a Caustic Jet at the far end of the passage and aim back along it. Each runner spends longer in the spray.",
   "manual.enemies.flintjack.fieldNote":
-    "Once a flintjack chooses a live tone, it runs straight at it. Put the trap in front. — T’kesh",
-  "manual.enemies.shear_jelly.classification": "Small Shear-jelly",
-  "manual.enemies.shear_jelly.habitat": "Open wreck bays and upper gas layers",
+    "Count the sparks, divide by four and round up. One of them limps. — Dot Pike",
+  "manual.enemies.shear_jelly.classification": "Airborne bell",
+  "manual.enemies.shear_jelly.habitat": "High cisterns and draughty inspection shafts",
   "manual.enemies.shear_jelly.blurb":
-    "Shear-jellies drift through broken volumes on gas-filled bells, keeping their stinging filaments above pooled liquid. Their internal eyes turn toward pressure changes before their bodies move. A vessel intake feels like a current to them, and they ride its upper air toward the Core.",
+    "A shear-jelly rises on a bell full of gas. The bell turns in the draught a moment before the long threads follow. Look for the dashed route above the floor. A Wash Head can catch a group overhead, and a pressure strike hits the bell especially hard.",
   "manual.enemies.shear_jelly.fieldNote":
-    "Track the bell; the hanging threads follow it. The bell turns first. — Long Rake safety circular",
-  "manual.enemies.splitback.classification": "Shellback-form Cthonic grazer",
-  "manual.enemies.splitback.habitat": "Ringglass rubble and mineral seams",
+    "The Board classifies those threads as bunting. I’ve asked them to come and take it down. — Clem Reed",
+  "manual.enemies.splitback.classification": "Mineral-coated runner",
+  "manual.enemies.splitback.habitat": "Chalk wells, old culverts and hard-water districts",
   "manual.enemies.splitback.blurb":
-    "Splitbacks resemble the quiet shellbacks that graze wreck fields, right up to the moment a cutter tone wakes them. Their mineral coat absorbs the first tower impacts. Once the coat fractures, the pale body sheds it and bolts for the strongest resonance source.",
+    "Year by year a splitback grows a second back out of scale. It takes a good deal of heat to warm that much chalk. Corrosion cuts through the shell, and the soft animal underneath bolts for the Core. Keep a second firing line beyond the bend.",
   "manual.enemies.splitback.fieldNote":
-    "The shell is the slow part. Plan for what comes out of it. — Malk Tern",
-  "manual.enemies.redlung.classification": "Deep-wreck redlung form",
-  "manual.enemies.redlung.habitat": "Hot holds and sealed industrial cavities",
+    "A splitback goes through the meter twice if you count the shell. We allow one. — Dot Pike",
+  "manual.enemies.redlung.classification": "Bellows breather",
+  "manual.enemies.redlung.habitat": "Steam galleries and the warm ends of drains",
   "manual.enemies.redlung.blurb":
-    "Redlungs carry chambers of folded breath inside bodies built for hot, thin wreck air. The layered body disperses heat-coded attacks, while pressure and corrosive tower channels reach the soft seams around its breathing mouths.",
+    "A redlung carries a neat row of pleats under each rib. They fold flat at the first thump of a pressure strike, taking much of the force out of it. A Caustic Jet can reach the tender seams. Aim along the passage and let the spray do its work.",
   "manual.enemies.redlung.fieldNote":
-    "A redlung takes a long breath before it moves. Make that breath expensive. — Ratter field note",
-  "manual.enemies.clatter.classification": "Cthonic structural clinger",
-  "manual.enemies.clatter.habitat": "Shafts, gantries, and ladder wells",
+    "The fitter who drew these lungs went on to design a very good pump. — County Water Board, stores catalogue",
+  "manual.enemies.clatter.classification": "Ladder climber",
+  "manual.enemies.clatter.habitat": "Well ladders, valve galleries and inspection rails",
   "manual.enemies.clatter.blurb":
-    "Clatters live on the inside faces of broken structures, where hooked limbs find cable runs, ladder rungs, and rough welds. A walking clatter looks patient; on a vertical run it becomes a blur of hard strikes. Crews usually hear the ladder before they see the eyes gathered around its joints.",
+    "The hooks on a clatter’s feet catch on every joint of a tiled floor. On a ladder they fit the rungs beautifully. It climbs at twice its usual speed, then slows on the landing. Cover the flat stretch at the top to give a tower time for a second shot.",
   "manual.enemies.clatter.fieldNote":
-    "Three knocks is loose steel. A whole ladder talking at once is a clatter. — Mavo",
-  "manual.enemies.anchor.classification": "Resonant field-bearer",
-  "manual.enemies.anchor.habitat": "Mixed groups following an active cutter wake",
+    "Three knocks is a loose rung. A whole ladder talking at once is a clatter. — Clem Reed",
+  "manual.enemies.anchor.classification": "Shield carrier",
+  "manual.enemies.anchor.habitat": "Crowded pump rooms and busy intake gates",
   "manual.enemies.anchor.blurb":
-    "An Anchor carries a tuned organ behind its central eye. When other Cthonic forms crowd the same room, that organ holds a shared pressure around them and spends itself under attack. The field rebuilds while the Anchor lives, and crews name it for the job it does.",
+    "An anchor hums at just the pitch that makes a roomful of loose washers stand on edge. Its field takes hits for other creatures in that room and recharges while the anchor lives. A Flash Chamber can break it quickly. Caustic spray slides off its hide.",
   "manual.enemies.anchor.fieldNote":
-    "The glow around the pack belongs to the Anchor. Break the held note and every body stands alone. — T’kesh",
-  "manual.enemies.glowbag.classification": "Buoyant Cthonic gas-feeder",
-  "manual.enemies.glowbag.habitat": "Airless cavities and upper wreck volumes",
+    "If every washer on the bench stands up, start looking for the singer. — Kit Bell",
+  "manual.enemies.glowbag.classification": "Floating gas sack",
+  "manual.enemies.glowbag.habitat": "Cistern roofs and the upper air of closed tanks",
   "manual.enemies.glowbag.blurb":
-    "Glowbags float on a pale hydrogen crop wrapped around a knot of mouths and internal eyes. They vent as they travel, leaving combustible gas in the upper air. Around the ship, that hydrogen can feed a flash or consume a chlorine front.",
+    "A glowbag rises to the roof of a cistern and leaks hydrogen as it drifts. A fresh group can change the air in a room long before it reaches the far wall. Caustic spray barely marks the skin. Bring a Wash Head or aim a Flash Chamber at the high route.",
   "manual.enemies.glowbag.fieldNote":
-    "A glowbag carries part of your next reaction. Decide which one before it reaches the room. — T’kesh",
+    "The gas meter still turns after the last one floats by. Keep an eye on the upper gauge. — Dot Pike",
   "manual.mechanics.electrolysis.rate": "Live rate follows the installed Membrane Cell grade.",
   "manual.mechanics.electrolysis.heat": "Each extent adds {heat}°C-equivalent room heat.",
   "manual.mechanics.electrolysis.limits":
@@ -285,5 +283,5 @@ export const MANUAL_MESSAGES = {
   "manual.mechanics.massAction.catalyst":
     "Local {catalyst} inventory raises the rate and remains outside the stoichiometric ledger.",
   "manual.mechanics.massAction.orders":
-    "Authored first- and second-order activities set the rate from the current room snapshot.",
+    "First- and second-order reactions respond to the current amounts in the room.",
 } as const;

@@ -70,7 +70,7 @@ const liquidJunctionDemanded = (state: ProcessEncounterState, roomId: RoomId): b
     return conduit.enabled;
   });
 
-const gasPools = (
+const sourceAndRoomGas = (
   state: ProcessEncounterState,
   roomId: RoomId,
   gameDefinition: ProcessSimulationDefinition
@@ -84,12 +84,6 @@ const gasPools = (
     pools.push({
       contents: source.gas,
       temperature: STANDARD_SOURCE_TEMPERATURE,
-    });
-  }
-  for (const output of equipmentGasOutputsInRoom(state, roomId)) {
-    pools.push({
-      contents: output,
-      temperature: roomState(state, roomId).temperature,
     });
   }
   if (definition.includeRoomInventory) {
@@ -234,6 +228,38 @@ const replenishInfiniteLiquidSources = (
   }
 };
 
+const refillGasJunction = (
+  state: ProcessEncounterState,
+  roomId: RoomId,
+  dt: number,
+  gameDefinition: ProcessSimulationDefinition
+) => {
+  const junction = gasJunctionState(state, roomId);
+  const definition = definitionGasJunction(gameDefinition, roomId);
+  const headroom = Math.max(0, definition.capacity - gasAmountTotal(junction.gas));
+  // Draw proportionally from all equipment headers before supplementing with room air.
+  // Both draws share a single physical port and its finite throughput.
+  let remaining = Math.min(headroom, GAS_LOCAL_PORT_RATE * dt);
+  const headers = equipmentGasOutputsInRoom(state, roomId).map((contents) => ({
+    contents,
+    temperature: roomState(state, roomId).temperature,
+  }));
+  for (const pools of [headers, sourceAndRoomGas(state, roomId, gameDefinition)]) {
+    if (!pools.length || remaining <= 0) continue;
+    const moved = takeGasFromPools(pools, remaining);
+    const amount = gasAmountTotal(moved.packet);
+    if (amount <= 0) continue;
+    junction.temperature = mixedTemperature(
+      junction.temperature,
+      gasAmountTotal(junction.gas),
+      moved.temperature,
+      amount
+    );
+    addGas(junction.gas, moved.packet);
+    remaining -= amount;
+  }
+};
+
 export const refillLocalJunctions = (
   state: ProcessEncounterState,
   dt: number,
@@ -243,21 +269,7 @@ export const refillLocalJunctions = (
   replenishInfiniteLiquidSources(state, gameDefinition);
   for (const roomId of state.world.rooms) {
     if (gasJunctionDemanded(state, roomId)) {
-      const junction = gasJunctionState(state, roomId);
-      const definition = definitionGasJunction(gameDefinition, roomId);
-      const headroom = Math.max(0, definition.capacity - gasAmountTotal(junction.gas));
-      const existing = gasAmountTotal(junction.gas);
-      const moved = takeGasFromPools(
-        gasPools(state, roomId, gameDefinition),
-        Math.min(headroom, GAS_LOCAL_PORT_RATE * dt)
-      );
-      addGas(junction.gas, moved.packet);
-      junction.temperature = mixedTemperature(
-        junction.temperature,
-        existing,
-        moved.temperature,
-        gasAmountTotal(moved.packet)
-      );
+      refillGasJunction(state, roomId, dt, gameDefinition);
     }
     if (liquidJunctionDemanded(state, roomId)) {
       const junction = liquidJunctionState(state, roomId);

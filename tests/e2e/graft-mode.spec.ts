@@ -1,3 +1,4 @@
+import { loadSlot } from "./scenarioSave";
 import { expect, test } from "@playwright/test";
 import { applyFixtureCommand, firstWaveFixture } from "../../src/game/__fixtures__/postM1Scenarios";
 import { campaignEncounterContext } from "../../src/game/engine/campaignEncounter";
@@ -30,25 +31,10 @@ const seededSave = (): string => {
 
 test("grafts a module from a hull graft slot through preview and confirm", async ({ page }) => {
   test.setTimeout(60_000);
-  const save = seededSave();
-  await page.addInitScript((serialized: string) => {
-    window.localStorage.setItem(
-      "catalyst-castellum:save:slot-1:v3",
-      JSON.stringify({
-        version: 3,
-        savedAt: Date.now(),
-        game: serialized,
-        dismissedGuideIds: ["claim_8_delta:field_guidance:v5"],
-        guidanceEnabled: true,
-        guideEvidence: {},
-      })
-    );
-  }, save);
-  await page.goto("/");
-  await page.getByTestId("load-save-slot-1").click();
+  await loadSlot(page, seededSave(), true);
   await expect(page.getByTestId("captains-logbook")).toBeVisible();
   await expect(page.getByTestId("game-map")).toHaveCount(0);
-  await expect(page.getByTestId("logbook-entry")).toContainText("Site secured");
+  await expect(page.getByTestId("logbook-entry")).toContainText("Town secured");
   await page.getByTestId("logbook-hangar").click();
   await expect(page.getByTestId("graft-board")).toBeVisible();
   await expect(page.getByTestId("game-map")).toHaveCount(0);

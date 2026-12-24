@@ -74,15 +74,8 @@ const areaApproach: ReferenceBuildDefinition = {
   ],
 };
 
-const quenchPositions = [
-  [18, 12],
-  [38, 15],
-  [57, 13],
-  [75, 14],
-  [92, 12],
-  [111, 12],
-].map(([column, elevation]) =>
-  place("quench_coil", { column: column!, elevation: elevation! }, "ceiling", "down")
+const quenchPositions = [12, 29, 48, 69, 84, 102].map((column) =>
+  place("quench_coil", { column, elevation: 7 }, "left_wall", "right")
 );
 
 const controlledApproach: ReferenceBuildDefinition = {
@@ -110,7 +103,11 @@ const supportedApproach: ReferenceBuildDefinition = {
       ),
     ]),
     round([upgrade(towerId(8), "flash_calibration"), upgrade(towerId(11), "flash_calibration")]),
-    round([upgrade(towerId(2), "marker_range"), target(towerId(5), "support")]),
+    round([
+      place("caustic_jet", { column: 67, elevation: 8 }, "right_wall", "left"),
+      upgrade(towerId(2), "marker_range"),
+      target(towerId(5), "support"),
+    ]),
     round([upgrade(towerId(11), "flash_breach")]),
     round(),
   ],

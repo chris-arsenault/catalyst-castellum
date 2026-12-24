@@ -66,6 +66,8 @@ export interface LevelDefinition {
   focusRoomId: RoomId;
   featuredReactionIds: readonly ReactionId[];
   startingMatter: number;
+  /** Full-clear rewards, in wave order. */
+  waveMatter: readonly number[];
   startingCoreIntegrity: number;
   assaultTheme: "standard" | "boss";
   /** Physical feedstock reservoirs and their site-specific economy. */

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { departure } from "./engine/departure";
 import { applyFixtureCommand, firstWaveFixture } from "./__fixtures__/postM1Scenarios";
 import { campaignEncounterContext } from "./engine/campaignEncounter";
 import { completeAssault } from "./engine/phases";
@@ -9,12 +10,14 @@ import type { GameRuntime } from "./runtime";
 import type { GameState } from "./types";
 
 /** A terminal wave boundary exercises settlement without simulating a campaign. */
-const settleRound = (runtime: GameRuntime, source: GameState): GameState => {
+const settleRound = (runtime: GameRuntime, source: GameState, damage = 0): GameState => {
   const state = applyFixtureCommand(runtime, source, { type: "start_assault" });
   const wave = campaignEncounterContext(state, runtime.definition).definition.wave;
   state.encounter.spawnCursor = wave.length;
   state.encounter.stats.spawned = wave.length;
   state.encounter.stats.killed = wave.length;
+  state.encounter.coreIntegrity -= damage;
+  state.encounter.stats.coreDamage = damage;
   state.encounter.pendingMatter = 7;
   state.encounter.stats.matterHarvested = 7;
   addEncounterEvent(state.encounter, "good", "assault_started");
@@ -80,6 +83,22 @@ describe("campaign settlement boundaries", () => {
 });
 
 describe("campaign retry identity", () => {
+  it("replays a costly victory from launch with a single reward after reload", () => {
+    const { runtime, state } = firstWaveFixture();
+    const won = settleRound(runtime, state, 15);
+    const loaded = runtime.save.decode(runtime.save.encode(won))!;
+    const retry = applyFixtureCommand(runtime, loaded, { type: "retry_level" });
+    expect(retry.encounter.coreIntegrity).toBe(state.encounter.coreIntegrity);
+    expect(retry.encounter.matter).toBe(state.encounter.matter);
+    expect(retry.campaign.settledEncounterIds).toEqual([]);
+    expect(retry.encounter.result).toBeNull();
+    const replay = settleRound(runtime, retry);
+    expect(replay.encounter.matter).toBe(won.encounter.matter);
+    expect(replay.campaign.settledEncounterIds).toEqual(won.campaign.settledEncounterIds);
+    const next = applyFixtureCommand(runtime, replay, { type: "continue_round" });
+    expect(runtime.evaluate(next, { type: "retry_level" }).allowed).toBe(false);
+  });
+
   it("restores the current round and retains earlier settlement receipts", () => {
     const { runtime, state } = completedRound();
     const build = applyFixtureCommand(runtime, state, { type: "continue_round" });
@@ -145,4 +164,83 @@ describe("campaign departure", () => {
     expect(runtime.validate(travel)).toEqual([]);
     expect(runtime.save.decode(runtime.save.encode(travel))).not.toBeNull();
   });
+});
+
+const clearSite = () => {
+  const fixture = firstWaveFixture();
+  const { runtime } = fixture;
+  let state = fixture.state;
+  state.encounter.coreIntegrity = 74;
+  state.encounter.matter = 400;
+  for (const column of [6, 51])
+    state = applyFixtureCommand(runtime, state, {
+      type: "place_tower",
+      chassisId: "flash_chamber",
+      anchor: { column, elevation: 8 },
+      mountFace: "left_wall",
+      orientation: "right",
+    });
+  state = applyFixtureCommand(runtime, state, {
+    type: "upgrade_tower",
+    towerId: "tower:claim_8_delta:2",
+    upgradeId: "flash_calibration",
+  });
+  for (let i = 0; i < 5; i++) {
+    state = settleRound(runtime, state);
+    if (state.phase === "round_result")
+      state = applyFixtureCommand(runtime, state, { type: "continue_round" });
+  }
+  return { runtime, state };
+};
+
+describe("intermission investments", () => {
+  it("reopens the last wave until the first hull edit commits the site", () => {
+    const { runtime, state } = clearSite();
+    const retry = applyFixtureCommand(runtime, state, { type: "retry_level" });
+    expect(retry.campaign.completedLevelIds).toEqual([]);
+    expect(retry.campaign.roundIndex).toBe(4);
+    expect(settleRound(runtime, retry).encounter.matter).toBe(state.encounter.matter);
+    const edited = applyFixtureCommand(runtime, state, {
+      type: "graft_module",
+      hostRoomId: "washlock",
+      graftSlotId: "forward",
+      moduleId: "utility_pod",
+    });
+    expect(runtime.evaluate(edited, { type: "retry_level" }).allowed).toBe(false);
+  });
+
+  it.each(["utility_pod", "process_chamber", "reservoir_stack"])(
+    "quotes the actual next dock after saving a %s",
+    (moduleId) => {
+      const { runtime, state } = clearSite();
+      const template = runtime.definition.modules[moduleId]!;
+      const preview = departure(state, runtime.definition, {
+        service: template.service,
+        cost: template.graftCost,
+      });
+      const edited = applyFixtureCommand(runtime, state, {
+        type: "graft_module",
+        hostRoomId: "washlock",
+        graftSlotId: "forward",
+        moduleId,
+      });
+      expect(runtime.validate(edited)).toEqual([]);
+      expect(departure(edited, runtime.definition)).toEqual(preview);
+      const saved = runtime.save.decode(runtime.save.encode(edited))!;
+      const traveling = applyFixtureCommand(runtime, saved, { type: "start_next_level" });
+      const docked = applyFixtureCommand(runtime, traveling, { type: "dock_at_site" });
+      expect(docked.encounter.matter).toBe(preview.matter);
+      expect(docked.encounter.map.connections.site_to_hull_dock).toMatchObject({
+        kind: "passage",
+        orientation: "horizontal",
+      });
+      expect(preview.recovered).toBe(moduleId === "utility_pod" ? 15 : 13);
+      expect(docked.encounter.coreIntegrity).toBe(moduleId === "reservoir_stack" ? 86 : 74);
+      const towers = Object.values(docked.encounter.towers);
+      expect(towers).toHaveLength(1);
+      expect(
+        runtime.queries.effectiveTowerStats(towers[0]!, docked.encounter).damageMultiplier
+      ).toBeCloseTo(moduleId === "process_chamber" ? 1.45 * 1.25 : 1.45);
+    }
+  );
 });

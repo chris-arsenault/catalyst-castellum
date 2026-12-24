@@ -9,7 +9,8 @@ export const LINE_SPECS: LineSpecs = {
     actuator: "fan",
     actuatorHead: 1.5,
     maxFlow: 1.1,
-    volumePerCell: 0.22,
+    // Long campaign runs need to prime before the first pack reaches the receiving room.
+    volumePerCell: 0.06,
     baseCost: 4,
     costPerCell: 0.08,
   },

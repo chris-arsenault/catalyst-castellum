@@ -1,5 +1,11 @@
 import type { ProcessEncounterState, ProcessPhysicsDefinition } from "../encounter/processTypes";
-import type { CombatDefinition, EncounterTower } from "../encounter/types";
+import { configuredProcess } from "../encounter/processContext";
+import type {
+  CombatDefinition,
+  EncounterContext,
+  EncounterState,
+  EncounterTower,
+} from "../encounter/types";
 type TowerSupplyDefinition = ProcessPhysicsDefinition & Pick<CombatDefinition, "towers">;
 import type { GasType, LiquidType, SpeciesId, TowerDefinition, TowerSupplyStatus } from "../types";
 import {
@@ -13,7 +19,7 @@ import {
 import { towerRoomId } from "./towerPlacement";
 import { effectiveTowerStats } from "./towerStats";
 
-const SUPPLIED_DAMAGE_MULTIPLIER = 1.35;
+const SUPPLIED_DAMAGE_MULTIPLIER = 2.5;
 const REDUCED_CADENCE_MULTIPLIER = 0.55;
 
 const localAmount = (
@@ -84,7 +90,7 @@ const deliveredRates = (
 const shotDemand = (
   tower: EncounterTower,
   towerDefinition: TowerDefinition,
-  definition: TowerSupplyDefinition
+  definition: Pick<CombatDefinition, "towers">
 ): number => {
   const cadence = effectiveTowerStats(tower, definition).cadence;
   return towerDefinition.supply ? towerDefinition.supply.rate / Math.max(0.001, cadence) : 0;
@@ -146,6 +152,25 @@ export const towerSupplyQuery = (
     limitingSpecies,
     mode,
     modifier: supplyModifier(mode),
+  };
+};
+
+/** Evaluate the current placement even when the planning clock has not ticked yet. */
+export const previewTowerSupply = (
+  state: EncounterState,
+  tower: EncounterTower,
+  context: EncounterContext
+) => {
+  const chassis = context.combat.towers[tower.chassisId];
+  if (!chassis?.supply) return null;
+  const process = configuredProcess(state, context);
+  if (!process) return null;
+  const status = process.bridge.towerSupply(process.state, tower, process.context);
+  if (!status) return null;
+  return {
+    ...status,
+    perShot: shotDemand(tower, chassis, context.combat),
+    assistedMultiplier: SUPPLIED_DAMAGE_MULTIPLIER,
   };
 };
 

@@ -5,14 +5,24 @@ export const TowerPlacementFeedback = ({ preview }: { preview: TowerPlacementPre
   const surface = useEncounterSurface();
   const { commandCopy } = surface.presentation;
   const reason = preview ? commandCopy({ code: preview.reason, cost: preview.cost }) : null;
-  const device = preview && surface.presentation.towers.device(preview.chassisId);
-  if (preview?.allowed && (!device || device.kind === "weapon")) {
+  if (preview?.allowed) {
     const {
       encounter,
       focusedRouteId,
       presentation: { towers, translator },
     } = surface;
     const tower = previewWeapon(encounter, preview, towers);
+    const plan = towers.catalystPlan(encounter, tower, focusedRouteId);
+    if (plan)
+      return (
+        <div
+          className={plan.warning ? "tower-placement-feedback" : "tower-placement-feedback covered"}
+          role="status"
+        >
+          {plan.hint}
+          {plan.direction && <span className="field-direction">{plan.direction}</span>}
+        </div>
+      );
     const count = towers.coveredCells(encounter, tower, focusedRouteId).length;
     return (
       <div

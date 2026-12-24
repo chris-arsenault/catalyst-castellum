@@ -212,7 +212,7 @@ describe("audio engine lifecycle", () => {
   });
 });
 
-const CHIP_MENU = MUSIC_TRACKS.menu.renditions.chip;
+const CHIP_INTERLUDE = MUSIC_TRACKS.interlude.renditions.chip;
 const CHIP_ASSAULT = MUSIC_TRACKS.assault.renditions.chip;
 const MIX_BOSS = MUSIC_TRACKS.boss.renditions.orchestral!;
 
@@ -237,7 +237,7 @@ describe("audio engine voice groups", () => {
       }),
       stemEntry({ voice: "triangle", layerLevel: 1, delaySend: 0 }),
     ];
-    const group = engine.startTrackVoices("menu", CHIP_MENU, 2, entries);
+    const group = engine.startTrackVoices("interlude", CHIP_INTERLUDE, 2, entries);
     expect(group).not.toBeNull();
     const sources = context.nodes["source"] ?? [];
     expect(sources).toHaveLength(2);
@@ -245,14 +245,14 @@ describe("audio engine voice groups", () => {
     expect(sources[1]?.startedAt).toEqual([2]);
     expect(sources[0]?.loop).toBe(true);
     expect(group?.stems.map(({ source }) => source.loopEnd)).toEqual([10, 10]);
-    expect(group?.grid.secondsPerBeat).toBeCloseTo(10 / (24 * 4), 6);
+    expect(group?.grid.secondsPerBeat).toBeCloseTo(10 / (CHIP_INTERLUDE.bars * 4), 6);
     const lead = group?.stems[0];
     expect(lead?.layer.gain.value).toBe(0);
     expect(lead?.delaySend.gain.value).toBeCloseTo(0.2, 6);
   });
 
   it("delays the lead entry with a fade-in curve at its offset", () => {
-    const group = engine.startTrackVoices("menu", CHIP_MENU, 1, [
+    const group = engine.startTrackVoices("interlude", CHIP_INTERLUDE, 1, [
       stemEntry({ voice: "pulse1", entryOffset: 3, fadeSeconds: 0.5 }),
     ]);
     const envelope = asParam(group?.stems[0]?.envelope.gain);
@@ -285,7 +285,7 @@ describe("audio engine release lifecycle", () => {
   it("revives a released group when the cancel function runs in time", () => {
     vi.useFakeTimers();
     try {
-      const group = engine.startTrackVoices("menu", CHIP_MENU, 0, [stemEntry({})]);
+      const group = engine.startTrackVoices("interlude", CHIP_INTERLUDE, 0, [stemEntry({})]);
       if (!group) throw new Error("group missing");
       const cancel = engine.releaseTrackVoices(group, 1, 0.2, 0.4, 0);
       cancel();
@@ -301,7 +301,7 @@ describe("audio engine release lifecycle", () => {
   it("stops and disconnects the group after the release completes", () => {
     vi.useFakeTimers();
     try {
-      const group = engine.startTrackVoices("menu", CHIP_MENU, 0, [stemEntry({})]);
+      const group = engine.startTrackVoices("interlude", CHIP_INTERLUDE, 0, [stemEntry({})]);
       if (!group) throw new Error("group missing");
       engine.releaseTrackVoices(group, 0.5, 0.2, 0.4, 0);
       vi.runAllTimers();

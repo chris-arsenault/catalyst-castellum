@@ -109,3 +109,32 @@ export const drawCoreOverlay = (graphics: Graphics, model: CoreDrawModel): void 
   );
   drawIntegritySegments(graphics, model);
 };
+
+/** Brass flanges sit outside the working reservoir windows on the Core animation. */
+export const drawCoreFlanges = (g: Graphics) => {
+  g.clear();
+  for (const side of [-1, 1]) {
+    const x = 139 * side;
+    const y = 118 * side;
+    g.roundRect(-111, y - 5, 222, 10, 3)
+      .fill(0x995036)
+      .stroke({ color: 0x102f32, width: 2 });
+    g.rect(-110, y - 3, 220, 3).fill(0xf9ae67);
+    g.roundRect(x - 5, -92, 10, 184, 3)
+      .fill(0xa95932)
+      .stroke({ color: 0x102f32, width: 2 });
+    g.rect(x - 3, -90, 3, 180).fill(0xf9a95e);
+    for (const p of [-89, -46, 0, 46, 89]) {
+      g.roundRect(p - 6, y - 8, 12, 16, 3)
+        .fill(0xd5a64f)
+        .stroke({ color: 0x152f31, width: 2 });
+      g.circle(p, y, 2.8).fill(0xffedbd).stroke({ color: 0x854527, width: 1 });
+    }
+    for (const p of [-78, -26, 26, 78]) {
+      g.roundRect(x - 8, p - 6, 16, 12, 3)
+        .fill(0xd5a64f)
+        .stroke({ color: 0x152f31, width: 2 });
+      g.circle(x, p, 2.8).fill(0xffedbd).stroke({ color: 0x854527, width: 1 });
+    }
+  }
+};

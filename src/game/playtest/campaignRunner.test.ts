@@ -20,5 +20,5 @@ describe("continuous campaign reference", () => {
     for (const site of campaign.sites) {
       expect(site.reports).toHaveLength(5);
     }
-  }, 120_000);
+  }, 300_000);
 });

@@ -1,28 +1,35 @@
 # Music
 
-Music for Catalyst Castellum, composed as Partitura `production_piece`
-sources. Nothing here runs at game runtime; the game ships only
-`public/audio/`.
+The game loads recordings from `public/audio/`. This directory holds the source scores.
 
-Every track has a chip rendition: a short NES loop rendered offline to one
-OGG per voice, which the game mixes live. Three tracks also have an extended
-score — a two-minute composition of the same material, at the same key and
-tempo — exported as MIDI and MusicXML for production as an orchestral or
-electronic version. The game plays chip most of the time and takes a
-pre-rendered version occasionally.
+## Voltaflora loops
 
-## Chip loops
+- **The Penny Pump** plays on the save screen and continues at a lower level during
+  campaign planning. The four instruments play over a train rhythm in F major.
+  The 16 bars at 100 BPM fill exactly 38.4 seconds in `public/audio/menu/mix.ogg`.
+- **Harker's Brace** plays during Quick Play assaults. Its 16 bars at 132 BPM
+  loop in `public/audio/harker/mix.ogg`.
+
+Open a `.project.txt` file in Voltaflora through Files → Open → Import file. For
+an offline game asset, render the full arrangement. Remove encoder delay and
+padding before encoding stereo Vorbis so the loop lands on the beat grid.
+The Penny Pump uses 1,693,440 stereo frames at 44.1 kHz.
+
+## Partitura chip loops
+
+The game mixes each NES voice from its own OGG file. The original menu scores
+remain here for reference.
 
 | Source         | Game state          | Character                                   |
 | -------------- | ------------------- | ------------------------------------------- |
-| `menu.rb`      | Title / menu        | Dignified, mysterious, sparse (no noise)    |
-| `interlude.rb` | Between assaults    | Calm resolve, planning-phase breathing room |
+| `menu.rb`      | Original menu       | Dignified, mysterious, sparse (no noise)    |
+| `interlude.rb` | Quick Play planning | Calm resolve, planning-phase breathing room |
 | `assault.rb`   | Normal assault      | Driving riff engine                         |
 | `danger.rb`    | Assault going badly | The assault theme, faster, minor, busier    |
 | `boss.rb`      | Boss assault        | Hectic epic loop, invariant ostinato        |
 
 ```bash
-music/build.sh          # export MIDI + render all tracks to public/audio/
+music/build.sh          # export MIDI + render chip tracks to public/audio/
 music/build.sh assault  # rebuild one track
 ```
 
@@ -49,7 +56,7 @@ music/export-scores.sh boss-extended
 ```
 
 `music/scores/` is checked in — it is the handoff to production. Bounce a
-finished version to `public/audio/<track>/<rendition>/mix.ogg`
+finished assault or boss version to `public/audio/<track>/<rendition>/mix.ogg`
 (`orchestral` or `electronic`) and the game picks it up with no code
 change. Keep the bounce a whole number of bars at the score's tempo so its
 loop restarts stay on the grid.

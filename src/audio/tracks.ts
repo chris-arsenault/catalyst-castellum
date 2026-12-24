@@ -21,7 +21,7 @@ const chip = (bpm: number, bars: number, voices: readonly VoiceName[]): TrackRen
 });
 
 /**
- * A pre-rendered bounce of the matching `music/*-extended.rb` score. Tempo
+ * A stereo render from a Voltaflora project or extended score. Tempo
  * and beats-per-bar match the chip rendition so both sit on one grid; only
  * the loop length differs, and it stays a whole number of bars so loop
  * restarts land on that grid too.
@@ -37,21 +37,15 @@ const mix = (rendition: MusicRendition, bpm: number, bars: number): TrackRenditi
 
 /**
  * Track metadata mirrors the authored sources in `music/`. Each track ships
- * a chip rendition - one OGG per NES voice, rendered by `music/build.sh`,
- * ending exactly at the final note-off and sample-aligned so the game
- * starts them together and mixes live. Tracks with an extended score also
- * declare pre-rendered renditions: single stereo bounces the director takes
- * occasionally in place of the stems.
+ * a default rendition under the chip key. The Penny Pump and Harker’s
+ * Brace use a stereo Voltaflora mix. Partitura scores use a set of
+ * sample-aligned NES voices and can also declare alternate stereo mixes.
  */
 export const MUSIC_TRACKS: Record<MusicTrackName, MusicTrackDefinition> = {
   menu: {
     name: "menu",
-    hiFiChance: 0.3,
-    renditions: {
-      chip: chip(104, 24, CHIP_PITCHED),
-      orchestral: mix("orchestral", 104, 52),
-      electronic: mix("electronic", 104, 52),
-    },
+    hiFiChance: 0,
+    renditions: { chip: mix("chip", 100, 16) },
   },
   interlude: {
     name: "interlude",

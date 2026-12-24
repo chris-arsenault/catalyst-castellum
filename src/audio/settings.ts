@@ -1,6 +1,6 @@
 import type { AudioSettings } from "./types";
 
-const STORAGE_KEY = "castellum.audio.v1";
+const STORAGE_KEY = "catalyst-castellum:audio:v1";
 
 const DEFAULT_SETTINGS: AudioSettings = {
   muted: false,

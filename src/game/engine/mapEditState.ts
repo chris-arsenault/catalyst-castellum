@@ -1,4 +1,5 @@
 import type { GameState } from "../types";
+import { detachSiteTowers } from "./departure";
 import { worldCatalogsForMap } from "../world/catalogs";
 import type { WorldMap } from "../world/map";
 
@@ -13,6 +14,14 @@ const keepRecords = <Value>(
 
 /** Replace map geometry and discard runtime records owned by the departed site. */
 export const replaceStateMap = (state: GameState, map: WorldMap): void => {
+  if (
+    state.phase === "level_complete" &&
+    Object.values(map.rooms).every((room) => room.provenance === "hull")
+  ) {
+    // The first committed hull edit closes the wave so a retry cannot erase purchases.
+    state.campaign.operationCheckpoint = null;
+    detachSiteTowers(state);
+  }
   state.encounter.map = map;
   state.encounter.mapRevision += 1;
   state.encounter.world = worldCatalogsForMap(map);

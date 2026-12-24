@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # Export music/*.rb to MIDI via Partitura and render per-voice NES stems into
-# public/audio/<song>/<stem>.ogg. The game mixes stems live (vertical layering),
-# so no premixed file ships.
+# public/audio/<song>/<stem>.ogg. Voltaflora projects use separate stereo mixes.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

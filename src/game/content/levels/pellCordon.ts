@@ -59,7 +59,8 @@ export const PELL_CORDON_LEVEL: LevelDefinition = {
     "hydrogen_fluoride_electrolysis",
     "ammonia_oxidation",
   ],
-  startingMatter: 540,
+  waveMatter: [24, 24, 24, 24, 20],
+  startingMatter: 370,
   startingCoreIntegrity: 100,
   assaultTheme: "boss",
   supplies: actThreeSupplies("outer_boundary", {
@@ -111,45 +112,45 @@ export const PELL_CORDON_LEVEL: LevelDefinition = {
     {
       id: "copied_cadence",
       wave: wave(
-        on("outer_boundary", enemySequence(9, "flintjack", 0.5, 1.05, -11)),
-        on("copied_cadence", enemySequence(5, "glowbag", 1, 2, -12)),
-        on("closure_load", enemySequence(5, "shear_jelly", 1.5, 2, -11))
+        on("outer_boundary", enemySequence(9, "flintjack", 0.5, 1.05, -10)),
+        on("copied_cadence", enemySequence(5, "glowbag", 1, 2, -11)),
+        on("closure_load", enemySequence(5, "shear_jelly", 1.5, 2, -10))
       ),
       availability: AVAILABLE,
     },
     {
       id: "closure_load",
       wave: wave(
-        on("outer_boundary", enemySequence(6, "splitback", 0.5, 2, -11)),
-        on("copied_cadence", enemySequence(5, "redlung", 1, 2.1, -11)),
-        on("closure_load", enemySequence(6, "clatter", 1.5, 1.6, -11)),
-        on("closure_load", enemySequence(1, "anchor", 3, 1, -12))
+        on("outer_boundary", enemySequence(6, "splitback", 0.5, 2, -9)),
+        on("copied_cadence", enemySequence(5, "redlung", 1, 2.1, -9)),
+        on("closure_load", enemySequence(6, "clatter", 1.5, 1.6, -9)),
+        on("closure_load", enemySequence(1, "anchor", 3, 1, -10))
       ),
       availability: AVAILABLE,
     },
     {
       id: "counter_pattern",
       wave: wave(
-        on("outer_boundary", enemySequence(9, "flintjack", 0.5, 0.95, -10)),
-        on("copied_cadence", enemySequence(7, "deckmouth", 1, 1.3, -10)),
-        on("closure_load", enemySequence(6, "splitback", 1.5, 1.9, -10)),
-        on("near_voice", enemySequence(5, "redlung", 2, 2, -10)),
-        on("near_voice", enemySequence(5, "glowbag", 2.5, 2, -10)),
-        on("near_voice", enemySequence(4, "shear_jelly", 3, 2, -10))
+        on("outer_boundary", enemySequence(9, "flintjack", 1.5, 0.8, -8)),
+        on("copied_cadence", enemySequence(7, "deckmouth", 1, 1.3, -8)),
+        on("closure_load", enemySequence(6, "splitback", 1.5, 1.9, -8)),
+        on("near_voice", enemySequence(5, "redlung", 2, 2, -8)),
+        on("near_voice", enemySequence(5, "glowbag", 2.5, 2, -8)),
+        on("near_voice", enemySequence(4, "shear_jelly", 3, 2, -8))
       ),
       availability: AVAILABLE,
     },
     {
       id: "near_voice",
       wave: wave(
-        on("outer_boundary", enemySequence(9, "flintjack", 0.5, 0.9, -9)),
-        on("copied_cadence", enemySequence(7, "deckmouth", 1, 1.25, -9)),
-        on("closure_load", enemySequence(6, "splitback", 1.5, 1.8, -9)),
-        on("near_voice", enemySequence(5, "redlung", 2, 1.9, -9)),
-        on("copied_cadence", enemySequence(7, "clatter", 2.5, 1.3, -9)),
-        on("near_voice", enemySequence(5, "glowbag", 3, 1.9, -9)),
-        on("near_voice", enemySequence(5, "shear_jelly", 3.5, 1.9, -9)),
-        on("closure_load", enemySequence(1, "anchor", 5, 1, -10))
+        on("outer_boundary", enemySequence(9, "flintjack", 3.5, 0.7, -6)),
+        on("copied_cadence", enemySequence(7, "deckmouth", 1, 1.25, -6)),
+        on("closure_load", enemySequence(6, "splitback", 1.5, 1.8, -6)),
+        on("near_voice", enemySequence(5, "redlung", 2, 1.9, -6)),
+        on("copied_cadence", enemySequence(7, "clatter", 2.5, 1.3, -6)),
+        on("near_voice", enemySequence(5, "glowbag", 6, 1.25, -6)),
+        on("near_voice", enemySequence(5, "shear_jelly", 6.5, 1.25, -6)),
+        on("closure_load", enemySequence(1, "anchor", 5, 1, -7))
       ),
       availability: AVAILABLE,
     },

@@ -15,7 +15,7 @@ const FULL_MIX: StemMood = { levels: levels(1, 1, 1, 1, 1), reverb: 0.1, leadDel
  * track: which voices speak, how much of the shared hall they sit in, and
  * whether the lead trails a tempo-synced echo.
  *
- * - menu/title: full statement in a stone hall.
+ * - menu/title and menu/planning play The Penny Pump at two levels.
  * - interlude/planning: the lead sits out - a sparse bed to think over.
  * - interlude/priming: the lead enters as the player commits to the round.
  * - interlude/afterglow: lead alone over a thinned bed, washed in reverb -
@@ -32,7 +32,8 @@ const FULL_MIX: StemMood = { levels: levels(1, 1, 1, 1, 1), reverb: 0.1, leadDel
  * out state their mix level as the closest reading of the same intent.
  */
 const MOODS: Record<string, StemMood> = {
-  "menu/title": { levels: levels(1, 1, 1, 1, 1), reverb: 0.22, leadDelay: 0.12 },
+  "menu/title": { levels: levels(0, 0, 0, 0, 1), reverb: 0.08, leadDelay: 0 },
+  "menu/planning": { levels: levels(0, 0, 0, 0, 0.76), reverb: 0.06, leadDelay: 0 },
   "interlude/planning": { levels: levels(0, 0.9, 1, 0, 0.7), reverb: 0.18, leadDelay: 0 },
   "interlude/priming": { levels: levels(1, 1, 1, 0, 1), reverb: 0.15, leadDelay: 0.1 },
   "interlude/afterglow": { levels: levels(1, 0.4, 0.55, 0, 0.6), reverb: 0.5, leadDelay: 0.2 },

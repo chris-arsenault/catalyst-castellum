@@ -83,7 +83,7 @@ describe("current persistence", () => {
     const decoded = decodeGame(encodeGame(game));
     expect(decoded).not.toBeNull();
     if (!decoded) throw new Error("Expected the current save to decode.");
-    expect(decoded.version).toBe(30);
+    expect(decoded.version).toBe(32);
     expect(decoded.encounter.map.routeGraph).toEqual(game.encounter.map.routeGraph);
     expect(decoded.encounter.enemies[0]?.damageBySource.tower_burner.heat).toBe(53);
     expect(decoded.encounter.enemies[0]?.path).toEqual(game.encounter.enemies[0]?.path);

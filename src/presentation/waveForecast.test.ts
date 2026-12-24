@@ -15,7 +15,7 @@ describe("wave forecast presentation", () => {
     expect(forecast.cohortCount).toBe(1);
     expect(forecast.firstArrivalSeconds).toBe(0.5);
     expect(forecast.durationSeconds).toBeCloseTo(15.2);
-    expect(forecast.approachLabel).toBe("West Breach → Catalyst Core");
+    expect(forecast.approachLabel).toBe("West Intake → Catalyst Core");
     expect(forecast.composition).toMatchObject([
       {
         type: "deckmouth",
@@ -126,7 +126,7 @@ describe("authored wave formations", () => {
       "furnace",
       "reservoir",
     ]);
-    expect(fourth.routes[3]?.arrivalWindowLabel).toBe("Arrivals 2–12.4 s after assault starts");
+    expect(fourth.routes[3]?.arrivalWindowLabel).toBe("Arrivals 5–11 s after assault starts");
     expect(fourth.approachLabel).toBe("4 active approaches");
   });
 

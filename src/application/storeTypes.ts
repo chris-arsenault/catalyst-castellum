@@ -116,6 +116,8 @@ export interface UiSlice {
   graftPreview: GraftPreview | null;
   roomEffectPreview: RoomEffectPreview | null;
   towerBuildSelection: TowerBuildSelection | null;
+  focusedRouteId: string | null;
+  focusRoute: (routeId: string | null) => void;
   selectedTowerId: TowerInstanceId | null;
   movingTowerId: TowerInstanceId | null;
   acknowledgeStageIntro: (guideId: string) => void;

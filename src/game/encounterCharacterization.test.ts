@@ -128,8 +128,8 @@ describe("post-M1 process encounter characterization", () => {
       emitted: 0.06,
       reservoirs: [5.94],
       upperSteam: 0.4993,
-      towers: [{ shots: 1, damage: 38.61 }],
-      enemies: [{ health: 9961.39, pathIndex: 0, progress: 0.448 }],
+      towers: [{ shots: 1, damage: 71.5 }],
+      enemies: [{ health: 9928.5, pathIndex: 0, progress: 0.448 }],
       fields: [
         { id: "enemy:1:emission", remaining: 1.4, intensity: 0.24 },
         { id: `tower:${towerId}:steam-wake`, remaining: 3.2, intensity: 0.19 },
@@ -142,8 +142,8 @@ describe("post-M1 process encounter characterization", () => {
       reservoirs: [3.6],
       upperSteam: 0.386796607,
       roomHydrogen: 1.62304196,
-      towers: [{ shots: 3, damage: 95.81 }],
-      enemies: [{ health: 9904.19, pathIndex: 16, progress: 0.6264 }],
+      towers: [{ shots: 3, damage: 128.7 }],
+      enemies: [{ health: 9871.3, pathIndex: 16, progress: 0.6264 }],
     });
     const restored = runtime.save.decode(runtime.save.encode(state));
     expect(restored).not.toBeNull();
@@ -159,8 +159,8 @@ describe("post-M1 process encounter characterization", () => {
       storedHydrogen: 0,
       upperSteam: 0.313746214,
       roomHydrogen: 1.624237543,
-      towers: [{ shots: 7, damage: 210.21 }],
-      enemies: [{ health: 9789.79, pathIndex: 43, progress: 0.5064 }],
+      towers: [{ shots: 7, damage: 243.1 }],
+      enemies: [{ health: 9756.9, pathIndex: 43, progress: 0.5064 }],
     });
     const exhausted = advanceFixtureTicks(runtime, state, 10);
     expect(measured(exhausted.encounter.stats.reagentEmitted)).toBe(6);

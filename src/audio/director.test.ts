@@ -139,7 +139,7 @@ beforeEach(() => {
 });
 
 describe("createMusicDirector cue lifecycle", () => {
-  it("starts every voice of the first cue from silence", async () => {
+  it("carries The Penny Pump into planning at a quieter level without restarting", async () => {
     const director = createMusicDirector(harness.engine, ALWAYS_CHIP);
     director.setCue({ track: "menu", mood: "title" });
     await flushAsync();
@@ -147,7 +147,12 @@ describe("createMusicDirector cue lifecycle", () => {
     expect(harness.log.groups).toHaveLength(1);
     const group = harness.log.groups[0]!;
     expect(group.track).toBe("menu");
-    expect(group.entries.map((entry) => entry.voice)).toEqual(["pulse1", "pulse2", "triangle"]);
+    expect(group.entries.map((entry) => entry.voice)).toEqual(["mix"]);
+    director.setCue({ track: "menu", mood: "planning" });
+    await flushAsync();
+    expect(harness.log.groups).toHaveLength(1);
+    expect(director.currentCue()).toEqual({ track: "menu", mood: "planning" });
+    expect(harness.log.moodRamps[0]?.mood.levels.mix).toBeLessThan(group.entries[0]!.layerLevel);
     expect(harness.log.delayBeats[0]).toBeCloseTo(60 / MUSIC_TRACKS.menu.renditions.chip.bpm, 6);
   });
 
@@ -205,6 +210,17 @@ describe("createMusicDirector transitions and effects", () => {
     expect(harness.log.releases[0]?.track).toBe("assault");
     expect(harness.log.releases[0]?.washOut).toBeGreaterThan(0);
     expect(director.currentCue()).toEqual({ track: "danger", mood: "full" });
+  });
+
+  it("starts the complete planning mix on the first beat after an assault", async () => {
+    const director = createMusicDirector(harness.engine, ALWAYS_CHIP);
+    director.setCue({ track: "assault", mood: "steady" });
+    await flushAsync();
+    harness.setTime(0.1);
+    director.setCue({ track: "menu", mood: "planning" });
+    await flushAsync();
+
+    expect(harness.log.groups[1]?.entries).toMatchObject([{ voice: "mix", entryOffset: 0 }]);
   });
 
   it("holds the incoming lead back on de-escalations", async () => {

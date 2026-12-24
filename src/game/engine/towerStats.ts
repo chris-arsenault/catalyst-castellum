@@ -1,4 +1,5 @@
 import type { CombatDefinition, EncounterState, EncounterTower } from "../encounter/types";
+import { CALIBRATION_PERCENT, hasGraftService } from "../world/graftServices";
 import { towerDefinition } from "../encounter/catalogs";
 import {
   environmentalTowerCadenceMultiplier,
@@ -26,8 +27,16 @@ export const effectiveTowerStats = (
   });
   const ceilingBurner =
     tower.chassisId === "carbon_burner" && tower.placement.mountFace === "ceiling";
+  const calibrated =
+    state &&
+    tower.provenance === "hull" &&
+    upgrades.length > 0 &&
+    hasGraftService(state.map, "calibration");
   return {
-    damageMultiplier: upgrades.reduce((value, upgrade) => value * upgrade.damageMultiplier, 1),
+    damageMultiplier: upgrades.reduce(
+      (value, upgrade) => value * upgrade.damageMultiplier,
+      calibrated ? 1 + CALIBRATION_PERCENT / 100 : 1
+    ),
     cadence:
       chassis.cadence *
       upgrades.reduce((value, upgrade) => value * upgrade.cadenceMultiplier, 1) *

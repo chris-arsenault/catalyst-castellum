@@ -14,7 +14,7 @@ export const installEquipment = async (
   await expect(page.getByTestId("vessel-manual")).toHaveCount(0);
 };
 
-/** A new campaign opens in the captain's log before entering its first claim. */
+/** A new campaign opens in the captain’s log before entering the first town. */
 export const startNewGame = async (page: Page, slot = 1, guidance = true): Promise<void> => {
   const guidanceChoice = page.getByTestId(`new-game-guidance-slot-${slot}`);
   await expect(guidanceChoice).toBeChecked();
@@ -31,8 +31,8 @@ export const startGuidedTutorial = async (page: Page): Promise<void> => {
   await page.getByTestId("enter-control-room").click();
   const intro = page.getByTestId("tutorial-stage-intro");
   await expect(intro).toBeVisible();
-  await expect(intro).toContainText("Hold Claim 8-Delta");
-  await expect(intro).toContainText("Establish route coverage");
+  await expect(intro).toContainText("Hold Eightpenny Well");
+  await expect(intro).toContainText("Cover the well approach");
   await page.getByTestId("enter-stage-controls").click();
   await expect(page.getByTestId("game-map")).toBeVisible();
   await expect(page.getByTestId("tutorial-task-card")).toContainText(
@@ -43,6 +43,6 @@ export const startGuidedTutorial = async (page: Page): Promise<void> => {
 export const skipGuidance = async (page: Page): Promise<void> => {
   const taskCard = page.getByTestId("tutorial-task-card");
   if (!(await taskCard.isVisible())) return;
-  await taskCard.getByRole("button", { name: "Skip guided lesson" }).click();
+  await taskCard.getByRole("button", { name: "Skip field drill" }).click();
   await expect(taskCard).toBeHidden();
 };

@@ -25,7 +25,8 @@ export interface MusicCueInputs {
   coreIntegrityFraction: number;
 }
 
-const PLANNING: MusicCueState = { track: "interlude", mood: "planning" };
+const PLANNING: MusicCueState = { track: "menu", mood: "planning" };
+const QUICK_PLAY: MusicCueState = { track: "interlude", mood: "planning" };
 const AFTERGLOW: MusicCueState = { track: "interlude", mood: "afterglow" };
 
 const PHASE_CUES: Record<Exclude<GamePhase, "assault">, MusicCueState> = {
@@ -56,5 +57,6 @@ const assaultCue = (inputs: MusicCueInputs): MusicCueState => {
 export const selectMusicCue = (inputs: MusicCueInputs): MusicCue => {
   if (!inputs.inSession || inputs.phase === null) return { track: "menu", mood: "title" };
   if (inputs.phase === "assault") return assaultCue(inputs);
-  return PHASE_CUES[inputs.phase];
+  const cue = PHASE_CUES[inputs.phase];
+  return inputs.assaultTheme === "harker" && cue.mood === "planning" ? QUICK_PLAY : cue;
 };

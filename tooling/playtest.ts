@@ -99,6 +99,10 @@ const evaluationFailure = (evaluation: LevelEvaluation): string | null => {
   for (const control of evaluation.failureControls) {
     if (control.success) reasons.push(`${control.planName} failure control unexpectedly passed`);
     if (!control.stable) reasons.push(`${control.planName} failure control was unstable`);
+    if (control.rejectedActions > 0)
+      reasons.push(
+        `${control.planName} failure control had ${control.rejectedActions} rejected actions`
+      );
   }
   return reasons.length > 0 ? `${evaluation.levelId}: ${reasons.join(", ")}` : null;
 };

@@ -404,31 +404,6 @@
   box-shadow: 0 0 22px rgba(199, 224, 92, 0.16);
 }
 
-.logbook-transit {
-  display: grid;
-  min-height: 0;
-  padding: clamp(14px, 3vw, 38px);
-  place-items: center;
-  overflow: auto;
-}
-
-.logbook-transit-skip {
-  display: block;
-  width: min(660px, 100%);
-  padding: 0;
-  border: 1px solid #3a6d5c;
-  border-radius: 12px;
-  background: #0a1512;
-  box-shadow: 0 34px 100px rgba(0, 0, 0, 0.5);
-  cursor: pointer;
-}
-
-.logbook-transit .intermission-visual {
-  min-height: 520px;
-  border: 0;
-  border-radius: 12px;
-}
-
 @media (max-width: 900px) {
   .logbook-body {
     grid-template-columns: minmax(0, 1fr);

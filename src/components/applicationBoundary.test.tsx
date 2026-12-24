@@ -44,7 +44,10 @@ describe("application decision and phase rendering", () => {
 
     const button = screen.getByTestId("start-assault") as HTMLButtonElement;
     expect(button.disabled).toBe(false);
+    fireEvent.click(screen.getByRole("button", { name: "Trace West Intake" }));
+    expect(useGameStore.getState().focusedRouteId).toBeTruthy();
     fireEvent.click(button);
+    expect(useGameStore.getState().focusedRouteId).toBeNull();
     expect(useGameStore.getState().game.phase).toBe("assault");
     expect(screen.queryByTestId("start-assault")).toBeNull();
   });
@@ -67,10 +70,27 @@ describe("application decision and phase rendering", () => {
     expect(within(strip).getByText("5 × Deckmouth")).toBeTruthy();
     expect(within(strip).getByText("Level 12")).toBeTruthy();
     expect(within(strip).getByText("Steady formation")).toBeTruthy();
-    expect(within(strip).getByText("West Breach → Catalyst Core")).toBeTruthy();
+    expect(within(strip).getByText("Ground ×0")).toBeTruthy();
+    fireEvent.click(within(strip).getByRole("button", { name: "Trace West Intake" }));
+    const reset = within(strip).getByRole("button", { name: "Show all routes" });
+    expect(reset.getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(reset);
+    expect(useGameStore.getState().focusedRouteId).toBeNull();
+    const placed = DEFAULT_GAME_RUNTIME.execute(buildState(), {
+      type: "place_tower",
+      chassisId: "flash_chamber",
+      anchor: { column: 6, elevation: 8 },
+      mountFace: "left_wall",
+      orientation: "right",
+    });
+    expect(placed.accepted).toBe(true);
+    publish(placed.state);
+    expect(within(strip).getByText("Ground ×1")).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: /wave forecast/i }));
-    expect(screen.getByTestId("wave-forecast-details")).toBeTruthy();
+    expect(
+      within(screen.getByTestId("wave-forecast-details")).getByText("West Intake → Catalyst Core")
+    ).toBeTruthy();
     expect(screen.getByText("Enemy routes").nextElementSibling?.textContent).toBe("1");
   });
 });

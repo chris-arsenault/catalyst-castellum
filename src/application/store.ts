@@ -48,6 +48,7 @@ const CLEAN_TUTORIAL_UI = {
   graftPreview: null,
   roomEffectPreview: null,
   towerBuildSelection: null,
+  focusedRouteId: null,
   selectedTowerId: null,
   movingTowerId: null,
 };

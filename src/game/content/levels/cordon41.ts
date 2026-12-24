@@ -45,7 +45,8 @@ export const CORDON_41_LEVEL: LevelDefinition = {
   enemyLevel: 25,
   focusRoomId: "furnace",
   featuredReactionIds: ["chlor_alkali_electrolysis"],
-  startingMatter: 330,
+  waveMatter: [24, 24, 24, 24, 12],
+  startingMatter: 310,
   startingCoreIntegrity: 100,
   assaultTheme: "standard",
   supplies: actTwoSupplies(
@@ -91,30 +92,32 @@ export const CORDON_41_LEVEL: LevelDefinition = {
     {
       id: "buffer_screen",
       wave: wave(
-        on("sensor_base", enemySequence(6, "splitback", 0.5, 2.8, -5)),
-        on("sensor_ladder", enemySequence(5, "redlung", 1.5, 3, -6)),
-        on("sensor_high", enemySequence(5, "glowbag", 2, 2.8, -6))
+        on("sensor_base", enemySequence(6, "splitback", 0.5, 2.8, -4)),
+        on("sensor_ladder", enemySequence(5, "redlung", 1.5, 3, -5)),
+        on("sensor_high", enemySequence(5, "glowbag", 2, 2.8, -5))
       ),
       availability: AVAILABLE,
     },
     {
       id: "double_reading",
       wave: wave(
-        on("sensor_base", enemySequence(8, "shear_jelly", 0.5, 2.1, -5)),
-        on("sensor_ladder", enemySequence(8, "clatter", 1, 1.8, -4)),
-        on("sensor_high", enemySequence(6, "glowbag", 1.5, 2.5, -5)),
-        on("sensor_ladder", enemySequence(1, "anchor", 3, 1, -6))
+        on("sensor_base", enemySequence(8, "shear_jelly", 0.5, 2.1, -3)),
+        on("sensor_ladder", enemySequence(8, "clatter", 1, 1.8, -2)),
+        on("sensor_high", enemySequence(6, "glowbag", 1.5, 1.35, -3)),
+        on("sensor_ladder", enemySequence(1, "anchor", 3, 1, -4))
       ),
       availability: AVAILABLE,
     },
     {
       id: "cordon_recovery",
+      // The short gallery bypass sends two kinds of flyers through the same firing arc.
       wave: wave(
-        on("sensor_base", enemySequence(8, "splitback", 0.5, 2, -4)),
-        on("sensor_ladder", enemySequence(9, "clatter", 1, 1.65, -4)),
-        on("sensor_high", enemySequence(7, "glowbag", 1.5, 2.2, -4)),
-        on("sensor_base", enemySequence(5, "redlung", 2, 3, -4)),
-        on("sensor_ladder", enemySequence(1, "anchor", 3.5, 5, -5))
+        on("sensor_base", enemySequence(8, "splitback", 0.5, 2, -1)),
+        on("sensor_ladder", enemySequence(9, "clatter", 1, 1.65, -1)),
+        on("sensor_high", enemySequence(7, "glowbag", 7.5, 0.65, -1)),
+        on("sensor_base", enemySequence(5, "redlung", 2, 3, -1)),
+        on("sensor_ladder", enemySequence(1, "anchor", 1.3, 5, -2)),
+        on("sensor_high", enemySequence(4, "shear_jelly", 8, 1.25, -1))
       ),
       availability: AVAILABLE,
     },

@@ -63,7 +63,7 @@ describe("exercise application recovery and clock", () => {
     });
     expect(advance).toHaveBeenCalledTimes(1);
     expect(advance.mock.calls[0]![1]).toBe(1);
-    fireEvent.click(screen.getByRole("button", { name: "Pause simulation" }));
+    fireEvent.click(screen.getByRole("button", { name: "Pause game" }));
     fireEvent.click(screen.getByRole("checkbox", { name: "Show wave guidance" }));
     fireEvent.click(screen.getByTestId("simulation-speed"));
     expect(screen.getByTestId("simulation-speed").textContent).toContain("2×");
@@ -75,7 +75,7 @@ describe("exercise application recovery and clock", () => {
       vi.advanceTimersByTime(5000);
     });
     expect(advance).toHaveBeenCalledTimes(1);
-    fireEvent.click(screen.getByRole("button", { name: "Resume simulation" }));
+    fireEvent.click(screen.getByRole("button", { name: "Resume game" }));
     act(() => {
       now = 5150;
       vi.advanceTimersByTime(50);

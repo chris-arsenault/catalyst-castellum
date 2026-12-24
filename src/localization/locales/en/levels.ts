@@ -1,374 +1,353 @@
 export const LEVEL_MESSAGES = {
-  "levels.claim_8_delta.name": "Claim 8-Delta",
-  "levels.claim_8_delta.kicker": "Licensed recovery · Remote cutter approach",
+  "levels.claim_8_delta.name": "Eightpenny Well",
+  "levels.claim_8_delta.kicker": "School tank · Well house",
   "levels.claim_8_delta.briefing":
-    "Eight-Delta’s residents are following the remote cutter back toward the hull. The cutaway exposes a single Cthonic approach to the Catalyst Core and enough sound wall to establish the first mounted defense.",
+    "The well main climbs above the Core before it doubles back. A gun on the long wall has room for several shots.",
   "levels.claim_8_delta.lesson":
-    "Read route coverage, mount a Flash Chamber or Caustic Jet on the claim structure, and improve finite target service as each formation grows.",
-  "levels.harkers_brace.name": "Harker's Brace",
-  "levels.harkers_brace.kicker": "Claim recovery · Stacked cuttings",
-  "levels.harkers_brace.briefing":
-    "Harker's Brace climbs through two elevations of broken claim structure. The intrusion route crosses walls, ceilings, ladders, and occluding partitions before it reaches the Core.",
-  "levels.harkers_brace.lesson":
-    "Compare corridor and downward Carbon Burner geometry, then use route-distance priority to hold formations across elevation changes.",
-  "levels.twelve_cask.name": "Twelve-Cask",
-  "levels.twelve_cask.kicker": "Salvage contract · Cask galleries",
-  "levels.twelve_cask.briefing":
-    "Twelve-Cask opens into broad salvage galleries where simultaneous arrivals exceed one firing line. Stable floors support Acid Pots and Quench Coils beside the established wall apparatus.",
-  "levels.twelve_cask.lesson":
-    "Combine finite firing capacity, acid rupture, and quench control. Overlapping Acid and Caustic coatings release an optional neutralization burst.",
-  "levels.morrow_pocket.name": "Morrow Pocket",
-  "levels.morrow_pocket.kicker": "Independent claim · Open defense",
-  "levels.morrow_pocket.briefing":
-    "Morrow Pocket returns mixed salvage through six exposed chambers before the cutter reaches the Core. The claim provides reactant gas, water, brine, open sockets, and route plans; the crew chooses where the defense takes shape.",
-  "levels.morrow_pocket.lesson":
-    "Build from the established defensive tools, then extend damage, control, storage, and feed economy across five assaults.",
-  "levels.kettleblack.name": "Kettleblack",
-  "levels.kettleblack.kicker": "Independent survey · Ringglass wreck",
-  "levels.kettleblack.briefing":
-    "Kettleblack is a long sealed wreck whose return crosses every coupled chamber before reaching the vessel. The room graft bought after Morrow Pocket now lies on that final approach.",
-  "levels.kettleblack.lesson":
-    "Mount and upgrade a permanent hull tower, then combine it with recoverable site coverage across the wreck.",
-  "levels.cordon_41.name": "Cordon 41",
-  "levels.cordon_41.kicker": "Council recovery · Sensor wall",
-  "levels.cordon_41.briefing":
-    "Cordon 41 rises through a narrow stack of instrument rooms and ladder shafts. Its pressure feed carries nitrogen, hydrogen, and oxygen past iron and platinum catalyst beds while the damaged sensor wall draws a supported return toward the Core.",
-  "levels.cordon_41.lesson":
-    "Use the established controls to build across the vertical route. Nitrogen chemistry adds a sustained atmospheric option beside every Act I defense.",
-  "levels.junction_l6.name": "Junction L-6",
-  "levels.junction_l6.kicker": "Coremark trial · Freight lattice",
-  "levels.junction_l6.briefing":
-    "Junction L-6 is a broad working freight deck with high-capacity gas service and nickel-bearing surfaces in the intake train. Carbon monoxide and hydrogen can carry nickel between cool and heated chambers while industrial returns cross the full deck.",
-  "levels.junction_l6.lesson":
-    "Shape a defense around feed rate, room temperature, and travel time. Nickel transport adds a mobile hazard and reusable catalytic surface to the existing catalog.",
-  "levels.pell_cut.name": "Pell Cut",
-  "levels.pell_cut.kicker": "Scale trial · Parallel arrays",
-  "levels.pell_cut.briefing":
-    "Pell Cut links four industrial arrays to one long process route. The combined feed includes hydrogen fluoride, reactant gas, water, and brine; a Fluorine Cell can convert the new gas into an aggressive optional hazard while the established defenses remain available.",
-  "levels.pell_cut.lesson":
-    "Build for the synchronized formations, manage the industrial feed, and hold the Core through the complete Act II scale test.",
-  "levels.station_14.name": "Station 14",
-  "levels.station_14.kicker": "Council recovery · Split observation post",
-  "levels.station_14.briefing":
-    "Station 14 spans a tall observation stack whose two mapped positions share one physical route. Sealed process rooms hold uranyl fluoride stock, while the dry service header carries HF beside the established reactant feed.",
-  "levels.station_14.lesson":
-    "UF₆ travels as a heavy reactive gas. Steam converts it into a room-bound UO₂F₂ deposit and four parts HF; dry heat and recovered F₂ lift that deposit back into the gas line.",
-  "levels.vasker_store.name": "Vasker Store",
-  "levels.vasker_store.kicker": "Council recovery · Ringglass stores",
-  "levels.vasker_store.briefing":
-    "Vasker Store joins broad stock rooms, a tall furnace bay, and staggered galleries along one shifting-looking route. Its mixed service inventory supports combustion, nitrogen, nickel, uranium, chlorine, and liquid-control defenses from the full process catalog.",
-  "levels.vasker_store.lesson":
-    "Read each formation, choose the rooms that keep useful residence time in both heights, and adapt the established defense as the dominant composition changes.",
-  "levels.lane_six.name": "Lane Six",
-  "levels.lane_six.kicker": "Council clearance · Inner approach",
-  "levels.lane_six.briefing":
-    "Lane Six is a long service approach with large chambers, high-capacity headers, and a compressed return cadence. Every established process remains available while the Council convoy waits behind the Core.",
-  "levels.lane_six.lesson":
-    "Build overlapping coverage, replenish the feeds that carry the defense, and preserve enough Matter to answer faster and heavier columns on the same route.",
-  "levels.pell_cordon.name": "Pell Cordon",
-  "levels.pell_cordon.kicker": "Council closure · Pell emergence",
-  "levels.pell_cordon.briefing":
-    "The Pell cordon links the closure device to a stepped industrial route at the center of the emergence. The Near Voice returns every movement class, support behavior, and feed demand the vessel has already faced.",
-  "levels.pell_cordon.lesson":
-    "Hold the complete processing cycle, change the defense as the copied formations change, and keep the Core standing until the closure load finishes.",
-  "levels.station_14.rounds.first_beacon.title": "First beacon",
-  "levels.station_14.rounds.first_beacon.detail":
-    "A lone deckmouth follows the cutter’s first beacon through the complete observation route.",
-  "levels.station_14.rounds.first_beacon.objective":
-    "Commission an efficient opening defense and map its useful chamber time.",
-  "levels.station_14.rounds.split_position.title": "Split position",
-  "levels.station_14.rounds.split_position.detail":
-    "Clatters occupy the ladder stack while a shear-jelly and glowbag cross the upper volume.",
-  "levels.station_14.rounds.split_position.objective":
-    "Extend useful exposure across both heights and capture the glowbag’s emitted hydrogen.",
-  "levels.station_14.rounds.shielded_return.title": "Shielded return",
-  "levels.station_14.rounds.shielded_return.detail":
-    "An Anchor carries a field across splitback shells and redlung resistance.",
-  "levels.station_14.rounds.shielded_return.objective":
-    "Concentrate sustained damage and control where the protected column shares a room.",
-  "levels.station_14.rounds.fourth_signal.title": "Fourth signal",
-  "levels.station_14.rounds.fourth_signal.detail":
-    "A fast mixed return fills both mapped positions while the extra beacon repeats the vessel cadence.",
-  "levels.station_14.rounds.fourth_signal.objective":
-    "Keep each active chamber supplied through the compressed movement cycle.",
-  "levels.station_14.rounds.near_echo.title": "Near echo",
-  "levels.station_14.rounds.near_echo.detail":
-    "The complete Station 14 return layers armor, flight, climbing, field support, and emitted reagent.",
-  "levels.station_14.rounds.near_echo.objective":
-    "Sustain the chosen network, recover all three beacons, and clear the observation post.",
-  "levels.vasker_store.rounds.outer_store.title": "Outer store",
-  "levels.vasker_store.rounds.outer_store.detail":
-    "Two flintjacks establish the fast route across the broad outer stock rooms.",
-  "levels.vasker_store.rounds.outer_store.objective":
-    "Place the first defense where a fast crossing still receives useful exposure.",
-  "levels.vasker_store.rounds.heavy_store.title": "Heavy store",
-  "levels.vasker_store.rounds.heavy_store.detail":
-    "Splitbacks and redlungs replace speed with shell, resistance, and a spaced approach.",
-  "levels.vasker_store.rounds.heavy_store.objective":
-    "Adapt the opening network for sustained damage against the heavy column.",
-  "levels.vasker_store.rounds.upper_store.title": "Upper store",
-  "levels.vasker_store.rounds.upper_store.detail":
-    "Clatters, flyers, and a glowbag cross the tall rooms under an Anchor field.",
-  "levels.vasker_store.rounds.upper_store.objective":
-    "Cover both layers and break the shared field inside an overlapping chamber.",
-  "levels.vasker_store.rounds.overlap_cycle.title": "Overlap cycle",
-  "levels.vasker_store.rounds.overlap_cycle.detail":
-    "Fast walkers, deckmouths, redlungs, and emitters alternate through the store’s different chamber shapes.",
-  "levels.vasker_store.rounds.overlap_cycle.objective":
-    "Balance burst cadence, persistent exposure, and feed inventory across the mixed return.",
-  "levels.vasker_store.rounds.closure_stock.title": "Closure stock",
-  "levels.vasker_store.rounds.closure_stock.detail":
-    "The full supported formation enters while the cutter loads the treated ringglass.",
-  "levels.vasker_store.rounds.closure_stock.objective":
-    "Hold the stores, preserve the processing cycle, and recover the closure stock.",
-  "levels.lane_six.rounds.lane_marker.title": "Lane marker",
-  "levels.lane_six.rounds.lane_marker.detail":
-    "Three deckmouths establish the long approach and the convoy’s first timing mark.",
-  "levels.lane_six.rounds.lane_marker.objective":
-    "Build economical coverage across the lane and reserve Matter for expansion.",
-  "levels.lane_six.rounds.fast_column.title": "Fast column",
-  "levels.lane_six.rounds.fast_column.detail":
-    "Flintjacks and ladder-running clatters compress the arrival window across the whole route.",
-  "levels.lane_six.rounds.fast_column.objective":
-    "Increase coverage uptime and close gaps between damage cycles.",
-  "levels.lane_six.rounds.field_column.title": "Field column",
-  "levels.lane_six.rounds.field_column.detail":
-    "An Anchor protects splitbacks, redlungs, and hydrogen-emitting glowbags in one dense column.",
-  "levels.lane_six.rounds.field_column.objective":
-    "Stack damage and control where the formation remains grouped under the field.",
-  "levels.lane_six.rounds.convoy_window.title": "Convoy window",
-  "levels.lane_six.rounds.convoy_window.detail":
-    "A large mixed return occupies every route segment while the Council convoy begins its crossing.",
-  "levels.lane_six.rounds.convoy_window.objective":
-    "Replenish active feeds and sustain every commissioned chamber through the full window.",
-  "levels.lane_six.rounds.whole_lane.title": "Whole lane",
-  "levels.lane_six.rounds.whole_lane.detail":
-    "The Near Voice fills Lane Six with a veteran supported column at convoy cadence.",
-  "levels.lane_six.rounds.whole_lane.objective":
-    "Hold the route, protect the convoy, and preserve a complete defense for Pell.",
-  "levels.pell_cordon.rounds.outer_boundary.title": "Outer boundary",
-  "levels.pell_cordon.rounds.outer_boundary.detail":
-    "Deckmouths and clatters test the first closure marker across the stepped route.",
-  "levels.pell_cordon.rounds.outer_boundary.objective":
-    "Establish the defense and preserve Matter for the closure sequence.",
-  "levels.pell_cordon.rounds.copied_cadence.title": "Copied cadence",
-  "levels.pell_cordon.rounds.copied_cadence.detail":
-    "Fast walkers and flyers repeat the timing of the ship’s previous assault cadence.",
-  "levels.pell_cordon.rounds.copied_cadence.objective":
-    "Change damage timing or add persistent coverage across the copied gaps.",
-  "levels.pell_cordon.rounds.closure_load.title": "Closure load",
-  "levels.pell_cordon.rounds.closure_load.detail":
-    "An Anchor binds armor, resistance, climbing, and emitted reagent into one protected load.",
-  "levels.pell_cordon.rounds.closure_load.objective":
-    "Break the field and maintain the full process while Vela charges the device.",
-  "levels.pell_cordon.rounds.counter_pattern.title": "Counter-pattern",
-  "levels.pell_cordon.rounds.counter_pattern.detail":
-    "The formation expands across every movement class and arrives at industrial cadence.",
-  "levels.pell_cordon.rounds.counter_pattern.objective":
-    "Adapt chamber roles, replenish critical feeds, and hold the complete route.",
-  "levels.pell_cordon.rounds.near_voice.title": "Near Voice",
-  "levels.pell_cordon.rounds.near_voice.detail":
-    "A veteran Anchor carries the Near Voice pattern inside the campaign’s largest mixed return.",
-  "levels.pell_cordon.rounds.near_voice.objective":
-    "Sustain the final defense until the closure load completes and the Pell boundary holds.",
-  "levels.claim_8_delta.rounds.first_coverage.title": "First coverage",
+    "Aim a Flash Chamber down the route or put a Caustic Jet by the pump. Watch where the first beasts get past.",
+  "levels.claim_8_delta.rounds.first_coverage.title": "First draw",
   "levels.claim_8_delta.rounds.first_coverage.detail":
-    "Five deckmouths establish the fixed approach from the cutter breach to the Catalyst Core.",
+    "Five Deckmouths follow the sound of the pump.",
   "levels.claim_8_delta.rounds.first_coverage.objective":
-    "Mount a direct-fire tower where its range covers several route cells.",
-  "levels.claim_8_delta.rounds.rapid_service.title": "Rapid service",
+    "Aim along the pipe to keep them in range.",
+  "levels.claim_8_delta.rounds.rapid_service.title": "Sparks in the grate",
   "levels.claim_8_delta.rounds.rapid_service.detail":
-    "Eight flintjacks shorten the time available to acquire, fire, and reacquire.",
+    "Eight Flintjacks race through the same passage.",
   "levels.claim_8_delta.rounds.rapid_service.objective":
-    "Add cadence or a second firing line before the faster formation arrives.",
-  "levels.claim_8_delta.rounds.mixed_column.title": "Mixed column",
-  "levels.claim_8_delta.rounds.mixed_column.detail":
-    "Deckmouths and flintjacks share the route at different speeds.",
+    "Add a second line to catch runners between shots.",
+  "levels.claim_8_delta.rounds.mixed_column.title": "Passing lane",
+  "levels.claim_8_delta.rounds.mixed_column.detail": "Flintjacks overtake the slower Deckmouths.",
   "levels.claim_8_delta.rounds.mixed_column.objective":
-    "Use coverage and target priority to keep both movement rates under fire.",
-  "levels.claim_8_delta.rounds.upgrade_pressure.title": "Upgrade pressure",
+    "Target the leader so a fast runner always has a gun on it.",
+  "levels.claim_8_delta.rounds.upgrade_pressure.title": "Crowded main",
   "levels.claim_8_delta.rounds.upgrade_pressure.detail":
-    "A dense column tests the visible damage and service gains from early upgrades.",
+    "A longer stream of Flintjacks leaves little time to reload.",
   "levels.claim_8_delta.rounds.upgrade_pressure.objective":
-    "Improve the established defense while preserving enough Matter for useful coverage.",
-  "levels.claim_8_delta.rounds.claim_exam.title": "Claim defense",
+    "Upgrade a busy tower or cover its blind spot with another.",
+  "levels.claim_8_delta.rounds.claim_exam.title": "Dinner bell",
   "levels.claim_8_delta.rounds.claim_exam.detail":
-    "A veteran mixed return fills the complete Claim 8-Delta approach.",
+    "Two Redlungs join the rush. They shrug off pressure shots.",
   "levels.claim_8_delta.rounds.claim_exam.objective":
-    "Hold the claim with overlapping direct towers and route-based priorities.",
+    "Put caustic spray on the Redlungs and keep a gun on the fast tail.",
+  "levels.harkers_brace.name": "Harker’s Brace",
+  "levels.harkers_brace.kicker": "Hill tanks · Two heights",
+  "levels.harkers_brace.briefing":
+    "The brace carries beasts up a ladder, across the galleries and down toward the Core. Beams block shots between floors.",
+  "levels.harkers_brace.lesson":
+    "Compare the long reach of a wall gun with the wide arc of a Carbon Burner above the ladder.",
   "levels.harkers_brace.rounds.brace_wall.title": "Brace wall",
-  "levels.harkers_brace.rounds.brace_wall.detail":
-    "Deckmouths climb into a long corridor exposed to the claim wall.",
+  "levels.harkers_brace.rounds.brace_wall.detail": "Seven Deckmouths climb into the long corridor.",
   "levels.harkers_brace.rounds.brace_wall.objective":
-    "Project along the corridor and compare its useful route coverage.",
-  "levels.harkers_brace.rounds.brace_ceiling.title": "Brace ceiling",
-  "levels.harkers_brace.rounds.brace_ceiling.detail":
-    "A faster formation passes beneath short overhead mounting surfaces.",
-  "levels.harkers_brace.rounds.brace_ceiling.objective":
-    "Use a wider downward field to service clustered movement below the brace.",
-  "levels.harkers_brace.rounds.split_height.title": "Split height",
-  "levels.harkers_brace.rounds.split_height.detail":
-    "Ground movement and upper-space shear jellies occupy separate elevations.",
+    "Aim down the corridor so each beast stays in range.",
+  "levels.harkers_brace.rounds.brace_ceiling.title": "Under the beam",
+  "levels.harkers_brace.rounds.brace_ceiling.detail": "Ten Flintjacks pass beneath a low ceiling.",
+  "levels.harkers_brace.rounds.brace_ceiling.objective": "Point a burner down across the pack.",
+  "levels.harkers_brace.rounds.split_height.title": "Split heights",
+  "levels.harkers_brace.rounds.split_height.detail": "Shear-jellies drift above the Flintjacks.",
   "levels.harkers_brace.rounds.split_height.objective":
-    "Cover both movement layers with mount-aware orientations.",
-  "levels.harkers_brace.rounds.climbing_column.title": "Climbing column",
+    "Check that the firing arcs reach both heights.",
+  "levels.harkers_brace.rounds.climbing_column.title": "Loose rungs",
   "levels.harkers_brace.rounds.climbing_column.detail":
-    "Clatters compress the ladder ascent while deckmouths hold the lower route.",
+    "Clatters climb fast enough to pass the Deckmouths.",
   "levels.harkers_brace.rounds.climbing_column.objective":
-    "Resolve targets by remaining route distance through climbs and falls.",
-  "levels.harkers_brace.rounds.brace_exam.title": "Brace defense",
+    "Cover the top of the ladder and aim at the leader.",
+  "levels.harkers_brace.rounds.brace_exam.title": "Hill pressure",
   "levels.harkers_brace.rounds.brace_exam.detail":
-    "A mixed formation occupies the walls, ladders, corridors, and upper volume together.",
+    "Flyers cross overhead while two Redlungs push through below.",
   "levels.harkers_brace.rounds.brace_exam.objective":
-    "Hold both elevations with complementary wall and ceiling coverage.",
-  "levels.twelve_cask.rounds.finite_service.title": "Finite service",
+    "Reserve spray for the deck and keep the upper crossing under fire.",
+  "levels.twelve_cask.name": "Barrel Ford",
+  "levels.twelve_cask.kicker": "Coopers’ yard · Barrel sheds",
+  "levels.twelve_cask.briefing":
+    "The sheds give floor towers room to work. Incoming packs bunch up as they cross between vats.",
+  "levels.twelve_cask.lesson":
+    "An Acid Pot splashes groups. Overlap its acid with caustic spray for a neutralization burst.",
+  "levels.twelve_cask.rounds.finite_service.title": "Rolling stock",
   "levels.twelve_cask.rounds.finite_service.detail":
-    "A measured opening formation establishes how many targets one tower can service.",
+    "A dozen Flintjacks run the length of the sheds.",
   "levels.twelve_cask.rounds.finite_service.objective":
-    "Place complementary firing lines before simultaneous arrivals exceed one tower.",
-  "levels.twelve_cask.rounds.bounded_area.title": "Bounded area",
-  "levels.twelve_cask.rounds.bounded_area.detail":
-    "A dense deckmouth group creates a useful but temporary area-damage window.",
+    "Space guns along the run to catch stragglers.",
+  "levels.twelve_cask.rounds.bounded_area.title": "Full barrels",
+  "levels.twelve_cask.rounds.bounded_area.detail": "Twelve Deckmouths come close together.",
   "levels.twelve_cask.rounds.bounded_area.objective":
-    "Place an Acid Pot where its minimum range and rupture radius fit the route.",
-  "levels.twelve_cask.rounds.route_control.title": "Route control",
-  "levels.twelve_cask.rounds.route_control.detail":
-    "Fast movement tests whether bounded slows extend useful coverage time.",
+    "Set an Acid Pot far enough back to clear its minimum range.",
+  "levels.twelve_cask.rounds.route_control.title": "Cold rinse",
+  "levels.twelve_cask.rounds.route_control.detail": "Flintjacks race past five slower Redlungs.",
   "levels.twelve_cask.rounds.route_control.objective":
-    "Pair a Quench Coil field with damage that benefits from the longer engagement.",
-  "levels.twelve_cask.rounds.armored_casks.title": "Armored casks",
-  "levels.twelve_cask.rounds.armored_casks.detail":
-    "Splitback shells and redlung resistance demand sustained mixed damage.",
+    "Use a Quench Coil to hold the pack under spray.",
+  "levels.twelve_cask.rounds.armored_casks.title": "Hard shells",
+  "levels.twelve_cask.rounds.armored_casks.detail": "Flintjacks slip between armored Splitbacks.",
   "levels.twelve_cask.rounds.armored_casks.objective":
-    "Use priority and upgrades to keep finite service on the heavy column.",
-  "levels.twelve_cask.rounds.cask_exam.title": "Cask defense",
+    "Strip the shells early and cover the sprint that follows.",
+  "levels.twelve_cask.rounds.cask_exam.title": "Last vat",
   "levels.twelve_cask.rounds.cask_exam.detail":
-    "A full mixed formation tests direct fire, area damage, and route control together.",
+    "Runners pass the armor as Redlungs enter behind them.",
   "levels.twelve_cask.rounds.cask_exam.objective":
-    "Hold Twelve-Cask with complementary chemical defenses.",
-  "levels.morrow_pocket.rounds.claim_entry.title": "Claim entry",
+    "Overlap acid and caustic spray where the pack gathers.",
+  "levels.morrow_pocket.name": "Morrow Mill",
+  "levels.morrow_pocket.kicker": "Flour mill · Two intakes",
+  "levels.morrow_pocket.briefing":
+    "The upper pipe skips the long approach from the west. Both routes meet on the way to the Core.",
+  "levels.morrow_pocket.lesson":
+    "Cover the join first or split your guns between the two entrances. Keep Matter for air cover.",
+  "levels.morrow_pocket.rounds.claim_entry.title": "Grinding floor",
   "levels.morrow_pocket.rounds.claim_entry.detail":
-    "A measured deckmouth return crosses every chamber and establishes the pocket’s full approach time.",
-  "levels.morrow_pocket.rounds.claim_entry.objective":
-    "Establish a defense in the rooms and medium that best fit your available Matter.",
-  "levels.morrow_pocket.rounds.split_levels.title": "Split levels",
+    "Deckmouths enter from the west. Flintjacks take the shortcut.",
+  "levels.morrow_pocket.rounds.claim_entry.objective": "Check which route reaches your guns first.",
+  "levels.morrow_pocket.rounds.split_levels.title": "Over the wheel",
   "levels.morrow_pocket.rounds.split_levels.detail":
-    "Flintjacks race the lower route while shear-jellies and veteran clatters cross the upper air and ladders.",
-  "levels.morrow_pocket.rounds.split_levels.objective":
-    "Extend coverage across both heights and preserve the first defense’s useful rooms.",
-  "levels.morrow_pocket.rounds.armored_claim.title": "Armored return",
+    "Five Shear-jellies come high while Flintjacks cross below.",
+  "levels.morrow_pocket.rounds.split_levels.objective": "Turn an upper gun toward the flight path.",
+  "levels.morrow_pocket.rounds.armored_claim.title": "Millstones",
   "levels.morrow_pocket.rounds.armored_claim.detail":
-    "Veteran splitbacks enter behind redlungs while an anchor shares its protection across the formation.",
+    "Splitbacks take the long route. Redlungs enter up top.",
   "levels.morrow_pocket.rounds.armored_claim.objective":
-    "Increase sustained damage or stack control with the defense already in place.",
-  "levels.morrow_pocket.rounds.support_wake.title": "Support wake",
+    "Aim caustic spray at the Redlungs and catch Splitbacks after they molt.",
+  "levels.morrow_pocket.rounds.support_wake.title": "Under cover",
   "levels.morrow_pocket.rounds.support_wake.detail":
-    "A dense mixed return combines armor, flight, emitted hydrogen, and a recharging protection field.",
+    "An Anchor comes through the upper pipe and shields both packs.",
   "levels.morrow_pocket.rounds.support_wake.objective":
-    "Use overlapping damage and residence-time control to break the supported formation.",
-  "levels.morrow_pocket.rounds.whole_pocket.title": "Whole pocket",
+    "Fire pressure shots at the Anchor to break the shared field.",
+  "levels.morrow_pocket.rounds.whole_pocket.title": "Last sack",
   "levels.morrow_pocket.rounds.whole_pocket.detail":
-    "The entire pocket returns as one layered column with veteran armor, fast climbers, flyers, emitters, and field support.",
+    "Glowbags and Shear-jellies arrive above Splitbacks and Clatters.",
   "levels.morrow_pocket.rounds.whole_pocket.objective":
-    "Sustain your chosen defense, replenish its feeds, and hold the Core through the final return.",
-  "levels.kettleblack.rounds.grain_markers.title": "Grain markers",
+    "Use a Wash Head for flyers and keep a pressure weapon on the Anchor.",
+  "levels.kettleblack.name": "Kettle Bend",
+  "levels.kettleblack.kicker": "Tea rooms · Long main",
+  "levels.kettleblack.briefing":
+    "Beasts cross the town works before they reach the Castellum. A room graft gives you another stretch of wall near the Core.",
+  "levels.kettleblack.lesson":
+    "A tower in a hull room travels with you. Use town mounts to catch anything that needs an early hit.",
+  "levels.kettleblack.rounds.grain_markers.title": "Tea water",
   "levels.kettleblack.rounds.grain_markers.detail":
-    "A measured deckmouth column crosses the complete wreck and the vessel’s permanent final approach.",
+    "A dozen Deckmouths cross the main in single file.",
   "levels.kettleblack.rounds.grain_markers.objective":
-    "Commission one hull-mounted tower and hold the first return.",
-  "levels.kettleblack.rounds.paired_edges.title": "Paired edges",
-  "levels.kettleblack.rounds.paired_edges.detail":
-    "Fast targets weave through a slower deckmouth column across the long approach.",
+    "Cover the last approach with a hull gun if a mount is available.",
+  "levels.kettleblack.rounds.paired_edges.title": "Boiling over",
+  "levels.kettleblack.rounds.paired_edges.detail": "Flintjacks overtake a slower pack.",
   "levels.kettleblack.rounds.paired_edges.objective":
-    "Extend target service across consecutive rooms without abandoning the hull defense.",
-  "levels.kettleblack.rounds.carrier_return.title": "Carrier return",
+    "Cover consecutive rooms to keep the leaders in range.",
+  "levels.kettleblack.rounds.carrier_return.title": "Iron elbow",
   "levels.kettleblack.rounds.carrier_return.detail":
-    "Splitbacks, redlungs, and flintjacks cross several chambers as one spaced return.",
+    "Runners thread between Splitbacks and Redlungs.",
   "levels.kettleblack.rounds.carrier_return.objective":
-    "Maintain damage across the separated members of the formation.",
-  "levels.kettleblack.rounds.split_signal.title": "Split signal",
+    "Aim spray at the heavy pack and pick off the runners farther down.",
+  "levels.kettleblack.rounds.split_signal.title": "Steam rising",
   "levels.kettleblack.rounds.split_signal.detail":
-    "Clatters and deckmouths hold the deck while shear-jellies occupy the upper volume.",
+    "A Glowbag flies behind the Shear-jellies. Caustic spray barely scratches it.",
   "levels.kettleblack.rounds.split_signal.objective":
-    "Combine deck coverage with a clear answer to the upper return.",
-  "levels.kettleblack.rounds.edge_condition.title": "Edge condition",
+    "Cover the air with pressure shots or a Wash Head.",
+  "levels.kettleblack.rounds.edge_condition.title": "Whistling kettle",
   "levels.kettleblack.rounds.edge_condition.detail":
-    "Kettleblack’s full mixed return joins speed, armor, flight, and sustained heavy targets.",
+    "Four Glowbags cross above a rush of Flintjacks and Splitbacks.",
   "levels.kettleblack.rounds.edge_condition.objective":
-    "Sustain the chosen tower line and secure the wreck’s marked boundary.",
-  "levels.cordon_41.rounds.sensor_wall.title": "Sensor wall",
+    "Keep one gun free for flyers. A Wash Head targets them exclusively.",
+  "levels.cordon_41.name": "Bell Ladder",
+  "levels.cordon_41.kicker": "Bell tower · Ladder shaft",
+  "levels.cordon_41.briefing":
+    "Three pipes feed the stack. The shortest carries flyers straight through the gallery while climbers work up the ladder.",
+  "levels.cordon_41.lesson":
+    "Watch where the two paths meet. A Wash Head near the gallery keeps your deck guns on the climbers.",
+  "levels.cordon_41.rounds.sensor_wall.title": "Bottom bell",
   "levels.cordon_41.rounds.sensor_wall.detail":
-    "A clatter climbs the instrument stack and exposes the direct deck crossing.",
-  "levels.cordon_41.rounds.sensor_wall.objective":
-    "Establish coverage across the ladder stack and the direct approach.",
-  "levels.cordon_41.rounds.ladder_pressure.title": "Ladder pressure",
+    "Clatters take the ladder while Deckmouths come through the base.",
+  "levels.cordon_41.rounds.sensor_wall.objective": "Cover the ladder mouth and the base crossing.",
+  "levels.cordon_41.rounds.ladder_pressure.title": "Second bell",
   "levels.cordon_41.rounds.ladder_pressure.detail":
-    "A climber and flyer cross the tall central rooms together.",
+    "Glowbags use the short gallery pipe for the first time.",
   "levels.cordon_41.rounds.ladder_pressure.objective":
-    "Increase damage uptime across both occupied layers and the vertical transitions.",
-  "levels.cordon_41.rounds.buffer_screen.title": "Buffer screen",
+    "Check the flight path against the range of your pressure guns.",
+  "levels.cordon_41.rounds.buffer_screen.title": "Third bell",
   "levels.cordon_41.rounds.buffer_screen.detail":
-    "An Anchor shields deckmouths behind an armored splitback screen.",
+    "Splitbacks come from below. Redlungs take the ladder and Glowbags fly high.",
   "levels.cordon_41.rounds.buffer_screen.objective":
-    "Collapse the shared field before the protected column reaches the hull return.",
-  "levels.cordon_41.rounds.double_reading.title": "Double reading",
+    "Place caustic spray on the ladder and keep pressure fire above.",
+  "levels.cordon_41.rounds.double_reading.title": "Double peal",
   "levels.cordon_41.rounds.double_reading.detail":
-    "Fast walkers, reagent emitters, redlungs, and flyers register across the entire sensor wall.",
+    "An Anchor climbs the ladder as flyers arrive from two pipes.",
   "levels.cordon_41.rounds.double_reading.objective":
-    "Layer burst, exposure, or control so each occupied route segment contributes.",
-  "levels.cordon_41.rounds.cordon_recovery.title": "Cordon recovery",
+    "Break the shared field before the flyers leave the gallery.",
+  "levels.cordon_41.rounds.cordon_recovery.title": "All bells",
   "levels.cordon_41.rounds.cordon_recovery.detail":
-    "The complete supported return fills the ladder stack with mixed movement and veteran armor.",
+    "Eleven flyers take the short gallery route while an Anchor shields the ladder.",
   "levels.cordon_41.rounds.cordon_recovery.objective":
-    "Hold every height, preserve feed headroom, and recover the sensor wall.",
-  "levels.junction_l6.rounds.freight_intake.title": "Freight intake",
+    "Check the gallery’s air coverage before committing more guns to the ladder.",
+  "levels.junction_l6.name": "Freight Fork",
+  "levels.junction_l6.kicker": "Freight pumps · Three mains",
+  "levels.junction_l6.briefing":
+    "Two long pipes draw fire early. A third opens near the lower intake and sends fresh packs into the middle of the fight.",
+  "levels.junction_l6.lesson":
+    "Cover the lower intake separately. A hydrogen feed from the Core helps a Carbon Burner handle a crowd.",
+  "levels.junction_l6.rounds.freight_intake.title": "First train",
   "levels.junction_l6.rounds.freight_intake.detail":
-    "A flintjack crosses the junction’s broad service deck at freight speed.",
-  "levels.junction_l6.rounds.freight_intake.objective":
-    "Establish an efficient first defense along the extended freight approach.",
-  "levels.junction_l6.rounds.emitter_manifest.title": "Emitter manifest",
+    "Flintjacks race the upper line as Deckmouths enter from the west.",
+  "levels.junction_l6.rounds.freight_intake.objective": "Aim along the stretch both packs share.",
+  "levels.junction_l6.rounds.emitter_manifest.title": "Low bridge",
   "levels.junction_l6.rounds.emitter_manifest.detail":
-    "A glowbag feeds hydrogen into rooms occupied by a climbing clatter.",
-  "levels.junction_l6.rounds.emitter_manifest.objective":
-    "Use the emitted reagent or control its residence while covering both layers.",
-  "levels.junction_l6.rounds.carrier_transfer.title": "Carrier transfer",
+    "Glowbags drift in from the lower intake while Clatters climb.",
+  "levels.junction_l6.rounds.emitter_manifest.objective": "Check the lower flight path for gaps.",
+  "levels.junction_l6.rounds.carrier_transfer.title": "Heavy freight",
   "levels.junction_l6.rounds.carrier_transfer.detail":
-    "A splitback crosses the transfer chambers and exposes the carrier route.",
+    "Splitbacks and Redlungs occupy the long pipes. Shear-jellies slip in below.",
   "levels.junction_l6.rounds.carrier_transfer.objective":
-    "Maintain overlapping damage across the spaced transfer.",
-  "levels.junction_l6.rounds.industrial_feed.title": "Industrial feed",
+    "Cover the deck with spray and the lower pipe with pressure.",
+  "levels.junction_l6.rounds.industrial_feed.title": "Express",
   "levels.junction_l6.rounds.industrial_feed.detail":
-    "A high-cadence mixed column combines speed, armor, flight, and sustained hydrogen emission.",
+    "An Anchor shields the upper line as nine Flintjacks race through the west.",
   "levels.junction_l6.rounds.industrial_feed.objective":
-    "Balance feed consumption and chamber coverage through the compressed formation.",
-  "levels.junction_l6.rounds.qualification_run.title": "Qualification run",
+    "Hit the Anchor early and cover the runners near the join.",
+  "levels.junction_l6.rounds.qualification_run.title": "Night train",
   "levels.junction_l6.rounds.qualification_run.detail":
-    "The full freight manifest enters as one supported column across the long deck.",
+    "Heavy freight draws fire on the long deck. An Anchor shields the lower rush.",
   "levels.junction_l6.rounds.qualification_run.objective":
-    "Sustain the complete defense and qualify the vessel’s extraction system at industrial feed rate.",
-  "levels.pell_cut.rounds.array_one.title": "Array one",
-  "levels.pell_cut.rounds.array_one.detail":
-    "A deckmouth establishes the first array’s approach cadence.",
+    "Keep a second line ready for the lower convoy at eleven seconds.",
+  "levels.pell_cut.name": "Four Gates",
+  "levels.pell_cut.kicker": "Sluice house · Four feeds",
+  "levels.pell_cut.briefing":
+    "A new gate opens with each of the first four waves. Shorter pipes let late arrivals catch up to the first pack.",
+  "levels.pell_cut.lesson":
+    "Give each entrance some fire before the packs meet. Keep a second line near the Core.",
+  "levels.pell_cut.rounds.array_one.title": "First gate",
+  "levels.pell_cut.rounds.array_one.detail": "Twelve Deckmouths march in from the west.",
   "levels.pell_cut.rounds.array_one.objective":
-    "Commission the opening defense and preserve Matter for the remaining arrays.",
-  "levels.pell_cut.rounds.array_two.title": "Array two",
+    "Build along the long approach and save Matter for the next gate.",
+  "levels.pell_cut.rounds.array_two.title": "Second gate",
   "levels.pell_cut.rounds.array_two.detail":
-    "Two climbers, a flyer, and a glowbag occupy the parallel array rooms together.",
-  "levels.pell_cut.rounds.array_two.objective":
-    "Extend damage across both layers and account for the emitted hydrogen feed.",
-  "levels.pell_cut.rounds.array_three.title": "Array three",
+    "Flintjacks enter from the west. Clatters and Glowbags take the second approach.",
+  "levels.pell_cut.rounds.array_two.objective": "Keep a clear pressure shot on the flyers.",
+  "levels.pell_cut.rounds.array_three.title": "Third gate",
   "levels.pell_cut.rounds.array_three.detail":
-    "A splitback and redlung advance under an Anchor field.",
+    "Shear-jellies take the new pipe while Redlungs and Splitbacks fill the old ones.",
   "levels.pell_cut.rounds.array_three.objective":
-    "Stack sustained damage or control until the supported armor breaks.",
-  "levels.pell_cut.rounds.array_four.title": "Array four",
-  "levels.pell_cut.rounds.array_four.detail":
-    "A dense mixed formation synchronizes speed, flight, and reagent emission.",
+    "Mount air cover near the third gate and spray the first two.",
+  "levels.pell_cut.rounds.array_four.title": "Fourth gate",
+  "levels.pell_cut.rounds.array_four.detail": "Five Glowbags arrive late from the reservoir.",
   "levels.pell_cut.rounds.array_four.objective":
-    "Keep every active chamber supplied through the industrial cadence.",
-  "levels.pell_cut.rounds.synchronized_cut.title": "Synchronized cut",
+    "Check that the reservoir path crosses your air defense.",
+  "levels.pell_cut.rounds.synchronized_cut.title": "Full draw",
   "levels.pell_cut.rounds.synchronized_cut.detail":
-    "All four arrays return one column with support, armor, flight, climbing, and emitted reagent.",
+    "The east gauge dips as four staggered columns converge. Guns near the Core split their fire.",
   "levels.pell_cut.rounds.synchronized_cut.objective":
-    "Run the full-scale defense, hold the Core, and complete the synchronized cut.",
+    "Thin the largest column before the routes join.",
+  "levels.station_14.name": "Ferry Steps",
+  "levels.station_14.kicker": "Ferry landing · Flood pumps",
+  "levels.station_14.briefing":
+    "Flyers come through the high pipe above the landing. Climbers take the lower intake and rejoin the west pipe on the stairs.",
+  "levels.station_14.lesson":
+    "Keep the upper crossing in range. Pressure fire and Wash Heads both hit Glowbags hard.",
+  "levels.station_14.rounds.first_beacon.title": "First crossing",
+  "levels.station_14.rounds.first_beacon.detail": "Two Glowbags sail over the Deckmouths.",
+  "levels.station_14.rounds.first_beacon.objective": "Cover the air from the start.",
+  "levels.station_14.rounds.split_position.title": "High water",
+  "levels.station_14.rounds.split_position.detail":
+    "Three packs share the landing. Clatters climb from below.",
+  "levels.station_14.rounds.split_position.objective":
+    "Aim across the stair head to catch the fast climb.",
+  "levels.station_14.rounds.shielded_return.title": "Tow rope",
+  "levels.station_14.rounds.shielded_return.detail":
+    "An Anchor shields the lower pack while Splitbacks push in from the west.",
+  "levels.station_14.rounds.shielded_return.objective":
+    "Focus pressure on the field bearer and spray the heavy pack.",
+  "levels.station_14.rounds.fourth_signal.title": "Pump ashore",
+  "levels.station_14.rounds.fourth_signal.detail":
+    "Thirteen flyers crowd the high pipe as Flintjacks run below.",
+  "levels.station_14.rounds.fourth_signal.objective":
+    "Place a second air defense along the crossing.",
+  "levels.station_14.rounds.near_echo.title": "Last step",
+  "levels.station_14.rounds.near_echo.detail":
+    "Fifteen flyers cross the gallery while an Anchor shields the lower approach.",
+  "levels.station_14.rounds.near_echo.objective":
+    "Hold the high pipe and keep pressure on the Anchor.",
+  "levels.vasker_store.name": "Salt Cellar",
+  "levels.vasker_store.kicker": "Winter stores · Valve room",
+  "levels.vasker_store.briefing":
+    "Outer and upper routes meet beyond the store. A short third entrance leads straight into the inner bay.",
+  "levels.vasker_store.lesson":
+    "Keep space for a gun inside the bay. Redlungs resist pressure and Glowbags resist caustic spray.",
+  "levels.vasker_store.rounds.outer_store.title": "Salt sacks",
+  "levels.vasker_store.rounds.outer_store.detail":
+    "Flintjacks sprint through the outer store as Deckmouths enter from above.",
+  "levels.vasker_store.rounds.outer_store.objective": "Cover the shared stretch first.",
+  "levels.vasker_store.rounds.heavy_store.title": "Iron stock",
+  "levels.vasker_store.rounds.heavy_store.detail":
+    "Splitbacks and Redlungs take separate entrances.",
+  "levels.vasker_store.rounds.heavy_store.objective":
+    "Strip the shells early. Use spray on the upper route.",
+  "levels.vasker_store.rounds.upper_store.title": "Over the shelves",
+  "levels.vasker_store.rounds.upper_store.detail":
+    "An Anchor shields the upper pack. Glowbags use the inner door.",
+  "levels.vasker_store.rounds.upper_store.objective":
+    "Cover the inner door and break the field with pressure.",
+  "levels.vasker_store.rounds.overlap_cycle.title": "Through the bay",
+  "levels.vasker_store.rounds.overlap_cycle.detail":
+    "An Anchor enters the inner store with Redlungs. Glowbags follow a second later.",
+  "levels.vasker_store.rounds.overlap_cycle.objective":
+    "Aim pressure fire at the Anchor and keep caustic spray on the Redlungs.",
+  "levels.vasker_store.rounds.closure_stock.title": "The pilot boat",
+  "levels.vasker_store.rounds.closure_stock.detail":
+    "The inner bay draws both flyers and armored targets.",
+  "levels.vasker_store.rounds.closure_stock.objective":
+    "Give the inner store its own air cover while the outer line holds the deck.",
+  "levels.lane_six.name": "Washday",
+  "levels.lane_six.kicker": "Laundry road · Twin mains",
+  "levels.lane_six.briefing":
+    "The west pipe and a shorter parallel pipe empty into a long service passage. Fast packs catch up to heavy ones here.",
+  "levels.lane_six.lesson":
+    "Overlap firing arcs along the passage. Save a close defense for the packs that break through together.",
+  "levels.lane_six.rounds.lane_marker.title": "First sheet",
+  "levels.lane_six.rounds.lane_marker.detail":
+    "Flintjacks dash along the short pipe beside a line of Deckmouths.",
+  "levels.lane_six.rounds.lane_marker.objective":
+    "Cover the meeting point and watch which pack leads.",
+  "levels.lane_six.rounds.fast_column.title": "Laundry chute",
+  "levels.lane_six.rounds.fast_column.detail":
+    "Flintjacks race the long pipe while Clatters take the ladder.",
+  "levels.lane_six.rounds.fast_column.objective": "Add a fast gun at the top of the climb.",
+  "levels.lane_six.rounds.field_column.title": "Wedding tent",
+  "levels.lane_six.rounds.field_column.detail":
+    "An Anchor shields Redlungs and Glowbags as Splitbacks enter from the west.",
+  "levels.lane_six.rounds.field_column.objective":
+    "Target the field bearer and keep spray on the Redlungs.",
+  "levels.lane_six.rounds.convoy_window.title": "Deep water",
+  "levels.lane_six.rounds.convoy_window.detail":
+    "Ten Flintjacks start a rush. Nine flyers follow from the parallel main.",
+  "levels.lane_six.rounds.convoy_window.objective":
+    "Split air and deck coverage so the runners keep taking fire.",
+  "levels.lane_six.rounds.whole_lane.title": "Full sail",
+  "levels.lane_six.rounds.whole_lane.detail":
+    "An Anchor arrives five seconds in behind a mixed pack.",
+  "levels.lane_six.rounds.whole_lane.objective":
+    "Keep pressure shots in reserve along the shared passage.",
+  "levels.pell_cordon.name": "Common Head",
+  "levels.pell_cordon.kicker": "Launch rail · Four feeds",
+  "levels.pell_cordon.briefing":
+    "Four pipes join the same long main at different points. The last carries a fresh pack past half your guns.",
+  "levels.pell_cordon.lesson":
+    "Cover each new entrance. Leave room near the Core for flyers and for Splitbacks that shed their shells late.",
+  "levels.pell_cordon.rounds.outer_boundary.title": "Cut the axles",
+  "levels.pell_cordon.rounds.outer_boundary.detail":
+    "Deckmouths and Clatters enter the two longest pipes.",
+  "levels.pell_cordon.rounds.outer_boundary.objective":
+    "Place a first line beyond the second entrance.",
+  "levels.pell_cordon.rounds.copied_cadence.title": "Three pipes",
+  "levels.pell_cordon.rounds.copied_cadence.detail":
+    "Flintjacks run ahead as flyers enter from two pipes.",
+  "levels.pell_cordon.rounds.copied_cadence.objective":
+    "Reach both flight paths with pressure or a Wash Head.",
+  "levels.pell_cordon.rounds.closure_load.title": "Through the iron",
+  "levels.pell_cordon.rounds.closure_load.detail":
+    "An Anchor comes in with the Clatters while armor advances from the west.",
+  "levels.pell_cordon.rounds.closure_load.objective":
+    "Break the field and slow the Splitbacks near your spray.",
+  "levels.pell_cordon.rounds.counter_pattern.title": "Last pin",
+  "levels.pell_cordon.rounds.counter_pattern.detail":
+    "The shortest pipe opens. Redlungs and flyers appear close to the Core.",
+  "levels.pell_cordon.rounds.counter_pattern.objective":
+    "Mix caustic and pressure fire on the last stretch.",
+  "levels.pell_cordon.rounds.near_voice.title": "The thirteenth stroke",
+  "levels.pell_cordon.rounds.near_voice.detail":
+    "Two tugs. Jo holds steady. An Anchor arrives at five seconds. Ten flyers enter near the Core a second later.",
+  "levels.pell_cordon.rounds.near_voice.objective":
+    "Catch the Anchor at the third pipe. Keep the final air defense clear for the flyers.",
 } as const;

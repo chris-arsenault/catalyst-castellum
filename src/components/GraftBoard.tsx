@@ -10,7 +10,7 @@ import { DEFAULT_GAME_DEFINITION as PACK } from "../game/definition";
 import { plannedGraft } from "../game/world/graft";
 import { hullPlanningMap } from "../game/world/hullFragment";
 import { plannedHullConnection } from "../game/world/mapEdits";
-import { planGraftPreview } from "../presentation/graftPlanning";
+import { graftServiceCopy, planGraftPreview } from "../presentation/graftPlanning";
 import { HullBuilderCanvas, type HullBuildTool } from "./HullBuilderCanvas";
 import { GraftPortalPalette, GraftToolPalette } from "./GraftBuilderPalettes";
 
@@ -20,6 +20,20 @@ interface PreviewCardProps {
   onSelect: (moduleId: string) => void;
   onClose: () => void;
 }
+
+const ModuleService = ({ option }: { option: GraftPreviewOption }) => {
+  const { translator } = useGamePresentation();
+  const game = useGameStore((state) => state.game);
+  const { detail, projected } = graftServiceCopy(game, option, translator);
+  const issue = option.reason === "route_unavailable" ? translator.text("ui.graft.blocked") : null;
+  return (
+    <>
+      <span>{detail}</span>
+      {projected && <small>{projected}</small>}
+      {issue && <small>{issue}</small>}
+    </>
+  );
+};
 
 const GraftPreviewCard = ({ preview, selectedModuleId, onSelect, onClose }: PreviewCardProps) => {
   const { commandCopy, translator } = useGamePresentation();
@@ -71,6 +85,7 @@ const GraftPreviewCard = ({ preview, selectedModuleId, onSelect, onClose }: Prev
               onClick={() => onSelect(option.moduleId)}
             >
               <strong>{option.label}</strong>
+              <ModuleService option={option} />
               <small>
                 {translator.text("ui.graft.preview.footprint", {
                   width: String(option.footprint.width),

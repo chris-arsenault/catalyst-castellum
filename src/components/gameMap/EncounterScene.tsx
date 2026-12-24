@@ -45,7 +45,13 @@ const PlainRooms = ({ encounter }: { encounter: EncounterState }) => {
           x={-rect.width / 2 + 8}
           y={-rect.height / 2 + 8}
           eventMode="none"
-          style={{ fontFamily: "IBM Plex Mono", fontSize: 12, fill: "#d6e6d9" }}
+          style={{
+            fontFamily: "IBM Plex Mono",
+            fontSize: 13,
+            fontWeight: "700",
+            fill: "#fff3cc",
+            stroke: { color: "#102d30", width: 4, join: "round" },
+          }}
         />
       </pixiContainer>
     );

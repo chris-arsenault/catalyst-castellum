@@ -402,6 +402,8 @@
 }
 .exercise-shell .tower-placement-feedback {
   bottom: 12px;
+  width: max-content;
+  text-align: center;
 }
 .exercise-shell .tower-upgrade-list small {
   color: #b5c8bd;
@@ -411,4 +413,16 @@
 }
 .exercise-shell .tower-upgrade-list .coverage-warning {
   color: #ffab76;
+}
+.exercise-shell .field-direction {
+  display: block;
+  color: #e7ead6;
+  margin-top: 4px;
+}
+.catalyst-device-status .charge-overlap {
+  color: #ffdf90;
+}
+.catalyst-device-status p {
+  margin: 6px 0;
+  line-height: 1.4;
 }

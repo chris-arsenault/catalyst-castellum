@@ -471,6 +471,33 @@
   font-size: 9px;
   line-height: 1.4;
 }
+.wave-replay {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  color: #b0c8be;
+  background: #0c211a;
+}
+.wave-replay small {
+  font-size: 12px;
+  line-height: 1.35;
+}
+.wave-replay button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  padding: 8px;
+  color: #f2d98f;
+  background: #1e281d;
+  border: 1px solid #716138;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.wave-replay button:hover {
+  border-color: #f2d98f;
+}
 .progress-dock footer {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);

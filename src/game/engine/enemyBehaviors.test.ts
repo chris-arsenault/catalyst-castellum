@@ -103,7 +103,7 @@ describe("enemy behavior mechanics", () => {
       DEFAULT_GAME_DEFINITION
     );
 
-    expect(anchor.damageTaken).toBeCloseTo(100, 8);
+    expect(anchor.damageTaken).toBeCloseTo(175, 8);
     expect(first.damageTaken).toBe(0);
     expect(second.damageTaken).toBeGreaterThan(0);
     expect(state.encounter.stats.fieldDamageAbsorbed).toBeCloseTo(170, 8);

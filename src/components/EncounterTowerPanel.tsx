@@ -3,6 +3,7 @@ import { useEncounterControls } from "../application/encounterSurface";
 import type { EncounterTower } from "../game/encounter/types";
 import { idleKey, orientationKey, policyKey, roleKey } from "../presentation/towerCopy";
 import { TowerUpgradeControls, Coverage } from "./towerPanel/TowerUpgradeControls";
+import { TowerSupplyStatus } from "./towerPanel/TowerSupplyStatus";
 import { DeviceIcon } from "./towerPanel/DeviceIcon";
 import { TowerAimControls } from "./towerPanel/TowerAimControls";
 import { CatalystDeviceControls } from "./towerPanel/CatalystDeviceControls";
@@ -37,7 +38,7 @@ const BuildPalette = () => {
               <strong>{towers.name(chassisId)}</strong>
               {!towers.device(chassisId) && <small>{translator.text(roleKey(tower.role))}</small>}
               <small className="tower-process">{towers.description(chassisId)}</small>
-              {towers.device(chassisId)?.kind === "weapon" && (
+              {(!towers.device(chassisId) || towers.device(chassisId)?.kind === "weapon") && (
                 <small className="tower-output">
                   {translator.text("tower.panel.output", {
                     damage: towers.packetDamage(chassisId),
@@ -153,6 +154,8 @@ const TowerTargetingControls = ({ tower }: { tower: EncounterTower }) => {
             key={policy}
             type="button"
             data-testid={`tower-target-${policy}`}
+            title={translator.text(`tower.priority.${policy}`)}
+            aria-pressed={tower.targetPolicy === policy}
             className={tower.targetPolicy === policy ? "selected" : ""}
             onClick={() => dispatch({ type: "set_tower_targeting", towerId: tower.id, policy })}
           >
@@ -160,6 +163,7 @@ const TowerTargetingControls = ({ tower }: { tower: EncounterTower }) => {
           </button>
         ))}
       </div>
+      <small>{translator.text(`tower.priority.${tower.targetPolicy}`)}</small>
     </>
   );
 };
@@ -212,57 +216,6 @@ const TowerTelemetry = ({ tower }: { tower: EncounterTower }) => {
   );
 };
 
-const TowerSupplyStatus = ({ tower }: { tower: EncounterTower }) => {
-  const { formatters, towers, translator } = useEncounterControls().presentation;
-  const encounter = useEncounterControls().encounter;
-  const definition = towers.definition(tower.chassisId);
-  const supplyStatus = encounter.process?.towerSupply[tower.id] ?? null;
-  if (!definition.supply) return null;
-  return (
-    <div className="tower-supply-status" data-testid="tower-supply-status">
-      <p>{translator.text("tower.panel.supplyRule", { port: definition.supply.port })}</p>
-      {supplyStatus && (
-        <>
-          <p>
-            {translator.text("tower.panel.supplyDestination", {
-              room: supplyStatus.destinationRoomId,
-            })}
-          </p>
-          <p>
-            {translator.text("tower.panel.supplyRate", {
-              available: formatters.number(supplyStatus.availableRate),
-              demand: formatters.number(supplyStatus.demandedRate),
-            })}
-          </p>
-          <p>
-            {translator.text("tower.panel.supplyStore", {
-              stored: formatters.number(supplyStatus.storedAmount),
-              capacity: formatters.number(supplyStatus.capacity),
-            })}
-          </p>
-          <p>
-            {translator.text("tower.panel.supplyConnections", {
-              count: supplyStatus.connectionIds.length,
-            })}
-          </p>
-          <p>
-            {translator.text(`tower.panel.supplyMode.${supplyStatus.mode}` as const, {
-              modifier: formatters.number(supplyStatus.modifier),
-            })}
-          </p>
-          {supplyStatus.limitingSpecies && (
-            <p>
-              {translator.text("tower.panel.supplyLimiting", {
-                species: supplyStatus.limitingSpecies,
-              })}
-            </p>
-          )}
-        </>
-      )}
-    </div>
-  );
-};
-
 const SelectedTower = () => {
   const { evaluate, towers, translator } = useEncounterControls().presentation;
   const encounter = useEncounterControls().encounter;
@@ -293,6 +246,7 @@ const SelectedTower = () => {
       </div>
 
       <TowerSummary tower={tower} />
+      <TowerSupplyStatus tower={tower} />
       <CatalystDeviceControls towerId={tower.id} />
       {weapon && <TowerAimControls tower={tower} />}
       {weapon && <TowerTargetingControls tower={tower} />}
@@ -300,7 +254,6 @@ const SelectedTower = () => {
         <TowerUpgradeControls tower={tower} />
       )}
       {weapon && <TowerTelemetry tower={tower} />}
-      <TowerSupplyStatus tower={tower} />
       <button
         className="tower-dismantle"
         type="button"
@@ -322,7 +275,11 @@ export const EncounterTowerPanel = () => {
   const selection = useEncounterControls().selection;
   const selectedTowerId = useEncounterControls().selectedTowerId;
   return (
-    <aside className="tower-panel" data-testid="tower-panel">
+    <aside
+      className="tower-panel"
+      data-testid="tower-panel"
+      data-mode={encounter.catalyst ? "exercise" : "campaign"}
+    >
       <header>
         <span>{translator.text("tower.panel.kicker")}</span>
         <h2>{translator.text("tower.panel.title")}</h2>

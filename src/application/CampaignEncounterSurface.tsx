@@ -38,7 +38,9 @@ export const CampaignEncounterSurface = ({ children }: { children: ReactNode }) 
   return (
     <EncounterSurfaceContext.Provider
       value={{
-        ...preferences,
+        reducedMotion: preferences.reducedMotion,
+        focusedRouteId: session.focusedRouteId,
+        focusRoute: session.focusRoute,
         encounter: session.game.encounter,
         presentation,
         interaction,

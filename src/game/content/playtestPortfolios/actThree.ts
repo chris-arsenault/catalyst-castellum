@@ -1,156 +1,78 @@
 import type { ReferenceBuildDefinition } from "../playtestPortfolios";
-import { towerPortfolioWithProcessAlternative, type SiteDefenseGeometry } from "./actTwo";
-
-const STATION_14_GEOMETRY: SiteDefenseGeometry = {
-  levelId: "station_14",
-  walls: [
-    [58, 3],
-    [72, 3],
-    [87, 0],
-    [87, 19],
-    [104, 16],
-    [104, 7],
-    [124, 7],
-    [144, 4],
-    [58, 4],
-    [72, 4],
-    [87, 1],
-    [87, 20],
-    [104, 17],
-    [104, 8],
-    [124, 8],
-    [144, 5],
-  ],
-  controlMounts: [
-    [55, 8, "ceiling"],
-    [60, 15, "ceiling"],
-    [81, 0, "floor"],
-    [73, 29, "ceiling"],
-    [97, 16, "floor"],
-    [89, 4, "floor"],
-    [106, 12, "ceiling"],
-    [127, 4, "floor"],
-  ],
-  upperMounts: [],
-  controlDamageMounts: [],
-  controlBurnerCount: 6,
-};
-
-const VASKER_GEOMETRY: SiteDefenseGeometry = {
-  levelId: "vasker_store",
-  walls: [
-    [51, 12],
-    [74, 9],
-    [74, 24],
-    [90, 21],
-    [89, 7],
-    [108, 7],
-    [128, 7],
-    [148, 4],
-    [51, 13],
-    [74, 10],
-    [74, 25],
-    [90, 22],
-    [89, 8],
-    [108, 8],
-    [128, 8],
-    [148, 5],
-  ],
-  controlMounts: [
-    [47, 17, "ceiling"],
-    [66, 9, "floor"],
-    [56, 30, "ceiling"],
-    [84, 21, "floor"],
-    [76, 4, "floor"],
-    [91, 15, "ceiling"],
-    [110, 12, "ceiling"],
-    [131, 4, "floor"],
-  ],
-  upperMounts: [],
-  controlDamageMounts: [],
-  controlBurnerCount: 6,
-};
-
-const LANE_SIX_GEOMETRY: SiteDefenseGeometry = {
-  levelId: "lane_six",
-  walls: [
-    [41, 6],
-    [65, 6],
-    [88, 3],
-    [88, 18],
-    [113, 15],
-    [112, 7],
-    [132, 7],
-    [152, 4],
-    [41, 7],
-    [65, 7],
-    [88, 4],
-    [88, 19],
-    [113, 16],
-    [112, 8],
-    [132, 8],
-    [152, 5],
-  ],
-  controlMounts: [
-    [37, 12, "ceiling"],
-    [43, 12, "ceiling"],
-    [78, 3, "floor"],
-    [67, 25, "ceiling"],
-    [103, 15, "floor"],
-    [92, 4, "floor"],
-    [114, 12, "ceiling"],
-    [135, 4, "floor"],
-  ],
-  upperMounts: [],
-  controlDamageMounts: [],
-  controlBurnerCount: 6,
-};
-
-const PELL_CORDON_GEOMETRY: SiteDefenseGeometry = {
-  levelId: "pell_cordon",
-  walls: [
-    [6, 7],
-    [27, 7],
-    [47, 7],
-    [69, 7],
-    [89, 7],
-    [110, 7],
-    [130, 7],
-    [150, 4],
-    [6, 8],
-    [27, 8],
-    [47, 8],
-    [69, 8],
-    [89, 8],
-    [110, 8],
-    [130, 8],
-    [150, 5],
-  ],
-  controlMounts: [
-    [8, 7, "left_wall"],
-    [29, 7, "left_wall"],
-    [49, 7, "left_wall"],
-    [71, 7, "left_wall"],
-    [71, 17, "ceiling"],
-    [91, 16, "ceiling"],
-    [112, 12, "ceiling"],
-    [133, 4, "floor"],
-  ],
-  upperMounts: [
-    [91, 8, "left_wall", "down"],
-    [112, 8, "left_wall", "down"],
-  ],
-  controlDamageMounts: [
-    [27, 10, "right_wall", "down"],
-    [69, 10, "right_wall", "down"],
-    [110, 10, "right_wall", "down"],
-  ],
-  controlBurnerCount: 6,
-};
+import { towerPortfolioWithProcessAlternative } from "./actTwo";
+import { placeTower } from "./buildCommands";
 
 export const ACT_THREE_REFERENCE_BUILDS = {
-  station_14: towerPortfolioWithProcessAlternative(STATION_14_GEOMETRY, "furnace"),
-  vasker_store: towerPortfolioWithProcessAlternative(VASKER_GEOMETRY, "furnace"),
-  lane_six: towerPortfolioWithProcessAlternative(LANE_SIX_GEOMETRY, "gallery"),
-  pell_cordon: towerPortfolioWithProcessAlternative(PELL_CORDON_GEOMETRY, "furnace"),
+  station_14: towerPortfolioWithProcessAlternative(
+    {
+      levelId: "station_14",
+      reserve: [],
+      walls: [
+        [72, 3, "right_wall"],
+        [74, 6, "left_wall"],
+        [87, 2, "right_wall"],
+        [87, 19, "right_wall"],
+        [89, 19, "left_wall"],
+        [104, 7, "right_wall"],
+        [106, 7, "left_wall"],
+        [124, 7, "right_wall"],
+      ],
+    },
+    ["gallery", "switchyard"]
+  ),
+  vasker_store: towerPortfolioWithProcessAlternative(
+    {
+      levelId: "vasker_store",
+      reserve: [],
+      walls: [
+        [74, 10, "right_wall"],
+        [74, 24, "right_wall"],
+        [76, 25, "left_wall"],
+        [89, 12, "right_wall"],
+        [91, 7, "left_wall"],
+        [108, 7, "right_wall"],
+        [110, 7, "left_wall"],
+        [128, 7, "right_wall"],
+      ],
+    },
+    ["switchyard", "gallery"]
+  ),
+  lane_six: towerPortfolioWithProcessAlternative(
+    {
+      levelId: "lane_six",
+      reserve: [],
+      walls: [
+        [65, 6, "right_wall"],
+        [67, 6, "left_wall"],
+        [88, 5, "right_wall"],
+        [88, 18, "right_wall"],
+        [90, 18, "left_wall"],
+        [112, 7, "right_wall"],
+        [114, 7, "left_wall"],
+        [132, 7, "right_wall"],
+      ],
+    },
+    ["switchyard", "gallery"]
+  ),
+  pell_cordon: towerPortfolioWithProcessAlternative(
+    {
+      levelId: "pell_cordon",
+      // The fourth ingress opens in the gallery, beyond the first three walls.
+      reserve: [
+        placeTower("caustic_jet", { column: 110, elevation: 9 }, "right_wall", "left"),
+        placeTower("flash_chamber", { column: 112, elevation: 7 }, "left_wall", "right"),
+      ],
+      walls: [
+        [27, 7, "right_wall"],
+        [47, 7, "right_wall"],
+        [69, 7, "right_wall"],
+        [71, 7, "left_wall"],
+        [89, 7, "right_wall"],
+        [91, 7, "left_wall"],
+        [110, 7, "right_wall"],
+        [130, 7, "right_wall"],
+      ],
+    },
+    ["switchyard", "furnace"]
+  ),
 } as const satisfies Record<string, readonly ReferenceBuildDefinition[]>;

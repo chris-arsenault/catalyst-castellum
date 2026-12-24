@@ -23,7 +23,7 @@ export const DAMAGE_MESSAGES = {
   "damage.source.tower_burner.detail": "A carbon-steam flame applies heat through its firing fan.",
   "damage.source.tower_acid.label": "acid pot",
   "damage.source.tower_acid.detail":
-    "A lobbed hydrochloric-acid charge applies corrosion and an Acid coating in a bounded area.",
+    "A lobbed hydrochloric-acid charge applies corrosion and an Acid coating around the impact.",
   "damage.source.tower_quench.label": "quench coil",
   "damage.source.tower_quench.detail":
     "A condensed cooling field disrupts respiration and slows ground targets.",
@@ -34,5 +34,5 @@ export const DAMAGE_MESSAGES = {
   "damage.source.tower_marker.detail": "A nickel trace reveals targets and weakens their armor.",
   "damage.source.tower_neutralization.label": "neutralization burst",
   "damage.source.tower_neutralization.detail":
-    "Acid and Caustic coatings consume each other and release a bounded heat burst.",
+    "Acid and Caustic coatings consume each other and release a burst of heat.",
 } as const;

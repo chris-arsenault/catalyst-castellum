@@ -3,6 +3,7 @@ import type { GameDefinition } from "./definitionTypes";
 import type { EnemyState, RoomId } from "./types";
 import type { MapCarrier } from "./world/instances";
 import { definitionForMap } from "./world/activeDefinition";
+export { departure } from "./engine/departure";
 import * as campaign from "./engine/campaign";
 import * as records from "./engine/campaignRecords";
 import * as enemyLevel from "./engine/enemyLevel";

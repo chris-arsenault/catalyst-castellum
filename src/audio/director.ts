@@ -106,7 +106,8 @@ const stemEntriesFor = (
     entries.push({
       voice,
       buffer,
-      entryOffset: isLead ? policy.leadEntryBars * barSeconds : 0,
+      // A stereo mix includes the rhythm section. Keep it audible on the downbeat.
+      entryOffset: isLead && voice !== "mix" ? policy.leadEntryBars * barSeconds : 0,
       fadeSeconds: policy.inFade,
       layerLevel: mood.levels[voice],
       reverbSend: mood.reverb,

@@ -10,6 +10,7 @@ const voicesOf = (track: MusicTrackName): readonly VoiceName[] =>
 /** Every track/mood pair the cue selector can emit. */
 const USED_CUES: [MusicTrackName, MoodName][] = [
   ["menu", "title"],
+  ["menu", "planning"],
   ["interlude", "planning"],
   ["interlude", "priming"],
   ["interlude", "afterglow"],

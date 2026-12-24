@@ -3,6 +3,7 @@ import type { LevelId } from "../types";
 export const NARRATIVE_ACT_IDS = ["good_standing", "same_grade", "new_boundary"] as const;
 export type NarrativeActId = (typeof NARRATIVE_ACT_IDS)[number];
 
+/** Persisted cast IDs. The two callers keep separate portraits until their identities emerge. */
 export const NARRATIVE_SPEAKER_IDS = [
   "malk_tern",
   "tkesh",
@@ -48,12 +49,13 @@ export interface NarrativeSiteDefinition {
   readonly id: NarrativeSiteId;
   readonly actId: NarrativeActId;
   readonly order: number;
-  /** Site-authored combat baseline; future mechanical levels should adopt this value. */
+  /** Combat baseline shared with the town’s five waves. */
   readonly authoredEnemyLevel: number;
   readonly mapPosition: Readonly<{ x: number; y: number }>;
-  /** Present while a mechanical checkpoint is bound to this narrative site. */
+  /** Mechanical binding for the corresponding town on the Board route. */
   readonly levelId: LevelId | null;
   readonly briefingDialogue: readonly NarrativeDialogueLineDefinition[];
+  readonly passageDialogue: readonly NarrativeDialogueLineDefinition[];
   readonly debriefDialogue: readonly NarrativeDialogueLineDefinition[];
 }
 
@@ -81,6 +83,7 @@ export const NARRATIVE_SITES: readonly NarrativeSiteDefinition[] = [
       ["empty_spine", "mavo"],
       ["read_from_core", "tkesh"]
     ),
+    passageDialogue: lines(["opening", "tkesh"], ["reply", "malk_tern"], ["turn", "mavo"]),
     debriefDialogue: lines(["license_stands", "malk_tern"], ["mounts_carry_hush", "tkesh"]),
   },
   {
@@ -95,6 +98,7 @@ export const NARRATIVE_SITES: readonly NarrativeSiteDefinition[] = [
       ["cell_train", "mavo"],
       ["quiet_beyond_cut", "tkesh"]
     ),
+    passageDialogue: lines(["opening", "mavo"], ["reply", "tkesh"], ["turn", "mavo"]),
     debriefDialogue: lines(["coherent_timing", "surveyor"], ["clock_disagreement", "tkesh"]),
   },
   {
@@ -109,6 +113,7 @@ export const NARRATIVE_SITES: readonly NarrativeSiteDefinition[] = [
       ["raw_return", "surveyor"],
       ["discard_premium", "buyer"]
     ),
+    passageDialogue: lines(["opening", "tkesh"], ["reply", "mavo"], ["turn", "tkesh"]),
     debriefDialogue: lines(
       ["same_harmonic", "tkesh"],
       ["receipt_cleared", "buyer"],
@@ -127,6 +132,7 @@ export const NARRATIVE_SITES: readonly NarrativeSiteDefinition[] = [
       ["complete_return", "surveyor"],
       ["sealed_fraction", "buyer"]
     ),
+    passageDialogue: lines(["opening", "malk_tern"], ["reply", "tkesh"], ["turn", "malk_tern"]),
     debriefDialogue: lines(
       ["one_grade", "tkesh"],
       ["buyer_knows_next", "mavo"],
@@ -145,6 +151,7 @@ export const NARRATIVE_SITES: readonly NarrativeSiteDefinition[] = [
       ["premium_doubles", "buyer"],
       ["field_has_edges", "tkesh"]
     ),
+    passageDialogue: lines(["opening", "mavo"], ["reply", "malk_tern"], ["turn", "mavo"]),
     debriefDialogue: lines(
       ["unauthored_pattern", "mavo"],
       ["council_channel", "rig_telemetry"],
@@ -163,6 +170,7 @@ export const NARRATIVE_SITES: readonly NarrativeSiteDefinition[] = [
       ["reach_costs_people", "vela_norr"],
       ["wall_is_working", "mavo"]
     ),
+    passageDialogue: lines(["opening", "vela_norr"], ["reply", "malk_tern"], ["turn", "vela_norr"]),
     debriefDialogue: lines(
       ["same_material", "vela_norr"],
       ["related_across_distance", "tkesh"],
@@ -181,6 +189,7 @@ export const NARRATIVE_SITES: readonly NarrativeSiteDefinition[] = [
       ["scale_solves_exposure", "daro_venn"],
       ["left_clean", "malk_tern"]
     ),
+    passageDialogue: lines(["opening", "mavo"], ["reply", "tkesh"], ["turn", "mavo"]),
     debriefDialogue: lines(
       ["test_scheduled", "daro_venn"],
       ["samples_answer", "vela_norr"],
@@ -196,9 +205,10 @@ export const NARRATIVE_SITES: readonly NarrativeSiteDefinition[] = [
     levelId: "pell_cut",
     briefingDialogue: lines(
       ["parallel_arrays", "daro_venn"],
-      ["stop_condition", "vela_norr"],
+      ["stop_condition", "malk_tern"],
       ["pattern_listens", "tkesh"]
     ),
+    passageDialogue: lines(["opening", "vela_norr"], ["reply", "malk_tern"], ["turn", "vela_norr"]),
     debriefDialogue: lines(
       ["distress_call", "rig_telemetry"],
       ["call_counts", "malk_tern"],
@@ -217,6 +227,7 @@ export const NARRATIVE_SITES: readonly NarrativeSiteDefinition[] = [
       ["cutter_first", "kethra"],
       ["two_boundaries", "soft_wake"]
     ),
+    passageDialogue: lines(["opening", "soft_wake"], ["reply", "malk_tern"], ["turn", "soft_wake"]),
     debriefDialogue: lines(
       ["buoys_recovered", "mavo"],
       ["new_voice", "soft_wake"],
@@ -231,13 +242,14 @@ export const NARRATIVE_SITES: readonly NarrativeSiteDefinition[] = [
     mapPosition: { x: 70, y: 17 },
     levelId: "vasker_store",
     briefingDialogue: lines(
-      ["grain_locus", "vela_norr"],
+      ["grain_locus", "soft_wake"],
       ["room_overlap", "soft_wake"],
       ["quiet_glass_recipe", "mavo"]
     ),
+    passageDialogue: lines(["opening", "vela_norr"], ["reply", "soft_wake"], ["turn", "vela_norr"]),
     debriefDialogue: lines(
       ["closure_mass", "vela_norr"],
-      ["voice_tracks_process", "tkesh"],
+      ["voice_tracks_process", "soft_wake"],
       ["lane_six_warning", "kethra"]
     ),
   },
@@ -253,6 +265,7 @@ export const NARRATIVE_SITES: readonly NarrativeSiteDefinition[] = [
       ["mission_authority", "dern_talish"],
       ["hold_real_boundary", "soft_wake"]
     ),
+    passageDialogue: lines(["opening", "tkesh"], ["reply", "daro_venn"], ["turn", "dern_talish"]),
     debriefDialogue: lines(
       ["lane_secure", "kethra"],
       ["pell_stabilizing", "vela_norr"],
@@ -267,16 +280,17 @@ export const NARRATIVE_SITES: readonly NarrativeSiteDefinition[] = [
     mapPosition: { x: 94, y: 22 },
     levelId: "pell_cordon",
     briefingDialogue: lines(
-      ["council_mission", "dern_talish"],
+      ["council_mission", "malk_tern"],
       ["cordon_ready", "kethra"],
       ["voice_inside_route", "soft_wake"],
       ["process_has_pattern", "tkesh"]
     ),
+    passageDialogue: lines(["opening", "daro_venn"], ["reply", "soft_wake"], ["turn", "malk_tern"]),
     debriefDialogue: lines(
-      ["boundary_holds", "dern_talish"],
       ["bring_people_home", "kethra"],
-      ["new_method_recorded", "vela_norr"],
-      ["debt_remains", "daro_venn"]
+      ["debt_remains", "mavo"],
+      ["boundary_holds", "dern_talish"],
+      ["new_method_recorded", "vela_norr"]
     ),
   },
 ];
@@ -352,6 +366,7 @@ const validateNarrativeSite = (site: NarrativeSiteDefinition): readonly string[]
     ...issues,
     ...validateDialogue(site, site.briefingDialogue),
     ...validateDialogue(site, site.debriefDialogue),
+    ...validateDialogue(site, site.passageDialogue),
   ];
 };
 

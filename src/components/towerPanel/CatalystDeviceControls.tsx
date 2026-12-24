@@ -46,14 +46,19 @@ const DischargeStatus = ({ discharge }: { discharge: DischargePreview }) => {
 };
 
 export const CatalystDeviceControls = ({ towerId }: { towerId: string }) => {
-  const { encounter, presentation, dispatch, setInteraction } = useEncounterControls();
+  const { encounter, presentation, dispatch, setInteraction, focusedRouteId } =
+    useEncounterControls();
   const { translator, formatters, context } = presentation;
+  const tower = encounter.towers[towerId];
+  const plan = tower && presentation.towers.catalystPlan(encounter, tower, focusedRouteId);
+  if (!plan) return null;
   const field = previewCatalystField(encounter, towerId, context);
   const discharge = previewDischarge(encounter, towerId, context);
-  if (!field && !discharge) return null;
+
   return (
     <section className="catalyst-device-status" data-testid="catalyst-device-status">
       <h4>{translator.text("catalyst.coverage")}</h4>
+      <p className={plan.warning ? "coverage-warning" : "charge-overlap"}>{plan.hint}</p>
       {field && (
         <>
           <p role="status">
@@ -83,6 +88,12 @@ export const CatalystDeviceControls = ({ towerId }: { towerId: string }) => {
               );
             })}
           </div>
+          <p>
+            {translator.text(
+              field.mode === "attract" ? "catalyst.attractEffect" : "catalyst.repelEffect"
+            )}
+          </p>
+          <p className="field-direction">{plan.direction}</p>
           <p>
             {translator.text("catalyst.serviced", {
               count: field.servicedEnemyIds.length,

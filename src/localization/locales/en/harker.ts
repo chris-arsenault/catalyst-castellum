@@ -1,8 +1,9 @@
 export const harkerStory = {
-  wave1: "Malk · We get paid by the drum of brine. Those four deckmouths come free.",
-  wave2: "Mavo · Two flintjacks are trailing the packs. I’d leave a gun by the washlock.",
-  wave3: "T’kesh · The ladder’s ringing with clatters. I hear deckmouths above them in HB-03.",
-  wave4: "Mavo · Cover the drop. Those splitbacks can sprint once you crack their shells.",
-  wave5: "T’kesh · I count two surges at the drop. I’ll time them on both clocks.",
-  victory: "T’kesh · The brine’s aboard. The cutter clock ran six seconds longer than ours.",
+  wave1: "Kit · Four Deckmouths in the pipe. Get the parade up the hill before that pipe bursts.",
+  wave2: "Clem · Two Flintjacks behind the packs. Keep a gun by the washlock.",
+  wave3: "Dot · Clatters on the ladder. Three Deckmouths up top. They’re running from the water.",
+  wave4: "Clem · Cover the drop. Splitbacks sprint when their shells come off.",
+  wave5: "Kit · Two rushes at the drop. Give me one more stroke to turn the surge.",
+  victory:
+    "Dot · The hill is safe. A stone arch just rose through the bandstand. The drummer’s still up there.",
 };

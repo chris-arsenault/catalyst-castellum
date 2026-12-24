@@ -10,10 +10,8 @@ export type MixVoiceName = "mix";
 export type VoiceName = StemName | MixVoiceName;
 
 /**
- * How a track is realized. `chip` is the authored NES stem set every track
- * ships. The others are pre-rendered bounces of the extended production
- * scores in `music/*-extended.rb`, which carry the same key, tempo and
- * beats-per-bar as the chip sources so both realizations sit on one grid.
+ * The default chip slot holds NES stems or a Voltaflora mix. Optional
+ * extended scores use the same beat grid as the default recording.
  */
 export type MusicRendition = "chip" | "orchestral" | "electronic";
 
@@ -21,7 +19,7 @@ export type MusicRendition = "chip" | "orchestral" | "electronic";
  * One realization of one track: its own loop length and voice list, on a
  * tempo grid shared with every other rendition of that track. `bars` and
  * `bpm` drive beat- and bar-quantized transitions, so they must match the
- * Partitura source exactly.
+ * authored score exactly.
  */
 export interface TrackRendition {
   rendition: MusicRendition;

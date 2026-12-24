@@ -232,12 +232,12 @@ placeholder parity.
 
 ## Verification
 
-| Command                     | Contract                                                               |
-| --------------------------- | ---------------------------------------------------------------------- |
-| `make quick-ci`             | Architecture, copy, lint, format, typecheck, and fast unit suite       |
-| `make ci`                   | Full coverage, build, performance, campaign health, and Terraform gate |
-| `pnpm test:e2e`             | Complete Chromium browser behavior                                     |
-| `pnpm test:fast`            | Unit, encounter, persistence, and component contracts                  |
-| `pnpm test:campaign`        | Long campaign and authored portfolio integration                       |
-| `pnpm performance:baseline` | Representative clone, step, codec, query, and render timings           |
-| `pnpm balance:combat`       | Tower, route, economy, and transient combat workbook                   |
+| Command                     | Contract                                                         |
+| --------------------------- | ---------------------------------------------------------------- |
+| `make quick-ci`             | Architecture, copy, lint, format, typecheck, and fast unit suite |
+| `make ci`                   | Full coverage, production build, performance and campaign health |
+| `pnpm test:e2e`             | Complete Chromium browser behavior                               |
+| `pnpm test:fast`            | Unit, encounter, persistence, and component contracts            |
+| `pnpm test:campaign`        | Long campaign and authored portfolio integration                 |
+| `pnpm performance:baseline` | Representative clone, step, codec, query, and render timings     |
+| `pnpm balance:combat`       | Tower, route, economy, and transient combat workbook             |
