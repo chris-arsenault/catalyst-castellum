@@ -35,8 +35,10 @@ receives `dist/` as the `site` artifact and publishes it at
 [frontierarcana.com/catalyst-castellum/](https://frontierarcana.com/catalyst-castellum/).
 Pull requests and manual checks stop after verification. Only the publish job requests an identity token.
 
-The hub reads the title, description and card image from `index.html`. Keep asset paths
-relative to the page and every browser storage key under `catalyst-castellum:`.
+The hub reads the title and description from `index.html`. Shared links use the cover in
+`public/works/cover.webp` via `og:image:url` and `twitter:image`. The plain `og:image` tag
+currently makes Main-Town push the description and Enter link below the storefront.
+Keep game asset paths relative to the page and every browser storage key under `catalyst-castellum:`.
 The build includes the game bundle, manifest and runtime assets selected in `vite.config.ts`.
 Private studies, source scores and local exports stay outside the public build.
 

@@ -1,7 +1,7 @@
 {
   "name": "Catalyst Castellum",
   "short_name": "Castellum",
-  "description": "Defend a traveling waterworks as a buried sea rises beneath twelve towns.",
+  "description": "Three hundred miles inland, the school well spits out a mackerel. Arm a steam train and keep twelve towns above water in this tower defense game.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
