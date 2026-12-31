@@ -53,3 +53,4 @@ jobs:
     uses: chris-arsenault/frontier-arcana/.github/workflows/publish-page.yml@main
     with:
       artifact: site
+      draft: true
